@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lanss studio
 
-## Getting Started
+Website Lanss dalam Bahasa Indonesia dan Inggris, dibangun dengan Next.js App Router, React, TypeScript, dan PostgreSQL
 
-First, run the development server:
+## Menjalankan lokal
+
+Gunakan Node.js 24 dan npm
 
 ```bash
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `/id` atau `/en`, root `/` redirect permanen ke `/id`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Halaman publik diprerender, halaman konsultasi dan endpoint inquiry berjalan di server, aplikasi ini tidak lagi memakai static export
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Inquiry
 
-## Learn More
+Isi `DATABASE_URL` dengan PostgreSQL khusus aplikasi ini dan `INQUIRY_HASH_SECRET` dengan secret acak minimal 32 karakter
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+openssl rand -hex 32
+npm run leads:migrate
+npm run leads:list -- --limit 20
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Jalankan migration hanya setelah memastikan URL menunjuk database Lanss yang dimaksud, migration tidak menghapus data dan aman dijalankan ulang
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Form menyimpan nama, email, konteks bisnis, layanan, anggaran/jadwal opsional, persetujuan, serta sumber kunjungan bila tersedia
 
-## Deploy on Vercel
+- Validasi dilakukan kembali di server
+- Retry payload yang sama memakai ID yang sama dan tidak membuat inquiry ganda
+- Maksimal 5 inquiry baru dalam 10 menit per identitas jaringan yang di-hash
+- Counter pembatasan disimpan di PostgreSQL, bukan memori proses Vercel
+- API menolak pengiriman saat database atau secret belum dikonfigurasi
+- Halaman konsultasi menyediakan kontak langsung lewat email/WhatsApp ketika konfigurasi form belum tersedia
+- Notifikasi email dan dashboard CRM belum disediakan, inquiry dibaca menggunakan CLI di atas
+- Jangan commit `.env.local`, log isi inquiry, atau credential database
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Session storage menyimpan attribution selama sesi tab, detail inquiry tidak disimpan di browser, angka konversi dasar diperoleh dari inquiry yang benar-benar tersimpan, belum ada pelacak traffic pihak ketiga
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Repo GitHub `lanss-id/simple-portofolio` terhubung ke project Vercel `portofolio`, push `main` memicu deploy production ke `lanss.my.id` dan `www.lanss.my.id`
+
+Untuk mengaktifkan penyimpanan inquiry di production
+
+1. Provision PostgreSQL terpisah, paket gratis Neon sudah diperiksa sebagai opsi, pemilik akun perlu menyetujui terms provider
+2. Pasang `DATABASE_URL` dan `INQUIRY_HASH_SECRET` sebagai environment variables production di Vercel
+3. Jalankan migration ke database production Lanss menggunakan env private yang sesuai
+4. Redeploy dan uji alur inquiry, lalu verifikasi record melalui CLI
+
+Preview deploy tidak boleh memakai database production untuk pengujian sintetis
+
+`/work/[slug]` yang lama redirect ke `/en/work/[slug]`, setiap halaman bahasa mempunyai canonical dan hreflang sendiri, sitemap dihasilkan dari data route
+
+## Konten
+
+Layanan dan case study dikelola di `data/studio.ts`, copy homepage di `app/[locale]/page.tsx`, konten harus tersedia dalam EN dan ID
+
+Case study membedakan proyek pribadi, freelance, open source, dan kontribusi melalui pekerjaan profesional, tambahkan metrik hanya jika ada bukti pengukuran
+
+## Verifikasi
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+Tes integrasi PostgreSQL dijalankan hanya pada database tes disposable
+
+```bash
+INQUIRY_TEST_DATABASE_URL=postgres://user:password@localhost:5432/lanss_test npm test
+```
+
+Tanpa `INQUIRY_TEST_DATABASE_URL`, tes database dilewati secara eksplisit, tes validasi dan request tetap dijalankan
+
+Pemeriksaan browser mencakup navigasi EN/ID, mobile, fokus error form, submit inquiry, serta halaman kontak tanpa konfigurasi database
+
+## Di luar rilis ini
+
+Ask Lanss, CMS, CRM visual, email notification, scoring otomatis, billing, portal klien, serta analytics traffic dan iklan

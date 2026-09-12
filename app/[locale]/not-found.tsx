@@ -1,0 +1,17 @@
+import Link from 'next/link'
+
+export default function NotFound() {
+  return (
+    <main id="main" className="shell page-intro">
+      <p className="eyebrow">404</p>
+      <h1>
+        Halaman tidak ditemukan
+        <br />
+        Page not found
+      </h1>
+      <Link className="button" href="/id">
+        Kembali ke Lanss / Back to Lanss
+      </Link>
+    </main>
+  )
+}
