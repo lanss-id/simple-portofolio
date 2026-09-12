@@ -41,16 +41,19 @@ export function Navbar({ locale }: { locale: Locale }) {
   ]
   const close = () => setOpen(false)
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus()
+        }
+      }}
+    >
       <nav className="shell navigation" aria-label={locale === 'id' ? 'Navigasi utama' : 'Main navigation'}>
         <Link className="wordmark" href={'/' + locale} onClick={close} aria-label="Lanss home">
           lanss<span>↗</span>
         </Link>
-        <span className="nav-caption">
-          Independent
-          <br />
-          technology studio
-        </span>
         <div className="desktop-links">
           {links.map((link) => (
             <Link
@@ -92,12 +95,6 @@ export function Navbar({ locale }: { locale: Locale }) {
           id="mobile-navigation"
           className="mobile-links shell"
           aria-label={locale === 'id' ? 'Navigasi seluler' : 'Mobile navigation'}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') {
-              setOpen(false)
-              document.querySelector<HTMLButtonElement>('.menu-toggle')?.focus()
-            }
-          }}
         >
           {links.map((link) => (
             <Link key={link.path} href={'/' + locale + '/' + link.path} onClick={close}>

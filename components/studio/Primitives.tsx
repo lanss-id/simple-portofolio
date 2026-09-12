@@ -1,10 +1,19 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Boxes, Workflow, Layers3 } from 'lucide-react'
+import Image from 'next/image'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Boxes,
+  Workflow,
+  Layers3,
+  ChartNoAxesCombined,
+  Landmark,
+  Database,
+  type LucideIcon,
+} from 'lucide-react'
 import { services, work, type Locale } from '@/data/studio'
 
 export function SectionHeading({
-  number,
-  label,
   title,
   link,
   href,
@@ -17,16 +26,11 @@ export function SectionHeading({
 }) {
   return (
     <div className="section-heading">
-      <div>
-        <p className="eyebrow">
-          <span>{number}</span> {label}
-        </p>
-        <h2>{title}</h2>
-      </div>
+      <h2>{title}</h2>
       {href && (
         <Link className="text-link" href={href}>
           {link}
-          <ArrowUpRight size={19} />
+          <ArrowUpRight size={19} aria-hidden="true" />
         </Link>
       )}
     </div>
@@ -34,18 +38,27 @@ export function SectionHeading({
 }
 
 export function ServiceList({ locale }: { locale: Locale }) {
-  const icons = [Boxes, Workflow, Layers3]
+  const icons: Record<string, LucideIcon> = {
+    'business-systems': Boxes,
+    'ai-automation': Workflow,
+    'continuous-engineering': Layers3,
+  }
   return (
     <div className="service-list">
-      {services.map((service, index) => {
-        const Icon = icons[index] || Boxes
+      {services.map((service) => {
+        const Icon = icons[service.slug] || Boxes
         return (
-          <Link className="service-row" key={service.slug} href={'/' + locale + '/services/' + service.slug}>
-            <span className="service-index">0{index + 1}</span>
-            <Icon className="service-icon" size={32} strokeWidth={1.3} />
-            <h3>{service.title[locale]}</h3>
-            <p>{service.summary[locale]}</p>
-            <ArrowUpRight className="service-arrow" size={26} />
+          <Link
+            className="service-row"
+            key={service.slug}
+            href={'/' + locale + '/services/' + service.slug}
+          >
+            <Icon className="service-icon" size={28} strokeWidth={1.5} aria-hidden="true" />
+            <div className="service-copy">
+              <h3>{service.title[locale]}</h3>
+              <p>{service.summary[locale]}</p>
+            </div>
+            <ArrowUpRight className="service-arrow" size={24} aria-hidden="true" />
           </Link>
         )
       })}
@@ -56,45 +69,54 @@ export function ServiceList({ locale }: { locale: Locale }) {
 export function WorkCard({
   project,
   locale,
-  index,
 }: {
   project: (typeof work)[number]
   locale: Locale
   index: number
 }) {
+  const icons: Record<string, LucideIcon> = {
+    'ai-trading-bot': ChartNoAxesCombined,
+    'horizon-banking': Landmark,
+    'emis-government': Database,
+  }
+  const Icon = icons[project.slug] || Boxes
+
   return (
-    <Link className={'work-card work-' + project.slug} href={'/' + locale + '/work/' + project.slug}>
-      <div className="work-visual" aria-hidden="true">
-        <span className="visual-caption">{project.category[locale]}</span>
-        <div className="system-drawing">
-          <div className="drawing-node node-one">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="drawing-connector" />
-          <div className="drawing-node node-two">
-            <span />
-            <span />
-          </div>
-          <div className="drawing-node node-three">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-        <span className="visual-number">0{index + 1}</span>
-        <span className="visual-arrow">
-          <ArrowUpRight size={25} />
-        </span>
+    <Link
+      className={'work-card work-' + project.slug}
+      href={'/' + locale + '/work/' + project.slug}
+    >
+      <div className="work-cover">
+        {project.slug === 'skaters-ecommerce' ? (
+          <Image
+            className="work-cover-image"
+            src="/work/skaters-storefront.png"
+            alt={locale === 'id' ? 'Halaman toko Skaters' : 'Skaters storefront'}
+            width={1898}
+            height={894}
+            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1400px) 50vw, 680px"
+          />
+        ) : (
+          <>
+            <Icon className="work-cover-icon" size={36} strokeWidth={1.5} aria-hidden="true" />
+            <span className="work-cover-title" aria-hidden="true">
+              {project.title}
+            </span>
+          </>
+        )}
       </div>
       <div className="work-card-info">
-        <div>
-          <p className="eyebrow">{project.category[locale]}</p>
+        <div className="work-card-heading">
           <h3>{project.title}</h3>
+          <ArrowUpRight className="work-card-arrow" size={22} aria-hidden="true" />
         </div>
+        <p className="work-card-context">{project.category[locale]}</p>
         <p>{project.summary[locale]}</p>
+        <ul className="work-card-stack" aria-label={locale === 'id' ? 'Teknologi' : 'Technologies'}>
+          {project.stack.map((technology) => (
+            <li key={technology}>{technology}</li>
+          ))}
+        </ul>
       </div>
     </Link>
   )
@@ -104,33 +126,11 @@ export function ProjectCTA({ locale }: { locale: Locale }) {
   return (
     <section className="project-cta">
       <div className="shell cta-layout">
-        <p className="eyebrow">{locale === 'id' ? 'Mulai dari masalahnya' : 'Start with the problem'}</p>
-        <h2>
-          {locale === 'id' ? (
-            <>
-              Apa yang menahan
-              <br />
-              bisnis Anda berkembang?
-            </>
-          ) : (
-            <>
-              What is holding
-              <br />
-              your business back?
-            </>
-          )}
-        </h2>
-        <div>
-          <p>
-            {locale === 'id'
-              ? 'Ceritakan proses yang merepotkan, sistem yang mulai kewalahan, atau ide yang ingin diwujudkan'
-              : 'Tell us about the slow workflow, the system you have outgrown, or the product you want to build'}
-          </p>
-          <Link className="button button-light" href={'/' + locale + '/consultation'}>
-            {locale === 'id' ? 'Diskusikan proyek' : 'Discuss a project'}
-            <ArrowUpRight size={22} />
-          </Link>
-        </div>
+        <h2>{locale === 'id' ? 'Ada proyek yang ingin dibahas?' : 'Have a project in mind?'}</h2>
+        <Link className="button button-primary" href={'/' + locale + '/consultation'}>
+          {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'}
+          <ArrowUpRight size={22} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )
@@ -148,7 +148,7 @@ export function Breadcrumbs({
       <Link href={'/' + locale}>Lanss</Link>
       {items.map((item) => (
         <span key={item.label}>
-          <ArrowRight size={11} />
+          <ArrowRight size={11} aria-hidden="true" />
           {item.href ? (
             <Link href={item.href}>{item.label}</Link>
           ) : (

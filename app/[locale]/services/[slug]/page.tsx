@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: Props) {
                 : 'Scope, timing, and technical needs are established after understanding your workflow and business constraints'}
             </p>
             <Link className="button" href={'/' + locale + '/consultation?service=' + service.slug}>
-              {locale === 'id' ? 'Diskusikan kebutuhan' : 'Discuss your needs'}
+              {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'}
               <ArrowUpRight size={20} />
             </Link>
           </aside>

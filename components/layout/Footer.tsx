@@ -4,27 +4,23 @@ import { site, type Locale } from '@/data/studio'
 
 export function Footer({ locale }: { locale: Locale }) {
   return (
-    <footer className="site-footer">
-      <div className="shell">
-        <div className="footer-top">
-          <p>
-            {locale === 'id' ? 'Teknologi yang mengikuti bisnis Anda' : 'Software built around your business'}
-          </p>
-          <a href={'mailto:' + site.email}>
-            {locale === 'id' ? 'Sapa lewat email' : 'Say hello by email'} <ArrowUpRight size={18} />
-          </a>
-        </div>
-        <Link className="footer-wordmark" href={'/' + locale} aria-label="Lanss home">
+    <footer className="site-footer shell">
+      <div className="footer-top">
+        <Link className="wordmark" href={'/' + locale} aria-label="Lanss home">
           lanss<span>↗</span>
         </Link>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Lanss · Indonesia / Remote</span>
-          <div>
-            <Link href={'/' + locale + '/privacy'}>{locale === 'id' ? 'Privasi' : 'Privacy'}</Link>
-            <a href={site.github}>GitHub ↗</a>
-            <a href={site.linkedin}>LinkedIn ↗</a>
-          </div>
-          <span>{locale === 'id' ? 'Dijalankan langsung oleh Alan' : 'Founded & operated by Alan'}</span>
+        <a className="footer-email" href={'mailto:' + site.email}>
+          {site.email}
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Lanss</span>
+        <span>{locale === 'id' ? 'Dijalankan langsung oleh Alan' : 'Founded & operated by Alan'}</span>
+        <div>
+          <a href={site.github}>GitHub</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <Link href={'/' + locale + '/privacy'}>{locale === 'id' ? 'Privasi' : 'Privacy'}</Link>
         </div>
       </div>
     </footer>

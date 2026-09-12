@@ -1,103 +1,86 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Code2 } from 'lucide-react'
+import { BlurFade } from '@/components/ui/blur-fade'
+import { MagicCard } from '@/components/ui/magic-card'
+import { ProjectCTA, ServiceList } from '@/components/studio/Primitives'
 import { services, site, work } from '@/data/studio'
-import { pageLocale, pageMetadata, jsonLd } from '@/lib/site'
-import { ProjectCTA, SectionHeading, ServiceList, WorkCard } from '@/components/studio/Primitives'
+import { jsonLd, pageLocale, pageMetadata } from '@/lib/site'
 
 const copy = {
   id: {
     title: 'Software untuk bisnis yang terus berkembang',
     description:
-      'Lanss membantu bisnis merancang sistem operasional, membangun produk digital, dan mengotomasi pekerjaan berulang',
-    hero: (
+      'Lanss membangun sistem bisnis, produk digital, dan otomasi AI untuk bisnis yang berkembang di Indonesia dan internasional',
+    headline: (
       <>
-        Software yang
+        Software yang pas
         <br />
-        bekerja untuk
-        <br />
-        <span>bisnis Anda</span>
+        buat bisnis Anda
       </>
     ),
     intro:
-      'Dari operasional yang masih manual sampai produk digital berikutnya, Lanss membantu Anda merancang, membangun, dan mengembangkan sistem yang tepat',
-    project: 'Diskusikan proyek',
-    work: 'Lihat karya',
-    base: 'Berbasis di Indonesia · Terbuka untuk kerja remote',
-    strip: ['Sistem bisnis', 'Produk digital', 'AI & otomasi', 'Partner teknologi'],
-    problemTitle: 'Bisnis berkembang,\nsistem ikut tertinggal?',
-    problems: [
-      [
-        'Terlalu banyak kerja manual',
-        'Data disalin berulang, persetujuan terselip di chat, dan spreadsheet makin sulit diandalkan',
-      ],
-      [
-        'Aplikasi jalan sendiri-sendiri',
-        'Informasi terpisah di banyak tempat, membuat tim sulit melihat gambaran yang utuh',
-      ],
-      [
-        'Sistem perlu terus berkembang',
-        'Ada fitur yang dibutuhkan, integrasi baru, dan perbaikan yang menunggu dikerjakan',
-      ],
+      'Aplikasi web, sistem operasional, dan otomasi yang dirancang dan dikerjakan langsung bersama Alan',
+    contact: 'Diskusi proyek',
+    viewWork: 'Lihat karya',
+    workTitle: 'Pilihan proyek',
+    workDescription: 'Pilihan proyek pribadi, freelance, dan kontribusi melalui pekerjaan profesional',
+    featuredContext: 'Commerce · Kontribusi open source',
+    featuredDescription: 'Modul toko dan notifikasi pesanan untuk platform commerce open source',
+    featuredRole: 'Kontribusi Alan pada backend',
+    caseStudy: 'Lihat case study',
+    source: 'Storefront oleh Inifarhan',
+    servicesTitle: 'Yang bisa kita kerjakan bersama',
+    servicesDescription:
+      'Mulai dari satu proses yang merepotkan, sampai aplikasi yang perlu dibangun dari awal',
+    processTitle: 'Mulai kecil, kerjakan dengan jelas',
+    steps: [
+      ['Ceritakan kebutuhannya', 'Kita bahas cara kerja tim Anda dan bagian yang ingin diperbaiki'],
+      ['Sepakati lingkupnya', 'Tentukan prioritas, hasil yang akan diserahkan, dan cara menilai hasilnya'],
+      ['Lihat perkembangannya', 'Demo bertahap memberi ruang untuk mencoba dan memberi masukan'],
+      ['Lanjutkan yang dibutuhkan', 'Setelah rilis, kita bisa melanjutkan fitur, integrasi, dan perbaikan'],
     ],
-    process: [
-      ['Pahami', 'Mulai dari proses bisnis, hambatan, dan hasil yang ingin dicapai'],
-      ['Rancang', 'Tentukan solusi, ruang lingkup, dan prioritas yang masuk akal'],
-      ['Bangun', 'Implementasi bertahap dengan demo, pengujian, dan dokumentasi'],
-      ['Kembangkan', 'Evaluasi penggunaan nyata dan tentukan perbaikan berikutnya'],
-    ],
-    founder: 'Satu partner, dari percakapan pertama sampai sistem berjalan',
+    founderTitle: 'Kenalan, saya Alan',
     founderBody:
-      'Lanss didirikan dan dijalankan oleh Alan, Maulana Kayyis Purnadiva, seorang full stack engineer dengan pengalaman aplikasi bisnis, integrasi AI, dan sistem informasi pendidikan',
-    retainer: 'Peluncuran bukan\nakhir pekerjaan',
-    retainerBody:
-      'Bisnis berubah, software Anda juga perlu berkembang, Continuous Engineering memberi ruang untuk fitur baru, perbaikan, integrasi, dan keputusan teknis secara berkelanjutan',
+      'Engineer di balik Lanss, saya mengerjakan aplikasi bisnis, integrasi API, dan otomasi, Anda berdiskusi langsung dengan orang yang membangun sistemnya',
+    founderLink: 'Tentang studio',
   },
   en: {
     title: 'Software systems for growing businesses',
     description:
       'Lanss builds business systems, digital products, and AI automation for growing businesses in Indonesia and beyond',
-    hero: (
+    headline: (
       <>
-        Software that
+        Software that fits
         <br />
-        works for
-        <br />
-        <span>your business</span>
+        the way you work
       </>
     ),
-    intro:
-      'From the operations you run today to the product you want to launch next, Lanss helps you design, build, and improve the right software systems',
-    project: 'Discuss a project',
-    work: 'View our work',
-    base: 'Based in Indonesia · Working remotely',
-    strip: ['Business systems', 'Digital products', 'AI & automation', 'Technology partnership'],
-    problemTitle: 'Business is growing\nYour systems should too',
-    problems: [
-      [
-        'Too much manual work',
-        'Copying the same data, chasing approvals in chat, and keeping spreadsheets in sync',
-      ],
-      [
-        'Tools that do not connect',
-        'Information sits in different places, making it difficult to see the full picture',
-      ],
-      [
-        'Software that needs to evolve',
-        'New features, integrations, and improvements need someone to see them through',
-      ],
+    intro: 'Web applications, business systems, and automation, designed and built directly with Alan',
+    contact: 'Discuss a project',
+    viewWork: 'View work',
+    workTitle: 'Selected work',
+    workDescription:
+      'Selected personal projects, freelance work, and contributions through professional roles',
+    featuredContext: 'Commerce · Open-source contribution',
+    featuredDescription: 'Store modules and order notifications for an open-source commerce platform',
+    featuredRole: 'Alan contributed to the backend',
+    caseStudy: 'View case study',
+    source: 'Storefront by Inifarhan',
+    servicesTitle: 'What we can build together',
+    servicesDescription:
+      'Start with a process that needs fixing, or an application that needs to be built from scratch',
+    processTitle: 'Start small, keep the work clear',
+    steps: [
+      ['Talk through the need', 'We discuss how your team works and what you want to improve'],
+      ['Agree on the scope', 'Set priorities, deliverables, and how we will assess the result'],
+      ['See it take shape', 'Regular demos leave room to try things and give feedback'],
+      ['Build on what works', 'After launch, we can continue with features, integrations, and fixes'],
     ],
-    process: [
-      ['Understand', 'Start with your operations, the bottlenecks, and the outcome you need'],
-      ['Design', 'Agree on a practical solution, a clear scope, and the right priorities'],
-      ['Build', 'Deliver in stages with demos, testing, and documentation'],
-      ['Improve', 'Review real usage and decide what the business needs next'],
-    ],
-    founder: 'One partner, from the first conversation to the working system',
+    founderTitle: 'Meet Alan',
     founderBody:
-      'Lanss is founded and operated by Alan, Maulana Kayyis Purnadiva, a full stack engineer with experience in business applications, AI integration, and education information systems',
-    retainer: 'Launch is just\nthe beginning',
-    retainerBody:
-      'Your business changes, and your software should keep up, Continuous Engineering makes room for new features, fixes, integrations, and ongoing technical decisions',
+      'The engineer behind Lanss, I work on business applications, API integrations, and automation, you speak directly with the person building your software',
+    founderLink: 'About the studio',
   },
 }
 
@@ -109,9 +92,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await pageLocale(params)
   const c = copy[locale]
-  const selected = work
-    .filter((project) => ['emis-government', 'skaters-ecommerce'].includes(project.slug))
-    .reverse()
+  const furtherWork = work.filter((project) => project.slug !== 'skaters-ecommerce')
   return (
     <main id="main">
       <script
@@ -137,215 +118,134 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
       <section className="shell hero">
-        <div className="hero-meta">
-          <p className="eyebrow">
-            <span className="status-dot" /> Independent technology studio
-          </p>
-          <span className="mono">IDN · REMOTE</span>
-        </div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <h1>{c.hero}</h1>
+        <div className="hero-copy">
+          <BlurFade delay={0.02}>
+            <p className="hero-eyebrow">Independent technology studio</p>
+          </BlurFade>
+          <BlurFade delay={0.1}>
+            <h1>{c.headline}</h1>
+          </BlurFade>
+          <BlurFade delay={0.18}>
             <p className="hero-description">{c.intro}</p>
+          </BlurFade>
+          <BlurFade delay={0.24}>
             <div className="hero-actions">
               <Link className="button" href={'/' + locale + '/consultation'}>
-                {c.project}
-                <ArrowUpRight size={21} />
+                {c.contact}
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link className="text-link" href={'/' + locale + '/work'}>
-                {c.work}
-                <ArrowRight size={18} />
+                {c.viewWork}
+                <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
+          </BlurFade>
+        </div>
+        <BlurFade delay={0.12} className="hero-art">
+          <Image
+            src="/studio/assembly.webp"
+            width={1448}
+            height={1086}
+            alt=""
+            priority
+            sizes="(max-width: 767px) 100vw, 50vw"
+          />
+        </BlurFade>
+      </section>
+      <section className="shell section selected-work" id="work">
+        <div className="section-heading">
+          <div>
+            <h2>{c.workTitle}</h2>
+            <p>{c.workDescription}</p>
           </div>
-          <div
-            className="hero-diagram"
-            aria-label={
-              locale === 'id'
-                ? 'Sistem yang menghubungkan operasional, data, dan pelanggan'
-                : 'Systems connecting operations, data, and customers'
-            }
-            role="img"
+        </div>
+        <MagicCard className="featured-project">
+          <Link
+            href={'/' + locale + '/work/skaters-ecommerce'}
+            className="featured-image"
+            aria-label={c.caseStudy + ': Skaters'}
           >
-            <div className="diagram-label mono">THE CONNECTED BUSINESS</div>
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="core-mark">
-              L<span>↗</span>
-            </div>
-            <div className="diagram-item diagram-a">
-              <span className="diagram-symbol">↳</span>
-              <span>
-                {locale === 'id' ? 'Operasional' : 'Operations'}
-                <small>01 / SYSTEMS</small>
-              </span>
-            </div>
-            <div className="diagram-item diagram-b">
-              <span className="diagram-symbol">⌘</span>
-              <span>
-                {locale === 'id' ? 'Alur kerja' : 'Workflows'}
-                <small>02 / AUTOMATION</small>
-              </span>
-            </div>
-            <div className="diagram-item diagram-c">
-              <span className="diagram-symbol">↗</span>
-              <span>
-                {locale === 'id' ? 'Pelanggan' : 'Customers'}
-                <small>03 / PRODUCTS</small>
-              </span>
-            </div>
-            <div className="diagram-bottom">
-              <span className="status-dot" />
-              {locale === 'id' ? 'Dirancang untuk bekerja bersama' : 'Designed to work together'}
-            </div>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <span>{c.base}</span>
-          <a href="#services" className="scroll-link">
-            {locale === 'id' ? 'Jelajahi Lanss' : 'Explore Lanss'}
-            <ArrowDown size={15} />
-          </a>
-        </div>
-      </section>
-      <div className="capability-strip">
-        <div className="shell">
-          {c.strip.map((label) => (
-            <span key={label}>
-              <span>+</span>
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-      <section className="section shell" id="services">
-        <SectionHeading
-          number="01"
-          label={locale === 'id' ? 'Yang kami kerjakan' : 'What we do'}
-          title={
-            locale === 'id'
-              ? 'Dari masalah bisnis\nke sistem yang bekerja'
-              : 'Business problems\nMeet working systems'
-          }
-        />
-        <ServiceList locale={locale} />
-      </section>
-      <section className="section problems-section">
-        <div className="shell problems-layout">
-          <div>
-            <p className="eyebrow">02 / {locale === 'id' ? 'Titik awal' : 'A familiar starting point'}</p>
-            <h2>{c.problemTitle}</h2>
-            <p className="section-lead">
-              {locale === 'id'
-                ? 'Solusi yang tepat dimulai dari memahami pekerjaan sehari-hari, sebelum menentukan teknologinya'
-                : 'The right solution starts with understanding the day-to-day work, before choosing the technology'}
+            <Image
+              src="/work/skaters-storefront.png"
+              width={1898}
+              height={894}
+              alt={
+                locale === 'id'
+                  ? 'Halaman depan storefront open source Skaters'
+                  : 'Skaters open-source storefront homepage'
+              }
+              sizes="(max-width: 767px) 100vw, 65vw"
+            />
+          </Link>
+          <div className="featured-info">
+            <p className="project-category">{c.featuredContext}</p>
+            <h3>Skaters</h3>
+            <p>{c.featuredDescription}</p>
+            <p className="project-role">
+              <Code2 size={16} aria-hidden="true" />
+              {c.featuredRole}
             </p>
-          </div>
-          <div className="problem-list">
-            {c.problems.map(([title, body], index) => (
-              <div key={title}>
-                <span className="mono">0{index + 1}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section shell">
-        <SectionHeading
-          number="03"
-          label={locale === 'id' ? 'Pengalaman terpilih' : 'Selected experience'}
-          title={
-            locale === 'id'
-              ? 'Ada pekerjaan nyata\ndi balik pendekatan ini'
-              : 'Real work behind\nthe approach'
-          }
-          link={locale === 'id' ? 'Semua karya' : 'All work'}
-          href={'/' + locale + '/work'}
-        />
-        <p className="work-context">
-          {locale === 'id'
-            ? 'Pilihan kontribusi Alan melalui pekerjaan profesional, proyek pribadi, dan open source'
-            : 'Selected contributions by Alan through professional roles, personal projects, and open source'}
-        </p>
-        <div className="work-grid">
-          {selected.map((project, index) => (
-            <WorkCard key={project.slug} project={project} locale={locale} index={index} />
-          ))}
-        </div>
-      </section>
-      <section className="section shell process-section">
-        <SectionHeading
-          number="04"
-          label={locale === 'id' ? 'Cara kerja' : 'How we work'}
-          title={
-            locale === 'id'
-              ? 'Jelas dari awal\nBerkembang bersama'
-              : 'Clear from the start\nBuilt to keep moving'
-          }
-        />
-        <div className="process-grid">
-          {c.process.map(([title, body], index) => (
-            <div key={title}>
-              <div className="process-number">
-                <span>0{index + 1}</span>
-                <ArrowRight size={21} />
-              </div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="retainer-section">
-        <div className="shell retainer-layout">
-          <div className="retainer-art" aria-hidden="true">
-            <span>↗</span>
-            <span>↗</span>
-            <span>↗</span>
-          </div>
-          <div>
-            <p className="eyebrow">05 / CONTINUOUS ENGINEERING</p>
-            <h2>{c.retainer}</h2>
-            <p>{c.retainerBody}</p>
-            <ul className="retainer-points">
-              {(locale === 'id'
-                ? ['Prioritas yang disepakati', 'Iterasi dan integrasi', 'Evaluasi berkala']
-                : ['Agreed priorities', 'Iterations and integrations', 'Regular reviews']
-              ).map((point) => (
-                <li key={point}>
-                  <Check size={17} />
-                  {point}
-                </li>
-              ))}
-            </ul>
-            <Link className="text-link" href={'/' + locale + '/services/continuous-engineering'}>
-              {locale === 'id' ? 'Kenali cara kerjanya' : 'Explore the engagement'}
-              <ArrowUpRight size={20} />
+            <Link className="text-link" href={'/' + locale + '/work/skaters-ecommerce'}>
+              {c.caseStudy}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
+            <a className="source-credit" href="https://github.com/lanss-id/skaters">
+              {c.source}
+            </a>
           </div>
+        </MagicCard>
+        <div className="further-work">
+          {furtherWork.map((project) => (
+            <Link key={project.slug} href={'/' + locale + '/work/' + project.slug}>
+              <span>
+                <strong>{project.title}</strong>
+                <small>{project.category[locale]}</small>
+              </span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </Link>
+          ))}
         </div>
       </section>
-      <section className="section shell founder-layout">
-        <div className="founder-stamp">
-          <span className="mono">FOUNDER / ENGINEER</span>
-          <div>
-            Alan<span>↗</span>
+      <section className="section services-section" id="services">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <h2>{c.servicesTitle}</h2>
+              <p>{c.servicesDescription}</p>
+            </div>
           </div>
-          <span className="mono">INDONESIA · REMOTE</span>
+          <ServiceList locale={locale} />
+        </div>
+      </section>
+      <section className="shell section process-section" id="process">
+        <h2>{c.processTitle}</h2>
+        <div className="process-list">
+          {c.steps.map(([title, description]) => (
+            <article key={title}>
+              <span className="process-check">
+                <Check size={18} aria-hidden="true" />
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="shell founder-section" id="about">
+        <div className="founder-identity">
+          <span className="founder-monogram" aria-hidden="true">
+            a
+          </span>
+          <span>
+            Maulana Kayyis Purnadiva<small>Founder & engineer</small>
+          </span>
         </div>
         <div>
-          <p className="eyebrow">
-            06 / {locale === 'id' ? 'Orang di balik Lanss' : 'The person behind Lanss'}
-          </p>
-          <h2>{c.founder}</h2>
+          <h2>{c.founderTitle}</h2>
           <p>{c.founderBody}</p>
           <Link className="text-link" href={'/' + locale + '/about'}>
-            {locale === 'id' ? 'Tentang studio' : 'About the studio'}
-            <ArrowUpRight size={18} />
+            {c.founderLink}
+            <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </section>

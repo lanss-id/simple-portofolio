@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
@@ -50,25 +51,39 @@ export default async function WorkDetailPage({ params }: Props) {
           <h1>{project.title}</h1>
           <p>{project.summary[locale]}</p>
         </header>
+        {slug === 'skaters-ecommerce' && (
+          <figure className="case-image">
+            <Image
+              src="/work/skaters-storefront.png"
+              alt={locale === 'id' ? 'Halaman depan toko Skaters' : 'The Skaters storefront homepage'}
+              width={1898}
+              height={894}
+              sizes="(max-width: 800px) 100vw, 1200px"
+            />
+            <figcaption>
+              <a href="https://github.com/lanss-id/skaters">
+                {locale === 'id'
+                  ? 'Storefront oleh Inifarhan, kontribusi Alan pada backend'
+                  : 'Storefront by Inifarhan, Alan contributed to the backend'}
+              </a>
+            </figcaption>
+          </figure>
+        )}
         <article className="section detail-grid">
           <div className="prose">
             <section>
-              <p className="eyebrow">01 / {locale === 'id' ? 'Konteks' : 'Context'}</p>
               <h2>{locale === 'id' ? 'Latar belakang pekerjaan' : 'The context behind the work'}</h2>
               <p>{project.context[locale]}</p>
             </section>
             <section>
-              <p className="eyebrow">02 / {locale === 'id' ? 'Masalah' : 'Problem'}</p>
               <h2>{locale === 'id' ? 'Yang perlu diselesaikan' : 'What needed to be solved'}</h2>
               <p>{project.problem[locale]}</p>
             </section>
             <section>
-              <p className="eyebrow">03 / {locale === 'id' ? 'Implementasi' : 'Implementation'}</p>
               <h2>{locale === 'id' ? 'Pendekatan teknisnya' : 'The engineering approach'}</h2>
               <p>{project.solution[locale]}</p>
             </section>
             <section>
-              <p className="eyebrow">04 / {locale === 'id' ? 'Hasil' : 'Outcome'}</p>
               <h2>{locale === 'id' ? 'Hasil pekerjaan' : 'What the work delivered'}</h2>
               <p>{project.outcome[locale]}</p>
             </section>

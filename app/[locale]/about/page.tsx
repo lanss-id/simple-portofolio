@@ -125,9 +125,8 @@ export default async function AboutPage({ params }: Props) {
             title={locale === 'id' ? 'Teknologi mengikuti kebutuhan' : 'The need comes before the technology'}
           />
           <div className="principles-grid">
-            {principles.map(([title, description], index) => (
+            {principles.map(([title, description]) => (
               <article className="prose" key={title}>
-                <p className="eyebrow">0{index + 1}</p>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </article>

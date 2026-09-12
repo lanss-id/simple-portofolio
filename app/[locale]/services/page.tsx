@@ -78,9 +78,8 @@ export default async function ServicesPage({ params }: Props) {
             }
           />
           <div className="principles-grid">
-            {steps.map(([title, description], index) => (
+            {steps.map(([title, description]) => (
               <article className="prose" key={title}>
-                <p className="eyebrow">0{index + 1}</p>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </article>
