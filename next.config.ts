@@ -3,6 +3,10 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
+  experimental: {
+    // Restored compiler caches served stale CSS after a production rebuild
+    turbopackFileSystemCacheForBuild: false,
+  },
   async redirects() {
     return [
       { source: '/:locale(en|id)/contact', destination: '/:locale/consultation', permanent: true },
