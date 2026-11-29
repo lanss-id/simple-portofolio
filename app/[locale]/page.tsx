@@ -1,36 +1,44 @@
-import Image from 'next/image'
+import { TechHeadline } from '@/components/reactbits/TechHeadline'
+import { Item, Press, Reveal, Stagger } from '@/components/motion/Reveal'
+import { HeroPortrait } from '@/components/studio/HeroPortrait'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Check, Code2 } from 'lucide-react'
-import { BlurFade } from '@/components/ui/blur-fade'
-import { MagicCard } from '@/components/ui/magic-card'
-import { ProjectCTA, ServiceList } from '@/components/studio/Primitives'
+import { ArrowUpRight } from 'lucide-react'
+import { SakugaButton } from '@/components/sakuga/SakugaButton'
+import { ProjectCTA } from '@/components/studio/Primitives'
 import { services, site, work } from '@/data/studio'
 import { jsonLd, pageLocale, pageMetadata } from '@/lib/site'
 
 const copy = {
   id: {
-    title: 'Software untuk bisnis yang terus berkembang',
+    title: 'Alan, full-stack engineer di Jakarta',
     description:
-      'Lanss membangun sistem bisnis, produk digital, dan otomasi AI untuk bisnis yang berkembang di Indonesia dan internasional',
+      'Portofolio Maulana Kayyis Purnadiva (Alan), full-stack engineer di Jakarta yang membangun aplikasi web, integrasi API, dan otomasi AI',
+    kicker: 'lanss // alan, full-stack engineer',
+    headlineLines: ['YOO IM', 'FULLSTACK', 'AI DEV'],
+    headlineLabel: 'YOO IM FULLSTACK AI DEV',
     headline: (
       <>
-        Software yang pas
-        <br />
-        buat bisnis Anda
+        YOO IM FULLSTACK AI DEV
       </>
     ),
-    intro:
-      'Aplikasi web, sistem operasional, dan otomasi yang dirancang dan dikerjakan langsung bersama Alan',
-    contact: 'Diskusi proyek',
+    facts: [
+      ['stack', 'Next.js / Node / Postgres'],
+      ['fokus', 'API / otomasi / AI'],
+      ['lokasi', 'Jakarta, UTC+7'],
+    ],
+    quote: 'Anda berdiskusi langsung dengan orang yang menulis kodenya.',
+    role: 'full-stack engineer',
+    intro: 'Saya membangun aplikasi web, integrasi API, dan otomasi AI.',
+    contact: 'Ayo ngobrol',
     viewWork: 'Lihat karya',
     workTitle: 'Pilihan proyek',
-    workDescription: 'Pilihan proyek pribadi, freelance, dan kontribusi melalui pekerjaan profesional',
+    workDescription: 'Buka kartu untuk case study lengkap',
     featuredContext: 'Commerce · Kontribusi open source',
     featuredDescription: 'Modul toko dan notifikasi pesanan untuk platform commerce open source',
     featuredRole: 'Kontribusi Alan pada backend',
     caseStudy: 'Lihat case study',
     source: 'Storefront oleh Inifarhan',
-    servicesTitle: 'Yang bisa kita kerjakan bersama',
+    servicesTitle: 'Layanan',
     servicesDescription:
       'Mulai dari satu proses yang merepotkan, sampai aplikasi yang perlu dibangun dari awal',
     processTitle: 'Mulai kecil, kerjakan dengan jelas',
@@ -42,45 +50,52 @@ const copy = {
     ],
     founderTitle: 'Kenalan, saya Alan',
     founderBody:
-      'Engineer di balik Lanss, saya mengerjakan aplikasi bisnis, integrasi API, dan otomasi, Anda berdiskusi langsung dengan orang yang membangun sistemnya',
-    founderLink: 'Tentang studio',
+      'Saya full-stack engineer di Jakarta. Saya mengerjakan aplikasi web, integrasi API, dan otomasi, dan memelihara repro-doctor yang open source',
+    founderLink: 'Tentang saya',
   },
   en: {
-    title: 'Software systems for growing businesses',
+    title: 'Alan, full-stack engineer in Jakarta',
     description:
-      'Lanss builds business systems, digital products, and AI automation for growing businesses in Indonesia and beyond',
+      'Portfolio of Maulana Kayyis Purnadiva (Alan), a full-stack engineer in Jakarta building web apps, API integrations and AI automation',
+    kicker: 'lanss // alan, full-stack engineer',
+    headlineLines: ['YOO IM', 'FULLSTACK', 'AI DEV'],
+    headlineLabel: 'YOO IM FULLSTACK AI DEV',
     headline: (
       <>
-        Software that fits
-        <br />
-        the way you work
+        YOO IM FULLSTACK AI DEV
       </>
     ),
-    intro: 'Web applications, business systems, and automation, designed and built directly with Alan',
-    contact: 'Discuss a project',
+    facts: [
+      ['stack', 'Next.js / Node / Postgres'],
+      ['focus', 'APIs / automation / AI'],
+      ['base', 'Jakarta, UTC+7'],
+    ],
+    quote: 'You talk to the person who writes the code.',
+    role: 'full-stack engineer',
+    intro: 'I build web apps, API integrations and AI automation.',
+    contact: "Let's talk",
     viewWork: 'View work',
     workTitle: 'Selected work',
-    workDescription:
-      'Selected personal projects, freelance work, and contributions through professional roles',
+    workDescription: 'Open a card for the full case study',
     featuredContext: 'Commerce · Open-source contribution',
     featuredDescription: 'Store modules and order notifications for an open-source commerce platform',
     featuredRole: 'Alan contributed to the backend',
     caseStudy: 'View case study',
     source: 'Storefront by Inifarhan',
-    servicesTitle: 'What we can build together',
+    servicesTitle: 'Services',
     servicesDescription:
       'Start with a process that needs fixing, or an application that needs to be built from scratch',
     processTitle: 'Start small, keep the work clear',
     steps: [
-      ['Talk through the need', 'We discuss how your team works and what you want to improve'],
-      ['Agree on the scope', 'Set priorities, deliverables, and how we will assess the result'],
+      ['Talk through the need', 'We talk through how your team works and what you want to improve'],
+      ['Agree on the scope', 'Set priorities, deliverables, and how to judge the result'],
       ['See it take shape', 'Regular demos leave room to try things and give feedback'],
-      ['Build on what works', 'After launch, we can continue with features, integrations, and fixes'],
+      ['Build on what works', 'After launch, I can keep going with features, integrations, and fixes'],
     ],
     founderTitle: 'Meet Alan',
     founderBody:
-      'The engineer behind Lanss, I work on business applications, API integrations, and automation, you speak directly with the person building your software',
-    founderLink: 'About the studio',
+      'I am a full-stack engineer in Jakarta. I work on web applications, API integrations and automation, and I maintain the open-source repro-doctor',
+    founderLink: 'About me',
   },
 }
 
@@ -92,162 +107,93 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await pageLocale(params)
   const c = copy[locale]
-  const furtherWork = work.filter((project) => project.slug !== 'skaters-ecommerce')
   return (
-    <main id="main">
+    <main id="main" className="cy">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: jsonLd({
             '@context': 'https://schema.org',
-            '@type': 'ProfessionalService',
-            '@id': site.url + '/#studio',
-            name: 'Lanss',
+            '@type': 'Person',
+            '@id': site.url + '/#alan',
+            name: 'Maulana Kayyis Purnadiva',
+            alternateName: ['Alan', 'Lanss'],
+            jobTitle: 'Full-stack engineer',
             url: site.url,
             description: c.description,
-            areaServed: ['Indonesia', 'Worldwide'],
-            founder: {
-              '@type': 'Person',
-              name: 'Maulana Kayyis Purnadiva',
-              alternateName: 'Alan',
-              sameAs: [site.github, site.linkedin],
-            },
             sameAs: [site.github, site.linkedin],
             knowsAbout: services.map((service) => service.title.en),
           }),
         }}
       />
-      <section className="shell hero">
-        <div className="hero-copy">
-          <BlurFade delay={0.02}>
-            <p className="hero-eyebrow">Independent technology studio</p>
-          </BlurFade>
-          <BlurFade delay={0.1}>
-            <h1>{c.headline}</h1>
-          </BlurFade>
-          <BlurFade delay={0.18}>
-            <p className="hero-description">{c.intro}</p>
-          </BlurFade>
-          <BlurFade delay={0.24}>
+      <section className="shell n-hero">
+        <p className="n-kicker">
+          <i aria-hidden="true" />
+          <span className="kicker-text">
+            {c.kicker}
+            <b className="cursor" aria-hidden="true" />
+          </span>
+        </p>
+        <TechHeadline lines={c.headlineLines} label={c.headlineLabel} />
+        <HeroPortrait alt={locale === 'id' ? 'Foto Maulana Kayyis Purnadiva (Alan)' : 'Portrait of Maulana Kayyis Purnadiva (Alan)'} />
+        <div className="n-hero-row">
+          <div>
+            <p>{c.intro}</p>
             <div className="hero-actions">
-              <Link className="button" href={'/' + locale + '/consultation'}>
-                {c.contact}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
+              <Press>
+                <SakugaButton href={'/' + locale + '/consultation'}>{c.contact}</SakugaButton>
+              </Press>
               <Link className="text-link" href={'/' + locale + '/work'}>
                 {c.viewWork}
-                <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
-          </BlurFade>
+          </div>
+          <dl className="n-facts">
+            {c.facts.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <BlurFade delay={0.12} className="hero-art">
-          <Image
-            src="/studio/assembly.webp"
-            width={1448}
-            height={1086}
-            alt=""
-            priority
-            sizes="(max-width: 767px) 100vw, 50vw"
-          />
-        </BlurFade>
       </section>
-      <section className="shell section selected-work" id="work">
-        <div className="section-heading">
-          <div>
-            <h2>{c.workTitle}</h2>
-            <p>{c.workDescription}</p>
-          </div>
-        </div>
-        <MagicCard className="featured-project">
-          <Link
-            href={'/' + locale + '/work/skaters-ecommerce'}
-            className="featured-image"
-            aria-label={c.caseStudy + ': Skaters'}
-          >
-            <Image
-              src="/work/skaters-storefront.png"
-              width={1898}
-              height={894}
-              alt={
-                locale === 'id'
-                  ? 'Halaman depan storefront open source Skaters'
-                  : 'Skaters open-source storefront homepage'
-              }
-              sizes="(max-width: 767px) 100vw, 65vw"
-            />
-          </Link>
-          <div className="featured-info">
-            <p className="project-category">{c.featuredContext}</p>
-            <h3>Skaters</h3>
-            <p>{c.featuredDescription}</p>
-            <p className="project-role">
-              <Code2 size={16} aria-hidden="true" />
-              {c.featuredRole}
-            </p>
-            <Link className="text-link" href={'/' + locale + '/work/skaters-ecommerce'}>
-              {c.caseStudy}
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-            <a className="source-credit" href="https://github.com/lanss-id/skaters">
-              {c.source}
-            </a>
-          </div>
-        </MagicCard>
-        <div className="further-work">
-          {furtherWork.map((project) => (
-            <Link key={project.slug} href={'/' + locale + '/work/' + project.slug}>
-              <span>
-                <strong>{project.title}</strong>
-                <small>{project.category[locale]}</small>
-              </span>
-              <ArrowUpRight size={20} aria-hidden="true" />
-            </Link>
+      <section className="shell n-sec" id="work">
+        <Reveal className="n-sec-head">
+          <span>01</span>
+          <h2>{c.workTitle}</h2>
+          <span className="jp" lang="ja">作品</span>
+          <p>{c.workDescription}</p>
+        </Reveal>
+        <Stagger className="cy-cards">
+          {work.map((p, i) => (
+            <Item key={p.slug}>
+              <Link className="cy-card" href={'/' + locale + '/work/' + p.slug}>
+                <span className="cy-no">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cy-tag">{p.kind[locale]}</span>
+                <h3>{p.title}</h3>
+                <p>{p.summary[locale]}</p>
+                <span className="cy-stack">{p.stack.slice(0, 4).map((x) => <code key={x}>{x}</code>)}</span>
+                <ArrowUpRight className="cy-go" aria-hidden="true" />
+              </Link>
+            </Item>
           ))}
-        </div>
+        </Stagger>
       </section>
-      <section className="section services-section" id="services">
-        <div className="shell">
-          <div className="section-heading">
-            <div>
-              <h2>{c.servicesTitle}</h2>
-              <p>{c.servicesDescription}</p>
-            </div>
-          </div>
-          <ServiceList locale={locale} />
-        </div>
-      </section>
-      <section className="shell section process-section" id="process">
-        <h2>{c.processTitle}</h2>
-        <div className="process-list">
-          {c.steps.map(([title, description]) => (
-            <article key={title}>
-              <span className="process-check">
-                <Check size={18} aria-hidden="true" />
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
+      <section className="shell n-sec" id="services">
+        <Reveal className="n-sec-head">
+          <span>02</span>
+          <h2>{c.servicesTitle}</h2>
+        </Reveal>
+        <Stagger className="cy-services">
+          {services.map((service) => (
+            <Item key={service.slug}>
+              <Link href={'/' + locale + '/services/' + service.slug}>
+                {service.title[locale]} <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Item>
           ))}
-        </div>
-      </section>
-      <section className="shell founder-section" id="about">
-        <div className="founder-identity">
-          <span className="founder-monogram" aria-hidden="true">
-            a
-          </span>
-          <span>
-            Maulana Kayyis Purnadiva<small>Founder & engineer</small>
-          </span>
-        </div>
-        <div>
-          <h2>{c.founderTitle}</h2>
-          <p>{c.founderBody}</p>
-          <Link className="text-link" href={'/' + locale + '/about'}>
-            {c.founderLink}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
+        </Stagger>
       </section>
       <ProjectCTA locale={locale} />
     </main>
