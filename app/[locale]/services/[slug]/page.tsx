@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="prose">
             <p className="eyebrow">{locale === 'id' ? 'Masalah yang ditangani' : 'The problem to solve'}</p>
             <h2>{service.problem[locale]}</h2>
-            <h3>{locale === 'id' ? 'Yang bisa kita kerjakan' : 'What we can work on'}</h3>
+            <h3>{locale === 'id' ? 'Yang bisa saya kerjakan' : 'What I can build'}</h3>
             <ul className="bullet-list">
               {service.deliverables[locale].map((deliverable) => (
                 <li key={deliverable}>{deliverable}</li>
@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: Props) {
                 : 'Scope, timing, and technical needs are established after understanding your workflow and business constraints'}
             </p>
             <Link className="button" href={'/' + locale + '/consultation?service=' + service.slug}>
-              {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'}
+              {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
               <ArrowUpRight size={20} />
             </Link>
           </aside>
