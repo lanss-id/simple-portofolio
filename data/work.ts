@@ -95,6 +95,16 @@ export const work: WorkProject[] = [
     ),
     links: [{ label: 'gamgen.ai', href: 'https://gamgen.ai' }],
     stack: ['TypeScript', 'React', 'Node.js', 'Job queues', 'MCP', 'ElevenLabs', 'Gemini TTS'],
+    image: {
+      src: '/work/gamgen-center-stage.jpg',
+      width: 1208,
+      height: 680,
+      alt: t('The public gamgen.ai landing page in a browser frame', 'Halaman publik gamgen.ai dalam bingkai browser'),
+      caption: t(
+        'The public gamgen.ai landing page, logged out. The product belongs to CFactory; this is the product, not my audio studio work',
+        'Halaman publik gamgen.ai tanpa login. Produk ini milik CFactory; ini produknya, bukan hasil kerja audio studio saya',
+      ),
+    },
     serviceSlug: 'ai-automation',
   },
   {
@@ -180,9 +190,9 @@ export const work: WorkProject[] = [
     ],
     stack: ['TypeScript', 'Node.js', 'Docker', 'OpenAI API'],
     image: {
-      src: '/work/repro-doctor-poster.jpg',
-      width: 1920,
-      height: 1080,
+      src: '/work/repro-doctor-center-stage.jpg',
+      width: 1208,
+      height: 680,
       alt: t('Poster of the Repro Doctor walkthrough video', 'Poster video penjelasan Repro Doctor'),
       caption: t('Poster from the project’s walkthrough video', 'Poster dari video penjelasan proyek'),
     },
