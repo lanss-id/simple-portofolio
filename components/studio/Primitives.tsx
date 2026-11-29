@@ -75,8 +75,9 @@ export function WorkCard({
   index: number
 }) {
   const icons: Record<string, LucideIcon> = {
-    'ai-trading-bot': ChartNoAxesCombined,
-    'horizon-banking': Landmark,
+    gamgen: Boxes,
+    'repro-doctor': Workflow,
+    'trading-holic': ChartNoAxesCombined,
     'emis-government': Database,
   }
   const Icon = icons[project.slug] || Boxes
@@ -87,14 +88,14 @@ export function WorkCard({
       href={'/' + locale + '/work/' + project.slug}
     >
       <div className="work-cover">
-        {project.slug === 'skaters-ecommerce' ? (
+        {project.image ? (
           <Image
             className="work-cover-image"
-            src="/work/skaters-storefront.png"
-            alt={locale === 'id' ? 'Halaman toko Skaters' : 'Skaters storefront'}
-            width={1898}
-            height={894}
-            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1400px) 50vw, 680px"
+            src={project.image.src}
+            alt={project.image.alt[locale]}
+            width={project.image.width}
+            height={project.image.height}
+            sizes="(max-width: 767px) calc(100vw - 32px), 50vw"
           />
         ) : (
           <>
@@ -128,7 +129,7 @@ export function ProjectCTA({ locale }: { locale: Locale }) {
       <div className="shell cta-layout">
         <h2>{locale === 'id' ? 'Ada proyek yang ingin dibahas?' : 'Have a project in mind?'}</h2>
         <Link className="button button-primary" href={'/' + locale + '/consultation'}>
-          {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'}
+          {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
           <ArrowUpRight size={22} aria-hidden="true" />
         </Link>
       </div>
