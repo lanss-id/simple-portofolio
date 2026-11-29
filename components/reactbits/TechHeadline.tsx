@@ -1,0 +1,69 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import TechText from './TechText'
+
+// Hero headline built from React Bits Tech Text, one line per canvas. The real text stays in the DOM
+// (readable without JS, selectable, announced by screen readers) and is only made transparent once the canvases run.
+export function TechHeadline({ lines, label }: { lines: string[]; label: string }) {
+  const [ready, setReady] = useState(false)
+  const [small, setSmall] = useState(false)
+  useEffect(() => {
+    const q = window.matchMedia('(max-width: 860px)')
+    const on = () => setSmall(q.matches)
+    on()
+    q.addEventListener('change', on)
+    setReady(true)
+    return () => q.removeEventListener('change', on)
+  }, [])
+  const [avail, setAvail] = useState(300)
+  useEffect(() => {
+    const on = () => setAvail(window.innerWidth - 32 - 36)
+    on()
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  // Mono glyphs are ~0.6em wide. Every canvas fits itself to its own box, so lines of different length used to end up at
+  // different sizes. Wrap long lines on purpose (max 16 chars) and give every line the same size, fitted to the longest.
+  const rows = lines.flatMap((line, src) => {
+    if (line.length <= 16 || !line.includes(' ')) return [{ text: line, src }]
+    const cut = line.lastIndexOf(" ", 16) > 0 ? line.lastIndexOf(" ", 16) : line.indexOf(' ')
+    return [{ text: line.slice(0, cut), src }, { text: line.slice(cut + 1), src }]
+  })
+  const longest = Math.max(...rows.map((r) => r.text.length))
+  const colWidth = small ? avail : 640
+  const size = Math.min(small ? 54 : 76, Math.floor((colWidth * 0.86) / (longest * 0.6)))
+  // TechText also fits each canvas to its box height by the ink of its own text (descenders shrink a line), so the box
+  // must be tall enough to never bind; the extra height is pulled back with a negative margin to keep the lines tight.
+  const h = Math.round(size * 1.6)
+  const pull = -Math.round(size * (small ? 0.3 : 0.35))
+  return (
+    <h1 className={'tt-h1' + (ready ? ' tt-ready' : '')} aria-label={label}>
+      {rows.map(({ text: line, src: i }, k) => (
+        <span className="tt-line" key={line + k} style={{ height: h, marginBottom: pull }}>
+          <span className="tt-text" aria-hidden="true">{line}</span>
+          {ready && (
+            <span className="tt-canvas" aria-hidden="true">
+              <TechText
+                text={line}
+                fontWeight={800}
+                fontSize={size}
+                letterSpacing={-0.02}
+                color={i === 1 ? '#5ee7ff' : '#ffffff'}
+                accentColor="#2b59ff"
+                align="left"
+                intro="assemble"
+                introDuration={1.4}
+                sweep={false}
+                labels={false}
+                specks={6}
+                draggable={false}
+                clickKick={false}
+              />
+            </span>
+          )}
+        </span>
+      ))}
+    </h1>
+  )
+}

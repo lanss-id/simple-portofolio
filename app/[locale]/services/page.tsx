@@ -64,13 +64,13 @@ export default async function ServicesPage({ params }: Props) {
               : 'From operational systems to automation and ongoing engineering, start with the problem that needs solving'}
           </p>
         </header>
-        <section className="section" aria-label={locale === 'id' ? 'Layanan Lanss' : 'Lanss services'}>
+        <section className="section" aria-label={locale === 'id' ? 'Layanan freelance' : 'Freelance services'}>
           <ServiceList locale={locale} />
         </section>
         <section className="section">
           <SectionHeading
             number="01"
-            label={locale === 'id' ? 'Cara kerja' : 'How we work'}
+            label={locale === 'id' ? 'Cara kerja' : 'How I work'}
             title={
               locale === 'id'
                 ? 'Kebutuhan bisnis menentukan langkahnya'

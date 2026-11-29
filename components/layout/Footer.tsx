@@ -1,13 +1,16 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { ClosingSpotlight } from './ClosingSpotlight'
 import { site, type Locale } from '@/data/studio'
 
 export function Footer({ locale }: { locale: Locale }) {
   return (
+    <>
+    <ClosingSpotlight locale={locale} />
     <footer className="site-footer shell">
       <div className="footer-top">
         <Link className="wordmark" href={'/' + locale} aria-label="Lanss home">
-          lanss<span>↗</span>
+          <span className="logo-mark" aria-hidden="true" />
         </Link>
         <a className="footer-email" href={'mailto:' + site.email}>
           {site.email}
@@ -16,7 +19,7 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Lanss</span>
-        <span>{locale === 'id' ? 'Dijalankan langsung oleh Alan' : 'Founded & operated by Alan'}</span>
+        <span>{locale === 'id' ? 'Alan, full-stack engineer' : 'Alan, full-stack engineer'}</span>
         <div>
           <a href={site.github}>GitHub</a>
           <a href={site.linkedin}>LinkedIn</a>
@@ -24,5 +27,6 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
     </footer>
+    </>
   )
 }

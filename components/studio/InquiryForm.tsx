@@ -1,5 +1,6 @@
 'use client'
 
+import { SakugaToast } from '@/components/sakuga/SakugaToast'
 import { useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
@@ -98,7 +99,7 @@ function attribution() {
   }
 }
 
-export function InquiryForm({ locale, initialService }: { locale: Locale; initialService: string }) {
+export function InquiryForm({ locale, initialService, inactive = false }: { locale: Locale; initialService: string; inactive?: boolean }) {
   const [state, setState] = useState<FormState>({ kind: 'idle' })
   const attempt = useRef<{ payload: string; id: string } | null>(null)
   const feedback = useRef<HTMLDivElement>(null)
@@ -195,6 +196,7 @@ export function InquiryForm({ locale, initialService }: { locale: Locale; initia
   if (state.kind === 'success')
     return (
       <div ref={feedback} tabIndex={-1} className="success-panel" role="status">
+        <SakugaToast message={c.saved} />
         <CheckCircle2 size={32} />
         <h2>{c.saved}</h2>
         <p>{c.success}</p>
@@ -213,6 +215,11 @@ export function InquiryForm({ locale, initialService }: { locale: Locale; initia
       noValidate
       aria-label={locale === 'id' ? 'Form inquiry proyek' : 'Project inquiry form'}
     >
+      {inactive && (
+        <p className="form-inactive" role="note">
+          {locale === 'id' ? 'Pratinjau: pengiriman email belum aktif, gunakan email langsung di samping untuk sementara' : 'Preview: email delivery is not active yet, use direct email beside this for now'}
+        </p>
+      )}
       <noscript>
         <p className="note">{c.nojs}</p>
       </noscript>

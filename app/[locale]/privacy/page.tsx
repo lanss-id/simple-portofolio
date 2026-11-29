@@ -38,8 +38,8 @@ export default async function PrivacyPage({ params }: Props) {
             <h2>{locale === 'id' ? 'Pengelola situs' : 'Who runs this website'}</h2>
             <p>
               {locale === 'id'
-                ? 'Situs ini dikelola oleh Maulana Kayyis Purnadiva melalui Lanss, studio teknologi independen'
-                : 'This website is operated by Maulana Kayyis Purnadiva through Lanss, an independent technology studio'}
+                ? 'Situs ini dikelola oleh Maulana Kayyis Purnadiva melalui Lanss, identitas kerja freelance saya'
+                : 'This website is operated by Maulana Kayyis Purnadiva through Lanss, my freelance practice'}
             </p>
           </section>
           <section>
@@ -89,7 +89,7 @@ export default async function PrivacyPage({ params }: Props) {
             </p>
             <p>
               {locale === 'id'
-                ? 'Jika Anda memilih menghubungi Lanss melalui email atau WhatsApp, pesan juga diproses oleh penyedia layanan tersebut berdasarkan kebijakan privasinya masing-masing'
+                ? 'Jika Anda memilih menghubungi saya melalui email atau WhatsApp, pesan juga diproses oleh penyedia layanan tersebut berdasarkan kebijakan privasinya masing-masing'
                 : 'If you choose to contact Lanss by email or WhatsApp, those messages are also processed by the respective providers under their own privacy policies'}
             </p>
           </section>
@@ -97,8 +97,8 @@ export default async function PrivacyPage({ params }: Props) {
             <h2>{locale === 'id' ? 'Permintaan terkait data' : 'Requests about your information'}</h2>
             <p>
               {locale === 'id'
-                ? 'Untuk meminta akses, koreksi, atau penghapusan informasi yang Anda kirimkan, hubungi Lanss melalui email di bawah ini, sertakan alamat email yang digunakan saat menghubungi kami agar inquiry dapat ditemukan'
-                : 'To request access, correction, or deletion of information you submitted, contact Lanss at the email below, include the email address you used to contact us so the inquiry can be located'}
+                ? 'Untuk meminta akses, koreksi, atau penghapusan informasi yang Anda kirimkan, hubungi saya melalui email di bawah ini, sertakan alamat email yang digunakan saat menghubungi saya agar inquiry dapat ditemukan'
+                : 'To request access, correction, or deletion of information you submitted, contact me at the email below, include the email address you used to contact me so the inquiry can be located'}
             </p>
             <p>
               <a className="text-link" href={'mailto:' + site.email}>
