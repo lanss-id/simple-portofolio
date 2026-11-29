@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: Props) {
     '/work',
     locale === 'id' ? 'Proyek & Pengalaman' : 'Work & Experience',
     locale === 'id'
-      ? 'Pilihan proyek founder Lanss dalam sistem bisnis, integrasi AI, commerce, dan API, dengan konteks serta kontribusi yang dijelaskan'
-      : 'Selected work by the Lanss founder in business systems, AI integration, commerce, and APIs, with clear context and contribution',
+      ? 'Pilihan proyek Alan dalam sistem bisnis, integrasi AI, commerce, dan API, dengan konteks serta kontribusi yang dijelaskan'
+      : 'Selected work by Alan in business systems, AI integration, commerce, and APIs, with clear context and contribution',
   )
 }
 
@@ -30,8 +30,8 @@ export default async function WorkPage({ params }: Props) {
           </h1>
           <p>
             {locale === 'id'
-              ? 'Pilihan pekerjaan freelance, proyek pribadi, kontribusi open source, dan pengalaman kerja founder Lanss, dengan peran dan konteks di setiap proyek'
-              : 'Selected freelance work, personal projects, open-source contributions, and employment experience from the Lanss founder, with the role and context of each project'}
+              ? 'Pilihan pekerjaan freelance, proyek pribadi, kontribusi open source, dan pengalaman kerja Alan, dengan peran dan konteks di setiap proyek'
+              : 'Selected freelance work, personal projects, open-source contributions, and employment experience from Alan, with the role and context of each project'}
           </p>
         </header>
         <section
