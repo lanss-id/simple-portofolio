@@ -51,52 +51,73 @@ export default async function WorkDetailPage({ params }: Props) {
           <h1>{project.title}</h1>
           <p>{project.summary[locale]}</p>
         </header>
-        {slug === 'skaters-ecommerce' && (
+        {project.image && (
           <figure className="case-image">
-            <Image
-              src="/work/skaters-storefront.png"
-              alt={locale === 'id' ? 'Halaman depan toko Skaters' : 'The Skaters storefront homepage'}
-              width={1898}
-              height={894}
-              sizes="(max-width: 800px) 100vw, 1200px"
-            />
-            <figcaption>
-              <a href="https://github.com/lanss-id/skaters">
-                {locale === 'id'
-                  ? 'Storefront oleh Inifarhan, kontribusi Alan pada backend'
-                  : 'Storefront by Inifarhan, Alan contributed to the backend'}
-              </a>
-            </figcaption>
+            <Image src={project.image.src} alt={project.image.alt[locale]} width={project.image.width} height={project.image.height} sizes="(max-width: 800px) 100vw, 1200px" />
+            <figcaption>{project.image.caption[locale]}</figcaption>
           </figure>
         )}
         <article className="section detail-grid">
           <div className="prose">
             <section>
-              <h2>{locale === 'id' ? 'Latar belakang pekerjaan' : 'The context behind the work'}</h2>
+              <h2>{locale === 'id' ? 'Konteks' : 'Context'}</h2>
               <p>{project.context[locale]}</p>
             </section>
             <section>
-              <h2>{locale === 'id' ? 'Yang perlu diselesaikan' : 'What needed to be solved'}</h2>
+              <h2>{locale === 'id' ? 'Masalah' : 'The problem'}</h2>
               <p>{project.problem[locale]}</p>
             </section>
             <section>
-              <h2>{locale === 'id' ? 'Pendekatan teknisnya' : 'The engineering approach'}</h2>
-              <p>{project.solution[locale]}</p>
+              <h2>{locale === 'id' ? 'Yang saya kerjakan' : 'What I did'}</h2>
+              <ul>
+                {project.contribution.map((item) => (
+                  <li key={item.en}>{item[locale]}</li>
+                ))}
+              </ul>
             </section>
             <section>
-              <h2>{locale === 'id' ? 'Hasil pekerjaan' : 'What the work delivered'}</h2>
-              <p>{project.outcome[locale]}</p>
+              <h2>{locale === 'id' ? 'Keputusan teknis dan alasannya' : 'Technical decisions and why'}</h2>
+              {project.decisions.map((decision) => (
+                <div key={decision.title.en}>
+                  <h3>{decision.title[locale]}</h3>
+                  <p>{decision.body[locale]}</p>
+                </div>
+              ))}
+            </section>
+            <section>
+              <h2>{locale === 'id' ? 'Bukti' : 'Evidence'}</h2>
+              <ul>
+                {project.evidence.map((item) => (
+                  <li key={item.en}>{item[locale]}</li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h2>{locale === 'id' ? 'Batasan' : 'Limits'}</h2>
+              <p>{project.limits[locale]}</p>
             </section>
           </div>
           <aside className="detail-aside prose">
-            <p className="eyebrow">{locale === 'id' ? 'Peran founder' : 'Founder’s role'}</p>
+            <p className="eyebrow">{locale === 'id' ? 'Peran' : 'Role'}</p>
             <h3>{project.role[locale]}</h3>
+            <p className="chips"><span className="chip">{project.kind[locale]}</span></p>
             <p className="eyebrow">{locale === 'id' ? 'Teknologi' : 'Technology'}</p>
             <ul className="tag-list">
               {project.stack.map((technology) => (
                 <li key={technology}>{technology}</li>
               ))}
             </ul>
+            {project.links.length > 0 && (
+              <>
+                <p className="eyebrow">{locale === 'id' ? 'Tautan' : 'Links'}</p>
+                {project.links.map((link) => (
+                  <a key={link.href} className="text-link" href={link.href} rel="noopener noreferrer">
+                    {link.label}
+                    <ArrowUpRight size={18} />
+                  </a>
+                ))}
+              </>
+            )}
             {service && (
               <>
                 <p className="eyebrow">{locale === 'id' ? 'Layanan terkait' : 'Related service'}</p>
