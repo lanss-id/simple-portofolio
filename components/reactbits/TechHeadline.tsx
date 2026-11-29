@@ -54,11 +54,13 @@ export function TechHeadline({ lines, label }: { lines: string[]; label: string 
                 align="left"
                 intro="assemble"
                 introDuration={1.4}
-                sweep={false}
+                sweep={true}
+                reveal="letter"
+                speed={0.8}
                 labels={false}
                 specks={6}
                 draggable={false}
-                clickKick={false}
+                clickKick={true}
               />
             </span>
           )}
