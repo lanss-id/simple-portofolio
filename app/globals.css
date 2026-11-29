@@ -845,9 +845,14 @@ textarea:focus-visible {
 .work-skaters-ecommerce .work-cover {
   justify-content: center;
 }
+.work-cover.work-cover-shot {
+  padding: 0;
+}
 .work-cover-image {
   width: 100%;
-  border-radius: 6px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
   transition: transform 0.3s;
 }
 .work-card:hover .work-cover-image {

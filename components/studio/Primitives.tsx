@@ -87,7 +87,7 @@ export function WorkCard({
       className={'work-card work-' + project.slug}
       href={'/' + locale + '/work/' + project.slug}
     >
-      <div className="work-cover">
+      <div className={project.image ? "work-cover work-cover-shot" : "work-cover"}>
         {project.image ? (
           <Image
             className="work-cover-image"
