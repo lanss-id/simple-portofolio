@@ -37,7 +37,9 @@ export function Navbar({ locale }: { locale: Locale }) {
   const links = [
     { path: 'services', label: locale === 'id' ? 'Layanan' : 'Services' },
     { path: 'work', label: locale === 'id' ? 'Karya' : 'Work' },
-    { path: 'about', label: 'Studio' },
+    { path: 'about', label: 'About' },
+    { path: 'blog', label: 'Blog' },
+    { path: 'cv', label: 'CV' },
   ]
   const close = () => setOpen(false)
   return (
@@ -52,7 +54,7 @@ export function Navbar({ locale }: { locale: Locale }) {
     >
       <nav className="shell navigation" aria-label={locale === 'id' ? 'Navigasi utama' : 'Main navigation'}>
         <Link className="wordmark" href={'/' + locale} onClick={close} aria-label="Lanss home">
-          lanss<span>↗</span>
+          <span className="logo-mark" aria-hidden="true" />
         </Link>
         <div className="desktop-links">
           {links.map((link) => (
@@ -69,7 +71,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           <LocaleSwitch locale={locale} href={alternate} onClick={close} />
         </Suspense>
         <Link className="nav-cta" href={'/' + locale + '/consultation'}>
-          {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'} <ArrowUpRight size={17} />
+          {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"} <ArrowUpRight size={17} />
         </Link>
         <button
           className="menu-toggle"
@@ -103,7 +105,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             </Link>
           ))}
           <Link href={'/' + locale + '/consultation'} onClick={close}>
-            {locale === 'id' ? 'Diskusi proyek' : 'Discuss a project'}
+            {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
             <ArrowUpRight size={20} />
           </Link>
         </nav>
