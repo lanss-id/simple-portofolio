@@ -1,18 +1,20 @@
 import { ArrowUpRight } from 'lucide-react'
+import { CalBooking } from '@/components/studio/CalBooking'
 import { InquiryForm } from '@/components/studio/InquiryForm'
 import { Breadcrumbs } from '@/components/studio/Primitives'
 import { site, services } from '@/data/studio'
 import { pageLocale, pageMetadata } from '@/lib/site'
 import { inquiryStorageConfigured } from '@/lib/leads/store'
+import { emailDeliveryConfigured } from '@/lib/leads/notify'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await pageLocale(params)
   return pageMetadata(
     locale,
     '/consultation',
-    locale === 'id' ? 'Diskusikan proyek' : 'Discuss a project',
+    locale === 'id' ? 'Ayo ngobrol' : "Let's talk",
     locale === 'id'
-      ? 'Ceritakan kebutuhan bisnis Anda, diskusikan sistem bisnis, produk digital, otomasi, atau pengembangan berkelanjutan bersama Lanss'
+      ? 'Ceritakan kebutuhan bisnis Anda, diskusikan sistem bisnis, produk digital, otomasi, atau pengembangan berkelanjutan bersama Alan'
       : 'Tell Lanss about your business, discuss custom software, digital products, automation, or ongoing engineering',
   )
 }
@@ -34,7 +36,7 @@ export default async function Consultation({
       <div className="page-intro shell">
         <Breadcrumbs
           locale={locale}
-          items={[{ label: locale === 'id' ? 'Diskusi proyek' : 'Discuss a project' }]}
+          items={[{ label: locale === 'id' ? 'Ayo ngobrol' : "Let's talk" }]}
         />
         <p className="eyebrow">{locale === 'id' ? 'Mari mulai percakapan' : 'Let us start a conversation'}</p>
         <h1>
@@ -65,12 +67,12 @@ export default async function Consultation({
             {(locale === 'id'
               ? [
                   'Alan meninjau kebutuhan dan konteks bisnis Anda',
-                  'Kami menghubungi Anda lewat email untuk memperjelas kebutuhan',
+                  'Saya menghubungi Anda lewat email untuk memperjelas kebutuhan',
                   'Jika sesuai, kita sepakati langkah berikutnya, ruang lingkup, dan pendekatan kerja',
                 ]
               : [
                   'Alan reviews your needs and business context',
-                  'We follow up by email to understand the details',
+                  'I follow up by email to understand the details',
                   'If there is a fit, we agree on the next step, scope, and approach',
                 ]
             ).map((step, index) => (
@@ -95,13 +97,12 @@ export default async function Consultation({
             </p>
           </div>
         </aside>
-        {inquiryStorageConfigured() ? (
-          <InquiryForm locale={locale} initialService={initialService} />
-        ) : (
+        <InquiryForm locale={locale} initialService={initialService} inactive={!(inquiryStorageConfigured() || emailDeliveryConfigured())} />
+        {!(inquiryStorageConfigured() || emailDeliveryConfigured()) && (
           <section className="form-panel direct-contact">
             <p className="eyebrow">{locale === 'id' ? 'Terhubung langsung' : 'Connect directly'}</p>
             <h2>
-              {locale === 'id' ? 'Ceritakan lewat email atau WhatsApp' : 'Tell us by email or WhatsApp'}
+              {locale === 'id' ? 'Ceritakan lewat email atau WhatsApp' : 'Tell me by email or WhatsApp'}
             </h2>
             <p>
               {locale === 'id'
@@ -116,7 +117,7 @@ export default async function Consultation({
                   site.email +
                   '?subject=' +
                   encodeURIComponent(
-                    locale === 'id' ? 'Diskusi proyek bersama Lanss' : 'Project inquiry for Lanss',
+                    locale === 'id' ? 'Diskusi proyek bersama Alan' : 'Project inquiry for Lanss',
                   )
                 }
               >
@@ -130,6 +131,9 @@ export default async function Consultation({
             </div>
           </section>
         )}
+      </div>
+      <div className="shell" style={{ paddingBottom: 72 }}>
+        <CalBooking locale={locale} />
       </div>
     </main>
   )
