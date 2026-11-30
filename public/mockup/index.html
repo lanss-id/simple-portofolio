@@ -17,6 +17,7 @@ html{background:var(--bg)}
 body{margin:0;font:400 16px/1.5 var(--text);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 .page{position:relative;overflow-x:clip;transition:transform 750ms var(--morph);transform-origin:50% 0}
 html.case-open .page{transform:scale(.97)}
+html.case-open,html.case-open body{overflow:hidden}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 a{color:inherit}
 /* ambient blobs */
@@ -104,7 +105,7 @@ html:not(.go) .pillnav{opacity:0}
 .pc .chip{align-self:flex-start;padding:.3em .8em;border-radius:99px;background:var(--acc);color:#fff;font-weight:600;font-size:1em}
 .pc .bars{display:flex;align-items:flex-end;gap:5%;flex:1;margin-top:4%}
 .pc .bars u{flex:1;border-radius:6px 6px 0 0;background:var(--acc);opacity:.85;text-decoration:none}
-.pc img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+.pc img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 .t1{background:linear-gradient(150deg,#232a6b,#4a56d6);--acc:#4a56d6}
 .t2{background:linear-gradient(150deg,#c8402a,#f09a3c);--acc:#c8402a}
 .t3{background:linear-gradient(150deg,#0b6b4a,#74c043);--acc:#0b6b4a}
@@ -118,8 +119,8 @@ h2.sec{margin:0 0 28px;font:500 clamp(30px,4.2vw,56px)/1 var(--font);letter-spac
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
 .about p{margin:0 0 16px;font-size:clamp(18px,1.8vw,24px);line-height:1.4;max-width:30ch;letter-spacing:-.01em}
 .about p.sm{font-size:16px;color:var(--muted);max-width:44ch}
-.portrait{border-radius:var(--r);background:linear-gradient(160deg,#e9c9a0,#d9a52b);aspect-ratio:4/5;overflow:hidden;position:relative}
-.portrait img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.portrait{border-radius:var(--r);background:#d9d9d9;aspect-ratio:1/1;overflow:hidden;position:relative}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .ul{position:relative;text-decoration:none;color:var(--muted);transition:color 300ms var(--ease)}
 .ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 450ms var(--ease)}
 .ul:hover{color:var(--ink)}.ul:hover::after{transform:scaleX(1);transform-origin:left}
@@ -133,7 +134,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 .case.open{visibility:visible;pointer-events:auto}
 .scrim{position:absolute;inset:0;background:rgba(10,11,14,0);backdrop-filter:blur(0);transition:background 750ms var(--morph),backdrop-filter 750ms var(--morph),-webkit-backdrop-filter 750ms var(--morph)}
 .case.show .scrim{background:rgba(10,11,14,.35);backdrop-filter:blur(8px)}
-.sheet{position:absolute;inset:24px;background:var(--sheet);border-radius:40px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(10,11,14,.18);clip-path:var(--clip,inset(0 round 40px))}
+.sheet{position:absolute;inset:24px;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--sheet);border-radius:40px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(10,11,14,.18);clip-path:var(--clip,inset(0 round 40px))}
 .sheet.morph{transition:clip-path 750ms var(--morph)}
 .sheet .hd{height:min(52vh,460px);position:relative;display:flex;align-items:flex-end;padding:clamp(20px,4vw,48px);color:#fff}
 .sheet .hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -163,6 +164,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
   .x{top:22px;right:22px}
   .tile-tip{display:none}
   .sheet dl{grid-template-columns:1fr}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:1ms!important;animation-duration:1ms!important;animation-delay:0s!important}
@@ -210,7 +212,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
         <p data-reveal="words" data-i18n="about_p1">Gue bikin aplikasi web, integrasi API, dan otomasi AI.</p>
         <p class="sm" data-reveal="words" data-i18n="about_p2">Full-stack engineer. Kerja di produk tim dan proyek sendiri, dari backend sampai UI.</p>
       </div>
-      <div class="portrait"><img src="assets/portrait-cutout.webp" alt="Alan" loading="lazy"></div>
+      <div class="portrait"><img src="assets/portrait-linkedin.jpg" alt="Alan" loading="lazy"></div>
     </div>
   </section>
 
@@ -226,7 +228,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 
 <div class="case" id="case" aria-hidden="true">
   <div class="scrim" id="scrim"></div>
-  <div class="sheet" id="sheet"></div>
+  <div class="sheet" id="sheet" data-lenis-prevent tabindex="-1"></div>
   <button class="x" id="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
 
@@ -335,7 +337,7 @@ function openCase(i,t){
   cs.classList.add('open');cs.setAttribute('aria-hidden','false');
   sheet.style.setProperty('--clip',clipFrom(t));void sheet.offsetWidth;
   document.documentElement.classList.add('case-open');lenis&&lenis.stop();tip.classList.remove('show');
-  requestAnimationFrame(()=>{sheet.classList.add('morph');sheet.style.setProperty('--clip','inset(0 round 40px)');cs.classList.add('show')});
+  requestAnimationFrame(()=>{sheet.classList.add('morph');sheet.style.setProperty('--clip','inset(0 round 40px)');cs.classList.add('show');sheet.focus({preventScroll:true})});
 }
 function closeCase(){
   if(!cs.classList.contains('open'))return;
