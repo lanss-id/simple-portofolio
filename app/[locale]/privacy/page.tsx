@@ -56,6 +56,24 @@ export default async function PrivacyPage({ params }: Props) {
             </p>
           </section>
           <section>
+            <h2>{locale === 'id' ? 'Booking jadwal dan Google Calendar' : 'Booking and Google Calendar'}</h2>
+            <p>
+              {locale === 'id'
+                ? 'Kalau lo booking jadwal konsultasi, sistem booking (Cal.diy) nyimpen nama, alamat email, dan slot waktu yang lo pilih, plus catatan yang lo tulis sendiri'
+                : 'If you book a consultation slot, the booking system (Cal.diy) stores your name, email address, and the time slot you choose, together with any note you add yourself'}
+            </p>
+            <p>
+              {locale === 'id'
+                ? 'Aplikasi booking ini terhubung ke Google Calendar milik gue. Data Google Calendar cuma dipake buat ngecek jadwal gue yang bentrok dan bikin event booking lo. Data itu nggak dijual, nggak dibagi buat iklan, dan nggak dipake buat hal lain'
+                : 'The booking app is connected to my own Google Calendar. Google Calendar data is used only to check for conflicts with my schedule and to create the booking event for you. It is not sold, not shared for advertising, and not used for any other purpose'}
+            </p>
+            <p>
+              {locale === 'id'
+                ? 'Pemakaian info dari Google API mengikuti Kebijakan Data Pengguna Layanan Google API, termasuk persyaratan Penggunaan Terbatas'
+                : "The use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements"}
+            </p>
+          </section>
+          <section>
             <h2>
               {locale === 'id'
                 ? 'Sumber kunjungan dan session storage'
