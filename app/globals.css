@@ -918,6 +918,10 @@ textarea:focus-visible {
 .consultation-alt > :only-child {
   grid-column: 1 / -1;
 }
+.consultation-grid > aside {
+  position: sticky;
+  top: 112px;
+}
 .consultation-grid h2 {
   font-size: 27px;
   margin-bottom: 20px;
@@ -1325,7 +1329,8 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
     gap: 34px;
   }
-  .detail-aside {
+  .detail-aside,
+  .consultation-grid > aside {
     position: static;
   }
   .prose h2 {
