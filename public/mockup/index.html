@@ -124,6 +124,11 @@ html:not(.go) .pillnav{opacity:0}
 .art .tb{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.35em .5em;font-size:.72em;margin-top:.2em}
 .art .tb i{height:.7em;border-radius:99px;background:rgba(38,28,22,.12);display:block}
 .art .tb i.a{background:var(--acc);opacity:.6}
+.t3 .pc.c img{object-fit:cover;object-position:50% 0;background:#fff;animation:panY 22s ease-in-out 1.5s infinite alternate}
+.t4 .pc.c img{object-fit:cover;object-position:30% 50%;animation:panX 14s ease-in-out 1.5s infinite alternate}
+@keyframes panY{to{object-position:50% 100%}}
+@keyframes panX{to{object-position:75% 50%}}
+@media(prefers-reduced-motion:reduce){.t3 .pc.c img,.t4 .pc.c img{animation:none}}
 .t1{background:linear-gradient(150deg,#232a6b,#4a56d6);--acc:#4a56d6}
 .t2{background:linear-gradient(150deg,#c8402a,#f09a3c);--acc:#c8402a}
 .t3{background:linear-gradient(150deg,#0b6b4a,#74c043);--acc:#0b6b4a}
@@ -340,11 +345,11 @@ const P=[
   cat:{id:'Produk AI · Pekerjaan',en:'AI product · Employment'},kind:{id:'Produk tim',en:'Team product'},
   sum:{id:'Fitur audio generation dan MCP buat produk AI gambar, video, dan audio, dikerjain sebagai full-stack engineer dalam tim',en:'Audio generation and MCP features for an AI image, video and audio product, built as a full-stack engineer on a team'},
   role:{id:'Full-Stack Engineer di CFactory',en:'Full-Stack Engineer at CFactory'},stack:['TypeScript','React','MCP'],chips:['Audio studio','MCP UI','Speech-to-text']},
- {slug:'trading-holic',cls:'t3',title:'Trading Holic',
+ {slug:'trading-holic',cls:'t3',title:'Trading Holic',img:'assets/th-arch.png',nohd:1,
   cat:{id:'Otomasi AI · Proyek pribadi',en:'AI automation · Personal project'},kind:{id:'Proyek sendiri',en:'Own project'},
   sum:{id:'Bot Telegram yang baca tiga screenshot chart forex pake model vision terus bales dengan analisis terstruktur',en:'A Telegram bot that reads three forex chart screenshots with a vision model and replies with a structured analysis'},
   role:{id:'Proyek pribadi',en:'Personal project'},stack:['Telegram','Vision model','Database'],chips:['3 charts','Vision','Structured']},
- {slug:'emis-government',cls:'t4',title:'EMIS',
+ {slug:'emis-government',cls:'t4',title:'EMIS',img:'assets/emis-public-banner.png',nohd:1,
   cat:{id:'Sistem pendidikan · Pekerjaan',en:'Education systems · Employment'},kind:{id:'Sistem tim',en:'Team system'},
   sum:{id:'Kerjaan backend di API data pendidikan dalam sistem pemerintah yang udah jalan',en:'Backend work on education data APIs inside an existing government system'},
   role:{id:'Backend',en:'Backend'},stack:['API','Backend','Data'],chips:['Education data','APIs','Backend']}
@@ -417,7 +422,7 @@ $$('.tile').forEach(t=>{
 /* case overlay: clip-path morph from the tile rect */
 const cs=$('#case'),sheet=$('#sheet');let openTile=null;
 function sheetHTML(p){const L=I18N[lang];
-  const head=p.img?`<img src="${p.img}" alt="">`:`<div class="stg ${p.cls}" style="position:absolute;inset:0"></div>`;
+  const head=(p.img&&!p.nohd)?`<img src="${p.img}" alt="">`:`<div class="stg ${p.cls}" style="position:absolute;inset:0"></div>`;
   return `<div class="hd ${p.cls}">${head}</div><div class="body"><div class="kick fx" style="--k:0">${p.cat[lang]}</div><h2 class="fx" style="--k:1">${p.title}</h2><p class="lead fx" style="--k:2">${p.sum[lang]}</p>
   <dl class="fx" style="--k:3"><dt>${L.role_l}</dt><dd>${p.role[lang]}</dd><dt>${L.kind_l}</dt><dd>${p.kind[lang]}</dd><dt>${L.stack_l}</dt><dd><div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></dd></dl></div>`}
 function clipFrom(t){const r=t.getBoundingClientRect(),s=sheet.getBoundingClientRect();
