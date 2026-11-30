@@ -38,7 +38,7 @@ export function HeroPortrait({ alt }: { alt: string }) {
         transition={{ duration: 0.7, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
       >
         <motion.div className="portrait-img" style={{ x: imgX, y: imgY }}>
-          <Image src="/brand/portrait-cyber.webp" alt={alt} width={1085} height={1450} priority sizes="(max-width: 860px) 80vw, 400px" />
+          <Image src="/brand/portrait-comic.webp" alt={alt} width={1200} height={1200} priority sizes="(max-width: 860px) 80vw, 400px" />
         </motion.div>
       </motion.div>
     </div>
