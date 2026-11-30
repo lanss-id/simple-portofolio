@@ -98,6 +98,8 @@ export default async function Consultation({
           </div>
         </aside>
         <InquiryForm locale={locale} initialService={initialService} inactive={!(inquiryStorageConfigured() || emailDeliveryConfigured())} />
+      </div>
+      <div className="shell consultation-alt">
         {!(inquiryStorageConfigured() || emailDeliveryConfigured()) && (
           <section className="form-panel direct-contact">
             <p className="eyebrow">{locale === 'id' ? 'Terhubung langsung' : 'Connect directly'}</p>
@@ -131,8 +133,6 @@ export default async function Consultation({
             </div>
           </section>
         )}
-      </div>
-      <div className="shell" style={{ paddingBottom: 72 }}>
         <CalBooking locale={locale} />
       </div>
     </main>
