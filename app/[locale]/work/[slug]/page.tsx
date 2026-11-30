@@ -65,7 +65,7 @@ export default async function WorkDetailPage({ params }: Props) {
             nodes={workFlows[project.slug] ?? []}
             caption={
               project.slug === 'trading-holic'
-                ? locale === 'id' ? 'Alur satu pesan di bot, dari Telegram sampai balasan' : 'One message through the bot, from Telegram to reply'
+                ? locale === 'id' ? 'Alur satu pesan di botnya, dari Telegram sampai balesan' : 'One message through the bot, from Telegram to reply'
                 : locale === 'id' ? 'Sekilas: masalah, yang dibangun, bukti' : 'At a glance: problem, what was built, proof'
             }
           />
@@ -86,7 +86,7 @@ export default async function WorkDetailPage({ params }: Props) {
               <p>{project.problem[locale]}</p>
             </section>
             <section>
-              <h2>{locale === 'id' ? 'Yang saya kerjakan' : 'What I did'}</h2>
+              <h2>{locale === 'id' ? 'Yang gue kerjain' : 'What I did'}</h2>
               <ul>
                 {project.contribution.map((item) => (
                   <li key={item.en}>{item[locale]}</li>
@@ -94,7 +94,7 @@ export default async function WorkDetailPage({ params }: Props) {
               </ul>
             </section>
             <section>
-              <h2>{locale === 'id' ? 'Keputusan teknis dan alasannya' : 'Technical decisions and why'}</h2>
+              <h2>{locale === 'id' ? 'Keputusan teknis dan kenapa' : 'Technical decisions and why'}</h2>
               {project.decisions.map((decision) => (
                 <div key={decision.title.en}>
                   <h3>{decision.title[locale]}</h3>

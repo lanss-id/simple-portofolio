@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     '/consultation',
     locale === 'id' ? 'Ayo ngobrol' : "Let's talk",
     locale === 'id'
-      ? 'Ceritakan kebutuhan bisnis Anda, diskusikan sistem bisnis, produk digital, otomasi, atau pengembangan berkelanjutan bersama Alan'
+      ? 'Ceritain kebutuhan bisnis lo: sistem bisnis, produk digital, otomasi, atau pengembangan lanjutan bareng Alan'
       : 'Tell Lanss about your business, discuss custom software, digital products, automation, or ongoing engineering',
   )
 }
@@ -38,13 +38,13 @@ export default async function Consultation({
           locale={locale}
           items={[{ label: locale === 'id' ? 'Ayo ngobrol' : "Let's talk" }]}
         />
-        <p className="eyebrow">{locale === 'id' ? 'Mari mulai percakapan' : 'Let us start a conversation'}</p>
+        <p className="eyebrow">{locale === 'id' ? 'Mulai ngobrolnya gampang' : 'Let us start a conversation'}</p>
         <h1>
           {locale === 'id' ? (
             <>
               Mulai dari
               <br />
-              <span style={{ color: 'var(--accent)' }}>kebutuhan Anda</span>
+              <span style={{ color: 'var(--accent)' }}>kebutuhan lo</span>
             </>
           ) : (
             <>
@@ -56,19 +56,19 @@ export default async function Consultation({
         </h1>
         <p>
           {locale === 'id'
-            ? 'Tidak perlu punya spesifikasi lengkap, cukup ceritakan apa yang sedang dihadapi dan perubahan yang ingin dicapai'
+            ? 'Nggak perlu spesifikasi lengkap. Ceritain aja lagi ngadepin apa dan mau ngubah apa'
             : 'You do not need a complete specification, share what you are dealing with and what you would like to change'}
         </p>
       </div>
       <div className="shell consultation-grid">
         <aside>
-          <h2>{locale === 'id' ? 'Setelah Anda mengirim' : 'What happens next'}</h2>
+          <h2>{locale === 'id' ? 'Abis lo kirim' : 'What happens next'}</h2>
           <ol className="bullet-list">
             {(locale === 'id'
               ? [
-                  'Alan meninjau kebutuhan dan konteks bisnis Anda',
-                  'Saya menghubungi Anda lewat email untuk memperjelas kebutuhan',
-                  'Jika sesuai, kita sepakati langkah berikutnya, ruang lingkup, dan pendekatan kerja',
+                  'Gue baca dulu kebutuhan dan konteks bisnis lo',
+                  'Gue hubungin lo lewat email buat gali detailnya',
+                  'Kalau cocok, kita sepakatin langkah berikutnya, scope, dan cara kerjanya',
                 ]
               : [
                   'Alan reviews your needs and business context',
@@ -83,7 +83,7 @@ export default async function Consultation({
             ))}
           </ol>
           <div className="contact-options">
-            <p>{locale === 'id' ? 'Lebih nyaman ngobrol langsung?' : 'Prefer to get in touch directly?'}</p>
+            <p>{locale === 'id' ? 'Lebih enak langsung chat?' : 'Prefer to get in touch directly?'}</p>
             <a href={'mailto:' + site.email}>
               {site.email} <ArrowUpRight size={13} style={{ display: 'inline' }} />
             </a>
@@ -92,7 +92,7 @@ export default async function Consultation({
             </a>
             <p className="field-help">
               {locale === 'id'
-                ? 'Indonesia, UTC+7 · Komunikasi dalam Bahasa Indonesia dan Inggris'
+                ? 'Indonesia, UTC+7 · Bisa Bahasa Indonesia atau Inggris'
                 : 'Indonesia, UTC+7 · Communication in English and Bahasa Indonesia'}
             </p>
           </div>
@@ -102,13 +102,13 @@ export default async function Consultation({
       <div className="shell consultation-alt">
         {!(inquiryStorageConfigured() || emailDeliveryConfigured()) && (
           <section className="form-panel direct-contact">
-            <p className="eyebrow">{locale === 'id' ? 'Terhubung langsung' : 'Connect directly'}</p>
+            <p className="eyebrow">{locale === 'id' ? 'Kontak langsung' : 'Connect directly'}</p>
             <h2>
-              {locale === 'id' ? 'Ceritakan lewat email atau WhatsApp' : 'Tell me by email or WhatsApp'}
+              {locale === 'id' ? 'Ceritain lewat email atau WhatsApp' : 'Tell me by email or WhatsApp'}
             </h2>
             <p>
               {locale === 'id'
-                ? 'Sertakan nama, bisnis Anda, dan masalah yang ingin diselesaikan, Alan akan meninjau kebutuhan Anda dan menindaklanjuti percakapannya'
+                ? 'Tulis nama, bisnis lo, dan masalah yang mau diberesin. Gue baca, terus gue bales buat lanjutin obrolannya'
                 : 'Include your name, your business, and the problem you want to solve, Alan will review your needs and follow up on the conversation'}
             </p>
             <div className="contact-options">
@@ -127,7 +127,7 @@ export default async function Consultation({
                 <ArrowUpRight size={20} />
               </a>
               <a className="text-link" href={site.whatsapp}>
-                {locale === 'id' ? 'Diskusi di WhatsApp' : 'Discuss on WhatsApp'}
+                {locale === 'id' ? 'Ngobrol di WhatsApp' : 'Discuss on WhatsApp'}
                 <ArrowUpRight size={20} />
               </a>
             </div>

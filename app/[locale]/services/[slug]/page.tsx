@@ -74,23 +74,23 @@ export default async function ServicePage({ params }: Props) {
         </header>
         <section className="section detail-grid">
           <div className="prose">
-            <p className="eyebrow">{locale === 'id' ? 'Masalah yang ditangani' : 'The problem to solve'}</p>
+            <p className="eyebrow">{locale === 'id' ? 'Masalah yang diberesin' : 'The problem to solve'}</p>
             <h2>{service.problem[locale]}</h2>
-            <h3>{locale === 'id' ? 'Yang bisa saya kerjakan' : 'What I can build'}</h3>
+            <h3>{locale === 'id' ? 'Yang bisa gue kerjain' : 'What I can build'}</h3>
             <ul className="bullet-list">
               {service.deliverables[locale].map((deliverable) => (
                 <li key={deliverable}>{deliverable}</li>
               ))}
             </ul>
-            <h3>{locale === 'id' ? 'Arah hasilnya' : 'The intended outcome'}</h3>
+            <h3>{locale === 'id' ? 'Hasil akhirnya' : 'The intended outcome'}</h3>
             <p>{service.outcome[locale]}</p>
           </div>
           <aside className="detail-aside prose">
-            <p className="eyebrow">{locale === 'id' ? 'Sesuai untuk' : 'A good fit for'}</p>
+            <p className="eyebrow">{locale === 'id' ? 'Cocok buat' : 'A good fit for'}</p>
             <p>{service.fit[locale]}</p>
             <p className="note">
               {locale === 'id'
-                ? 'Lingkup, jadwal, dan kebutuhan teknis ditentukan setelah memahami proses dan batasan bisnis Anda'
+                ? 'Scope, jadwal, dan kebutuhan teknisnya ditentuin abis gue pahamin proses dan keterbatasan bisnis lo'
                 : 'Scope, timing, and technical needs are established after understanding your workflow and business constraints'}
             </p>
             <SakugaButton href={'/' + locale + '/consultation?service=' + service.slug}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: Props) {
           <FlowDiagram
             locale={locale}
             nodes={serviceFlows[service.slug] ?? []}
-            caption={locale === 'id' ? 'Alur layanan: dari masalah ke hasil' : 'How the service works: from problem to outcome'}
+            caption={locale === 'id' ? 'Alur layanannya: dari masalah ke hasil' : 'How the service works: from problem to outcome'}
           />
         </section>
         {relatedWork.length > 0 && (
@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
             <SectionHeading
               number="01"
               label={locale === 'id' ? 'Pengalaman terkait' : 'Related experience'}
-              title={locale === 'id' ? 'Lihat pendekatannya dalam proyek' : 'See the approach in practice'}
+              title={locale === 'id' ? 'Liat pendekatannya di proyek beneran' : 'See the approach in practice'}
             />
             <div className="work-grid">
               {relatedWork.map((project, index) => (

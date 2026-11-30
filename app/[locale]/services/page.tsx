@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
     '/services',
     locale === 'id' ? 'Layanan' : 'Services',
     locale === 'id'
-      ? 'Sistem bisnis, AI dan otomasi, serta pengembangan berkelanjutan untuk operasional bisnis yang berkembang'
+      ? 'Sistem bisnis, AI & otomasi, dan continuous engineering buat operasional bisnis yang berkembang'
       : 'Business systems, AI and automation, and continuous engineering for the operations of growing businesses',
   )
 }
@@ -21,16 +21,16 @@ export default async function ServicesPage({ params }: Props) {
     locale === 'id'
       ? [
           [
-            'Pahami prosesnya',
-            'Mulai dari cara bisnis Anda bekerja, hambatannya, dan hasil yang ingin dicapai',
+            'Pahamin prosesnya',
+            'Mulai dari cara bisnis lo jalan, di mana nyangkutnya, dan hasil yang lo mau',
           ],
           [
-            'Tentukan yang perlu dibangun',
-            'Pilih perubahan yang masuk akal, termasuk menggunakan atau menghubungkan aplikasi yang sudah ada',
+            'Tentuin apa yang perlu dibangun',
+            'Pilih perubahan yang paling masuk akal, termasuk pake atau nyambungin aplikasi yang udah ada',
           ],
           [
-            'Bangun dan tinjau bersama',
-            'Kerjakan lingkup yang disepakati, uji alur pengguna, dan tinjau hasil sebelum menentukan langkah berikutnya',
+            'Kerjain dan review bareng',
+            'Kerjain scope yang udah disepakatin, tes alur penggunanya, terus review hasilnya sebelum lanjut ke langkah berikutnya',
           ],
         ]
       : [
@@ -55,12 +55,12 @@ export default async function ServicesPage({ params }: Props) {
           <p className="eyebrow">{locale === 'id' ? 'Layanan' : 'Services'}</p>
           <h1>
             {locale === 'id'
-              ? 'Software yang mengikuti cara bisnis Anda bekerja'
+              ? 'Software yang ngikutin cara bisnis lo jalan'
               : 'Software that fits the way your business works'}
           </h1>
           <p>
             {locale === 'id'
-              ? 'Dari sistem operasional hingga otomasi dan pengembangan berkelanjutan, mulai dari masalah yang perlu diselesaikan'
+              ? 'Dari sistem operasional, otomasi, sampai pengembangan lanjutan. Semuanya mulai dari masalah yang mau diberesin'
               : 'From operational systems to automation and ongoing engineering, start with the problem that needs solving'}
           </p>
         </header>
@@ -73,7 +73,7 @@ export default async function ServicesPage({ params }: Props) {
             label={locale === 'id' ? 'Cara kerja' : 'How I work'}
             title={
               locale === 'id'
-                ? 'Kebutuhan bisnis menentukan langkahnya'
+                ? 'Kebutuhan bisnis lo yang nentuin arahnya'
                 : 'The business need sets the direction'
             }
           />

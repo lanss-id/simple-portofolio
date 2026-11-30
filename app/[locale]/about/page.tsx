@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
     '/about',
     locale === 'id' ? 'Tentang Alan' : 'About Alan',
     locale === 'id'
-      ? 'Kenali Maulana Kayyis Purnadiva (Alan), full-stack engineer di Jakarta, dan cara kerjanya membangun software'
+      ? 'Kenalan sama Alan (Maulana Kayyis Purnadiva), full-stack engineer di Jakarta, dan cara dia bikin software'
       : 'Meet Maulana Kayyis Purnadiva (Alan), a full-stack engineer in Jakarta, and how he builds software',
   )
 }
@@ -24,16 +24,16 @@ export default async function AboutPage({ params }: Props) {
     locale === 'id'
       ? [
           [
-            'Pahami bisnisnya',
-            'Cari tahu siapa yang menggunakan sistem, keputusan apa yang perlu dibuat, dan bagian proses mana yang menghambat pekerjaan',
+            'Pahamin bisnisnya dulu',
+            'Cari tau siapa yang pake sistemnya, keputusan apa yang perlu diambil, dan proses mana yang nyangkut',
           ],
           [
             'Pilih solusi yang masuk akal',
-            'Gunakan software yang sudah tersedia jika sesuai, hubungkan alat yang sudah ada, dan bangun khusus ketika kebutuhan memang menuntutnya',
+            'Pake software yang udah ada kalau cocok, sambungin tools yang udah kepake, dan bikin custom cuma kalau memang perlu',
           ],
           [
-            'Jaga konteks setelah peluncuran',
-            'Dokumentasikan keputusan, tinjau penggunaan, dan tentukan perbaikan berikutnya berdasarkan kebutuhan yang terlihat',
+            'Konteksnya jangan hilang abis rilis',
+            'Dokumentasiin keputusan, review pemakaian, dan tentuin perbaikan berikutnya dari kebutuhan yang keliatan',
           ],
         ]
       : [
@@ -55,15 +55,15 @@ export default async function AboutPage({ params }: Props) {
     <main id="main">
       <div className="shell">
         <header className="page-intro">
-          <p className="eyebrow">{locale === 'id' ? 'Tentang saya' : 'About me'}</p>
+          <p className="eyebrow">{locale === 'id' ? 'Tentang gue' : 'About me'}</p>
           <h1>
             {locale === 'id'
-              ? 'Halo, saya Alan, full-stack engineer di Jakarta'
+              ? 'Yo, gue Alan, full-stack engineer di Jakarta'
               : 'Hi, I am Alan, a full-stack engineer in Jakarta'}
           </h1>
           <p>
             {locale === 'id'
-              ? 'Saya membantu bisnis merancang, membangun, dan mengembangkan software yang mendukung operasional sehari-hari'
+              ? 'Gue bantu bisnis ngerancang, bikin, dan ngembangin software yang dipake buat operasional sehari-hari'
               : 'I help businesses design, build, and improve the software behind their everyday operations'}
           </p>
         </header>
@@ -73,17 +73,17 @@ export default async function AboutPage({ params }: Props) {
             <h2>Maulana Kayyis Purnadiva</h2>
             <p>
               {locale === 'id'
-                ? 'Saya Alan, full-stack engineer dengan pengalaman membangun aplikasi web, mengintegrasikan API, dan memelihara sistem yang sudah berjalan'
+                ? 'Gue Alan, full-stack engineer. Pengalaman gue bikin aplikasi web, integrasi API, dan maintain sistem yang udah jalan'
                 : 'I am Alan, a full-stack engineer with experience building web applications, integrating APIs, and maintaining existing systems'}
             </p>
             <p>
               {locale === 'id'
-                ? 'Pengalaman saya mencakup pekerjaan freelance, pengembangan sistem internal di Studio Dhisan Atelier, dan backend melalui Juke Solutions'
+                ? 'Sempet freelance, ngerjain sistem internal di Studio Dhisan Atelier, sama backend lewat Juke Solutions'
                 : 'My experience spans freelance work, internal systems at Studio Dhisan Atelier, and backend work through Juke Solutions'}
             </p>
             <p>
               {locale === 'id'
-                ? 'Saya mulai dari memahami masalahnya, memilih lingkup yang tepat, lalu membangunnya bersama Anda'
+                ? 'Cara mulainya selalu sama: pahamin masalahnya dulu, tentuin scope yang masuk akal, terus kerjain bareng lo'
                 : 'I start by understanding the problem, choosing the right scope, and building it with you'}
             </p>
             <Link className="text-link" href={'/' + locale + '/work'}>
@@ -92,10 +92,10 @@ export default async function AboutPage({ params }: Props) {
             </Link>
           </div>
           <aside className="detail-aside prose">
-            <p className="eyebrow">{locale === 'id' ? 'Terhubung langsung' : 'Connect directly'}</p>
+            <p className="eyebrow">{locale === 'id' ? 'Kontak langsung' : 'Connect directly'}</p>
             <p>
               {locale === 'id'
-                ? 'Berbasis di Indonesia, terbuka untuk kerja sama jarak jauh dengan bisnis di Indonesia dan internasional'
+                ? 'Base di Indonesia, terbuka buat kerja remote sama bisnis di dalam dan luar negeri'
                 : 'Based in Indonesia, open to remote engagements with businesses in Indonesia and internationally'}
             </p>
             <p>
@@ -122,7 +122,7 @@ export default async function AboutPage({ params }: Props) {
           <SectionHeading
             number="01"
             label={locale === 'id' ? 'Prinsip kerja' : 'Working principles'}
-            title={locale === 'id' ? 'Teknologi mengikuti kebutuhan' : 'The need comes before the technology'}
+            title={locale === 'id' ? 'Teknologi ngikutin kebutuhan, bukan sebaliknya' : 'The need comes before the technology'}
           />
           <div className="principles-grid">
             {principles.map(([title, description]) => (

@@ -19,30 +19,30 @@ const copy = {
     email: 'Email',
     company: 'Perusahaan',
     optional: 'opsional',
-    problem: 'Apa yang ingin diperbaiki atau dibangun?',
-    help: 'Ceritakan proses saat ini, hambatannya, dan hasil yang diharapkan, minimal 20 karakter',
-    service: 'Kebutuhan utama',
-    unsure: 'Belum yakin, mari diskusikan',
-    budget: 'Perkiraan anggaran',
+    problem: 'Ada yang mau diperbaiki atau dibangun?',
+    help: 'Ceritain proses yang sekarang, di mana nyangkutnya, dan hasil yang lo mau. Minimal 20 karakter',
+    service: 'Kebutuhan utamanya',
+    unsure: 'Belum yakin, diskusi dulu aja',
+    budget: 'Perkiraan budget',
     timeline: 'Target waktu',
-    budgetHint: 'Nominal + mata uang, atau belum ditentukan',
+    budgetHint: 'Nominal + mata uang, atau belum ditentuin',
     timelineHint: 'Contoh: dalam 3 bulan',
-    consent: 'Saya memahami data ini digunakan untuk meninjau dan menindaklanjuti inquiry sesuai',
+    consent: 'Gue paham data ini dipake buat review dan tindak lanjut inquiry sesuai',
     privacy: 'kebijakan privasi',
     submit: 'Kirim inquiry',
     sending: 'Menyimpan inquiry…',
-    error: 'Inquiry belum dapat dikonfirmasi, coba lagi atau hubungi Lanss lewat email atau WhatsApp',
-    invalid: 'Periksa kolom yang ditandai sebelum mengirim',
-    rate: 'Terlalu banyak inquiry dalam waktu singkat, tunggu 10 menit atau hubungi Lanss lewat email',
+    error: 'Inquiry-nya belum kekirim, coba lagi atau hubungi Lanss lewat email atau WhatsApp',
+    invalid: 'Cek dulu kolom yang ditandai sebelum kirim',
+    rate: 'Kebanyakan inquiry dalam waktu singkat. Tunggu 10 menit atau hubungi Lanss lewat email',
     saved: 'Inquiry sudah tersimpan',
     success:
-      'Terima kasih, Alan akan meninjau konteks yang Anda kirim dan menghubungi Anda melalui email untuk membahas langkah berikutnya',
+      'Makasih, Alan bakal baca yang lo kirim dan ngabarin lo lewat email buat bahas langkah berikutnya',
     reference: 'Referensi inquiry',
-    required: 'Kolom ini perlu diisi',
-    invalidField: 'Periksa isi kolom ini',
+    required: 'Kolom ini wajib diisi',
+    invalidField: 'Cek isi kolom ini',
     tooLong: 'Isian terlalu panjang',
-    tooShort: 'Ceritakan sedikit lebih lengkap, minimal 20 karakter',
-    nojs: 'Untuk mengirim form, aktifkan JavaScript atau gunakan email dan WhatsApp di halaman ini',
+    tooShort: 'Ceritain dikit lebih lengkap, minimal 20 karakter',
+    nojs: 'Buat kirim form, aktifin JavaScript atau pake email dan WhatsApp di halaman ini',
   },
   en: {
     name: 'Name',
@@ -217,7 +217,7 @@ export function InquiryForm({ locale, initialService, inactive = false }: { loca
     >
       {inactive && (
         <p className="form-inactive" role="note">
-          {locale === 'id' ? 'Pratinjau: pengiriman email belum aktif, gunakan email langsung di samping untuk sementara' : 'Preview: email delivery is not active yet, use direct email beside this for now'}
+          {locale === 'id' ? 'Pratinjau: pengiriman email belum aktif, sementara pake email langsung di samping dulu ya' : 'Preview: email delivery is not active yet, use direct email beside this for now'}
         </p>
       )}
       <noscript>
