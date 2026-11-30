@@ -922,6 +922,16 @@ textarea:focus-visible {
   position: sticky;
   top: 112px;
 }
+.blog-banner {
+  padding-top: 40px;
+}
+.blog-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
 .consultation-grid h2 {
   font-size: 27px;
   margin-bottom: 20px;

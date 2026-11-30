@@ -109,6 +109,8 @@ h1, h2, h3, .wordmark { font-family: var(--font-display); font-style: italic; fo
 
 /* work, cv, blog pages */
 .n-ledger a { display: grid; grid-template-columns: 110px 1.1fr 1.4fr 160px 28px; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 2px dashed var(--line); }
+.n-ledger .blog-card-cover { grid-column: 1 / -1; display: block; border: var(--bw) solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--offset); }
+.n-ledger .blog-card-cover img { display: block; width: 100%; height: auto; }
 .n-ledger a:hover { background: var(--accent-soft); }
 .n-ledger .no { font-family: var(--font-code); font-size: 12px; color: var(--muted); }
 .n-ledger h3 { margin: 0; font-size: 1.5rem; } .n-ledger p { margin: 0; font-size: 15px; color: var(--muted); }
@@ -130,7 +132,7 @@ h1, h2, h3, .wordmark { font-family: var(--font-display); font-style: italic; fo
   .n-hero { padding-block: 36px 28px; } .burst { opacity: .5; width: 130px; top: 0; }
   .n-hero-row, .n-about, .wt-panel, .cv-row { grid-template-columns: 1fr; gap: 20px; }
   .wt-panel { padding: 20px; }
-  .n-ledger a { grid-template-columns: 1fr 24px; row-gap: 6px; } .n-ledger a > * { grid-column: 1; } .n-ledger a svg { grid-column: 2; grid-row: 1; }
+  .n-ledger a { grid-template-columns: 1fr 24px; row-gap: 6px; } .n-ledger a > * { grid-column: 1; } .n-ledger a > .blog-card-cover { grid-column: 1 / -1; margin-bottom: 10px; } .n-ledger a svg { grid-column: 2; grid-row: 3; }
   .n-services, .n-steps { grid-template-columns: 1fr; }
   .n-sec-head p { margin: 0; flex-basis: 100%; }
 }

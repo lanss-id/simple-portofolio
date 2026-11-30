@@ -9,6 +9,7 @@ export type Post = {
   tags: string[]
   status: 'published' | 'draft'
   body: string
+  cover: string | null
 }
 
 const dir = path.join(process.cwd(), 'content', 'blog')
@@ -23,8 +24,11 @@ function parse(file: string): Post | null {
     if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^"|"$/g, '')
   }
   if (!meta.title || !meta.date) return null
+  const slug = file.replace(/\.md$/, '')
+  const coverFile = path.join(process.cwd(), 'public', 'blog', 'covers', slug + '.svg')
   return {
-    slug: file.replace(/\.md$/, ''),
+    slug,
+    cover: fs.existsSync(coverFile) ? '/blog/covers/' + slug + '.svg' : null,
     title: meta.title,
     date: meta.date,
     summary: meta.summary || '',

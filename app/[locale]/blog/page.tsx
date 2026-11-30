@@ -37,6 +37,11 @@ export default async function Blog({ params }: Props) {
         )}
         {posts.map((post) => (
           <Link key={post.slug} href={'/' + locale + '/blog/' + post.slug}>
+            {post.cover && (
+              <span className="blog-card-cover" aria-hidden="true">
+                <img src={post.cover} alt="" />
+              </span>
+            )}
             <span className="no">{post.date}</span>
             <h3>{post.title}</h3>
             <p>{post.summary}</p>

@@ -23,7 +23,12 @@ export default async function Post({ params }: Props) {
   if (!post) notFound()
   return (
     <main id="main">
-      <article className="shell" style={{ maxWidth: 780, paddingBlock: '64px 96px' }}>
+      {post.cover && (
+        <div className="shell blog-banner" aria-hidden="true">
+          <img src={post.cover} alt="" />
+        </div>
+      )}
+      <article className="shell" style={{ maxWidth: 780, paddingBlock: '36px 96px' }}>
         <p className="eyebrow">
           {post.date} · {post.tags.join(', ')}
         </p>
