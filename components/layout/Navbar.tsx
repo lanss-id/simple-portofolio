@@ -4,7 +4,20 @@ import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { Locale } from '@/data/studio'
+import { SakugaButton, SakugaToggle } from '@/components/sakuga/SakugaButton'
+
+const panel = {
+  initial: { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
+  animate: { clipPath: 'inset(0 0 0% 0)', opacity: 1, transition: { duration: 0.32, ease: [0.2, 0.8, 0.2, 1] as const, staggerChildren: 0.05, delayChildren: 0.08 } },
+  exit: { clipPath: 'inset(0 0 100% 0)', opacity: 0, transition: { duration: 0.22, ease: [0.7, 0, 0.8, 0.2] as const } },
+}
+
+const item = {
+  initial: { opacity: 0, x: -14, skewX: -8 },
+  animate: { opacity: 1, x: 0, skewX: 0 },
+}
 
 type LocaleLinkProps = { locale: Locale; href: string; onClick: () => void }
 
@@ -48,7 +61,7 @@ export function Navbar({ locale }: { locale: Locale }) {
       onKeyDown={(event) => {
         if (open && event.key === 'Escape') {
           setOpen(false)
-          event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus()
+          event.currentTarget.querySelector<HTMLElement>('[data-menu-toggle] sakuga-button')?.shadowRoot?.querySelector('button')?.focus()
         }
       }}
     >
@@ -70,15 +83,15 @@ export function Navbar({ locale }: { locale: Locale }) {
         <Suspense fallback={<LocaleLink locale={locale} href={alternate} onClick={close} />}>
           <LocaleSwitch locale={locale} href={alternate} onClick={close} />
         </Suspense>
-        <Link className="nav-cta" href={'/' + locale + '/consultation'}>
-          {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"} <ArrowUpRight size={17} />
-        </Link>
-        <button
+        <span className="nav-cta-vfx">
+          <SakugaButton href={'/' + locale + '/consultation'}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
+        </span>
+        <SakugaToggle
           className="menu-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          aria-label={
+          expanded={open}
+          controls="mobile-navigation"
+          onActivate={() => setOpen((v) => !v)}
+          label={
             open
               ? locale === 'id'
                 ? 'Tutup menu'
@@ -87,29 +100,35 @@ export function Navbar({ locale }: { locale: Locale }) {
                 ? 'Buka menu'
                 : 'Open menu'
           }
-          onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
-        </button>
+          {open ? (locale === 'id' ? 'Tutup' : 'Close') : 'Menu'}
+        </SakugaToggle>
       </nav>
+      <AnimatePresence>
       {open && (
-        <nav
+        <motion.nav
           id="mobile-navigation"
+          variants={panel}
+          initial="initial"
+          animate="animate"
+          exit="exit"
           className="mobile-links shell"
           aria-label={locale === 'id' ? 'Navigasi seluler' : 'Mobile navigation'}
         >
           {links.map((link) => (
-            <Link key={link.path} href={'/' + locale + '/' + link.path} onClick={close}>
+            <motion.div variants={item} key={link.path}><Link href={'/' + locale + '/' + link.path} onClick={close}>
               {link.label}
               <ArrowUpRight size={20} />
-            </Link>
+            </Link></motion.div>
           ))}
-          <Link href={'/' + locale + '/consultation'} onClick={close}>
-            {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
-            <ArrowUpRight size={20} />
-          </Link>
-        </nav>
+          <motion.div variants={item} className="mobile-cta">
+            <SakugaButton href={'/' + locale + '/consultation'} onNavigate={close}>
+              {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
+            </SakugaButton>
+          </motion.div>
+        </motion.nav>
       )}
+      </AnimatePresence>
     </header>
   )
 }
