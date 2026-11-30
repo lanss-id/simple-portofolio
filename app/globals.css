@@ -253,7 +253,7 @@ textarea:focus-visible {
   justify-content: space-between;
   padding-block: 14px;
 }
-.mobile-links a + a {
+.mobile-links div + div a {
   border-top: 1px solid var(--line);
 }
 .hero {
@@ -859,7 +859,7 @@ textarea:focus-visible {
   transform: scale(1.03);
 }
 .work-card-info {
-  padding-top: 20px;
+  padding: 20px 26px 26px;
 }
 .work-card-heading {
   display: flex;
@@ -1127,7 +1127,8 @@ textarea:focus-visible {
     font-size: 21px;
   }
   .desktop-links,
-  .nav-cta {
+  .nav-cta,
+  .nav-cta-vfx {
     display: none;
   }
   .locale-switch {
@@ -1384,5 +1385,362 @@ textarea:focus-visible {
 @media (hover: none) {
   .magic-spotlight {
     display: none;
+  }
+}
+
+/* Boot intro (cyberpunk loading). Safety net: hides itself even if JS never runs. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #050816;
+  color: #5ee7ff;
+  font-family: var(--font-code, ui-monospace, monospace);
+  animation: boot-failsafe 0s linear 9s forwards;
+}
+.boot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(94, 231, 255, 0.06) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.boot-box {
+  width: min(380px, calc(100vw - 48px));
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.boot-mark {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #fff;
+  text-shadow: 2px 0 #ff2bd6, -2px 0 #2b59ff;
+}
+.boot-line {
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.9;
+}
+.boot-line b {
+  color: #fff;
+  font-weight: 600;
+}
+.boot-bar {
+  height: 6px;
+  border: 1px solid #2b59ff;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 96% 100%, 0 100%);
+}
+.boot-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2b59ff, #5ee7ff);
+  box-shadow: 0 0 12px #5ee7ff;
+}
+@keyframes boot-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+/* Mobile menu panel, animated with Framer Motion */
+.mobile-links {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  border-color: var(--neon, #5ee7ff);
+}
+.mobile-links a {
+  position: relative;
+}
+
+.route-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #2b59ff, #5ee7ff, #ff2bd6);
+  box-shadow: 0 0 10px #5ee7ff;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .navigation .nav-cta-vfx {
+    display: none !important;
+  }
+}
+
+html {
+  overflow-x: clip;
+}
+.mobile-links .mobile-cta {
+  padding-block: 16px 6px;
+  border-top: 1px solid var(--line);
+}
+.menu-toggle sakuga-button {
+  --sakuga-scale: 0.8;
+}
+
+/* Flow diagrams: problem -> work -> result, built from existing page content */
+.flow {
+  margin: 0;
+}
+.flow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 34px;
+}
+.flow-node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-right-radius: 0;
+  box-shadow: inset -3px 3px 0 -1px #2b59ff55;
+  animation: flow-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+.flow-node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: -30px;
+  top: 34px;
+  width: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, #2b59ff, #5ee7ff);
+  box-shadow: 0 0 8px #5ee7ff;
+}
+.flow-node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: -32px;
+  top: 28px;
+  border: 7px solid transparent;
+  border-left: 9px solid #5ee7ff;
+  border-right: 0;
+}
+.flow-num {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 12px;
+  color: #5ee7ff;
+}
+.flow-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #9aa6c8);
+}
+.flow-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.flow-items {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+.flow-caption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted, #9aa6c8);
+}
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+@media (max-width: 860px) {
+  .flow-list {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .flow-node:not(:last-child)::after {
+    right: auto;
+    left: 28px;
+    top: auto;
+    bottom: -26px;
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(180deg, #2b59ff, #5ee7ff);
+  }
+  .flow-node:not(:last-child)::before {
+    right: auto;
+    left: 21px;
+    top: auto;
+    bottom: -30px;
+    border: 7px solid transparent;
+    border-top: 9px solid #5ee7ff;
+    border-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-node {
+    animation: none;
+  }
+}
+
+/* Curved Loop in the hero (replaces the stack/focus/base card). Font is the site's cyberpunk display font. */
+.hero-loop {
+  width: 100%;
+  font-family: var(--font-cyber), 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  color: #5ee7ff;
+  filter: drop-shadow(0 0 10px #2b59ff99);
+}
+.hero-loop .curved-loop-jacket {
+  min-height: 0;
+}
+@media (max-width: 860px) {
+  .cy .hero-loop {
+    display: block;
+    margin-top: 8px;
+  }
+}
+
+/* Glanceable flow nodes: icon, short label, short chips */
+.flow-node {
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+}
+.flow-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #5ee7ff;
+  border: 1px solid #5ee7ff88;
+  background: #0a1130;
+  box-shadow: 0 0 12px #2b59ff55;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.flow-label {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.flow-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.flow-chips li {
+  font-size: 0.88rem;
+  line-height: 1.3;
+  padding: 5px 10px;
+  border: 1px solid #2b59ffaa;
+  background: #0d1536;
+  color: var(--cy-text, #e8eeff);
+}
+.flow-pipeline {
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 30px 30px;
+}
+.flow-pipeline .flow-node {
+  justify-items: center;
+  text-align: center;
+  padding: 16px 10px;
+}
+.flow-pipeline .flow-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.flow-pipeline .flow-node:not(:last-child)::after {
+  right: -26px;
+  top: 38px;
+  width: 22px;
+}
+.flow-pipeline .flow-node:not(:last-child)::before {
+  right: -28px;
+  top: 32px;
+}
+@media (max-width: 860px) {
+  .flow-pipeline {
+    grid-template-columns: 1fr;
+  }
+  .flow-pipeline .flow-node {
+    grid-template-columns: 44px 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .flow-pipeline .flow-node:not(:last-child)::after {
+    right: auto;
+    left: 35px;
+    top: auto;
+    bottom: -26px;
+    width: 2px;
+  }
+  .flow-pipeline .flow-node:not(:last-child)::before {
+    right: auto;
+    left: 28px;
+    top: auto;
+    bottom: -30px;
+  }
+}
+.flow-stack { margin-top: 18px; }
+
+/* Curved Loop now sits below both hero columns, full content width, with space above it */
+.hero-loop.shell {
+  margin-top: 40px;
+  margin-bottom: 8px;
+}
+@media (max-width: 860px) {
+  .hero-loop.shell {
+    margin-top: 28px;
+  }
+}
+
+/* Three short loops: each row is a clipped window onto a normal Curved Loop (component untouched) */
+.hero-loop {
+  container-type: inline-size;
+  display: grid;
+  gap: 2px;
+}
+.hero-loop-row {
+  position: relative;
+  height: clamp(28px, 5.8cqw, 66px);
+  overflow: hidden;
+}
+.hero-loop-row .curved-loop-jacket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 860px) {
+  .hero-loop-row {
+    height: clamp(40px, 12.5cqw, 56px);
+  }
+  .hero-loop-row .curved-loop-jacket {
+    right: auto;
+    left: 50%;
+    width: 230%;
+    transform: translate(-50%, -50%);
   }
 }
