@@ -4,18 +4,20 @@ import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, type ReactNode } from 'react'
 
-// Wraps <sakuga-button> (MIT, finktheartist/sakuga-vfx, file public/sakuga-vfx/button.js, unmodified).
+// Wraps <sakuga-button> (MIT, finktheartist/sakuga-vfx, file public/sakuga-vfx/button.js, one local change: optional fx-below attribute).
 // Navigates after the impact animation has played. Without JS the plain link below renders.
 export function SakugaButton({
   href,
   children,
   variant,
   onNavigate,
+  fxBelow,
 }: {
   href: string
   children: ReactNode
   variant?: 'secondary'
   onNavigate?: () => void
+  fxBelow?: boolean
 }) {
   const ref = useRef<HTMLElement>(null)
   const router = useRouter()
@@ -35,7 +37,7 @@ export function SakugaButton({
   return (
     <>
       <Script src="/sakuga-vfx/button.js" strategy="lazyOnload" />
-      <sakuga-button ref={ref} variant={variant}>
+      <sakuga-button ref={ref} variant={variant} fx-below={fxBelow ? '' : undefined}>
         {children}
       </sakuga-button>
     </>
