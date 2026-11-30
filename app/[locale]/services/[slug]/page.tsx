@@ -1,6 +1,9 @@
+import { SakugaButton } from '@/components/sakuga/SakugaButton'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
+import { FlowDiagram } from '@/components/studio/FlowDiagram'
+import { serviceFlows } from '@/data/flows'
 import { Breadcrumbs, ProjectCTA, SectionHeading, WorkCard } from '@/components/studio/Primitives'
 import { locales, services, site, work } from '@/data/studio'
 import { jsonLd, pageLocale, pageMetadata } from '@/lib/site'
@@ -90,11 +93,15 @@ export default async function ServicePage({ params }: Props) {
                 ? 'Lingkup, jadwal, dan kebutuhan teknis ditentukan setelah memahami proses dan batasan bisnis Anda'
                 : 'Scope, timing, and technical needs are established after understanding your workflow and business constraints'}
             </p>
-            <Link className="button" href={'/' + locale + '/consultation?service=' + service.slug}>
-              {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
-              <ArrowUpRight size={20} />
-            </Link>
+            <SakugaButton href={'/' + locale + '/consultation?service=' + service.slug}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
           </aside>
+        </section>
+        <section className="section flow-section">
+          <FlowDiagram
+            locale={locale}
+            nodes={serviceFlows[service.slug] ?? []}
+            caption={locale === 'id' ? 'Alur layanan: dari masalah ke hasil' : 'How the service works: from problem to outcome'}
+          />
         </section>
         {relatedWork.length > 0 && (
           <section className="section">

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { SakugaButton } from '@/components/sakuga/SakugaButton'
 
 export default function NotFound() {
   return (
@@ -9,9 +9,7 @@ export default function NotFound() {
         <br />
         Page not found
       </h1>
-      <Link className="button" href="/id">
-        Kembali ke Lanss / Back to Lanss
-      </Link>
+      <SakugaButton href="/id">Kembali ke Lanss / Back to Lanss</SakugaButton>
     </main>
   )
 }

@@ -3,6 +3,7 @@ import { Item, Press, Reveal, Stagger } from '@/components/motion/Reveal'
 import { HeroPortrait } from '@/components/studio/HeroPortrait'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import CurvedLoop from '@/components/reactbits/CurvedLoop'
 import { SakugaButton } from '@/components/sakuga/SakugaButton'
 import { ProjectCTA } from '@/components/studio/Primitives'
 import { services, site, work } from '@/data/studio'
@@ -21,11 +22,7 @@ const copy = {
         YOO IM FULLSTACK AI DEV
       </>
     ),
-    facts: [
-      ['stack', 'Next.js / Node / Postgres'],
-      ['fokus', 'API / otomasi / AI'],
-      ['lokasi', 'Jakarta, UTC+7'],
-    ],
+    loops: ['Next.js Node Postgres', 'Full-stack API Otomasi AI', 'Jakarta UTC+7'],
     quote: 'Anda berdiskusi langsung dengan orang yang menulis kodenya.',
     role: 'full-stack engineer',
     intro: 'Saya membangun aplikasi web, integrasi API, dan otomasi AI.',
@@ -65,11 +62,7 @@ const copy = {
         YOO IM FULLSTACK AI DEV
       </>
     ),
-    facts: [
-      ['stack', 'Next.js / Node / Postgres'],
-      ['focus', 'APIs / automation / AI'],
-      ['base', 'Jakarta, UTC+7'],
-    ],
+    loops: ['Next.js Node Postgres', 'Full-stack APIs Automation AI', 'Jakarta UTC+7'],
     quote: 'You talk to the person who writes the code.',
     role: 'full-stack engineer',
     intro: 'I build web apps, API integrations and AI automation.',
@@ -143,21 +136,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Press>
                 <SakugaButton href={'/' + locale + '/consultation'}>{c.contact}</SakugaButton>
               </Press>
-              <Link className="text-link" href={'/' + locale + '/work'}>
-                {c.viewWork}
-              </Link>
+              <SakugaButton href={'/' + locale + '/work'} variant="secondary">{c.viewWork}</SakugaButton>
             </div>
           </div>
-          <dl className="n-facts">
-            {c.facts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
+        <div className="shell hero-loop" aria-label={locale === 'id' ? 'Stack, fokus, dan lokasi' : 'Stack, focus and base'}>
+          {c.loops.map((text, i) => (
+            <div className="hero-loop-row" key={text}>
+              <CurvedLoop
+                marqueeText={text}
+                shape="line"
+                separator="/"
+                speed={1}
+                direction={i % 2 === 0 ? 'left' : 'right'}
+                fontSize={84}
+                fontWeight={800}
+                letterSpacing={-2}
+                edgeFade={0.4}
+                outline
+                color={i === 1 ? '#8fb4ff' : '#5ee7ff'}
+                separatorColor="#ff2bd6"
+                scrollBoost={2}
+              />
+            </div>
+          ))}
+        </div>
       <section className="shell n-sec" id="work">
         <Reveal className="n-sec-head">
           <span>01</span>

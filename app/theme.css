@@ -296,7 +296,7 @@ a { text-decoration-color: currentColor; }
   .cy .n-hero { padding-block: 20px 20px; gap: 16px; }
   .cy .n-hero h1 { font-size: clamp(2.3rem, 11.5vw, 3.2rem); }
   .cy .n-hero-row p { margin-bottom: 16px; }
-  .cy .n-facts { display: none; }
+
   .cy .n-hero > .portrait { order: 4; width: min(64%, 260px); margin-inline: auto; }
   .n-hero-row { gap: 0; }
 }
