@@ -195,7 +195,9 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 .scrim{position:absolute;inset:0;background:rgba(10,11,14,0);backdrop-filter:blur(0);transition:background 750ms var(--morph),backdrop-filter 750ms var(--morph),-webkit-backdrop-filter 750ms var(--morph)}
 .case.show .scrim{background:rgba(10,11,14,.35);backdrop-filter:blur(8px)}
 .sheet{position:absolute;inset:24px;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--sheet);border-radius:40px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(10,11,14,.18);clip-path:var(--clip,inset(0 round 40px))}
-.sheet.morph{transition:clip-path 750ms var(--morph)}
+.sheet.morph{transition:clip-path 750ms var(--morph),opacity 220ms linear 530ms}
+.case.closing .sheet{opacity:0}
+html{scrollbar-gutter:stable}
 .sheet .hd{height:min(52vh,460px);position:relative;display:flex;align-items:flex-end;padding:clamp(20px,4vw,48px);color:#fff}
 .sheet .hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet .hd .stg{position:absolute;inset:0;overflow:hidden}
@@ -206,8 +208,8 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 .sheet dl{display:grid;grid-template-columns:120px 1fr;gap:10px 20px;margin:0 0 28px;padding-top:20px;border-top:1px solid var(--line)}
 .sheet dt{color:var(--muted);font-size:14px}.sheet dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 12px;border-radius:99px;background:rgba(38,28,22,.06);font-size:14px}
-.sheet .fx{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 700ms var(--ease),transform 800ms cubic-bezier(.16,1,.3,1),filter 700ms var(--ease);transition-delay:calc(450ms + var(--k,0)*80ms)}
-.case.show .fx{opacity:1;transform:none;filter:none}
+.sheet .fx{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 260ms var(--ease),transform 300ms var(--ease),filter 260ms var(--ease)}
+.case.show .fx{opacity:1;transform:none;filter:none;transition:opacity 700ms var(--ease),transform 800ms cubic-bezier(.16,1,.3,1),filter 700ms var(--ease);transition-delay:calc(450ms + var(--k,0)*80ms)}
 .x{position:fixed;top:40px;right:40px;z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:var(--glass);backdrop-filter:blur(14px);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity 400ms var(--ease) 500ms,transform 450ms var(--spring)}
 .case.show .x{opacity:1}.x:hover{transform:rotate(90deg) scale(1.08)}
 .x svg{width:18px;height:18px}
@@ -424,11 +426,16 @@ function sheetHTML(p){const L=I18N[lang];
   const head=(p.img&&!p.nohd)?`<img src="${p.img}" alt="">`:`<div class="stg ${p.cls}" style="position:absolute;inset:0"></div>`;
   return `<div class="hd ${p.cls}">${head}</div><div class="body"><div class="kick fx" style="--k:0">${p.cat[lang]}</div><h2 class="fx" style="--k:1">${p.title}</h2><p class="lead fx" style="--k:2">${p.sum[lang]}</p>
   <dl class="fx" style="--k:3"><dt>${L.role_l}</dt><dd>${p.role[lang]}</dd><dt>${L.kind_l}</dt><dd>${p.kind[lang]}</dd><dt>${L.stack_l}</dt><dd><div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></dd></dl></div>`}
-function clipFrom(t){const r=t.getBoundingClientRect(),s=sheet.getBoundingClientRect();
+function clipFrom(t){let r=t.getBoundingClientRect();const s=sheet.getBoundingClientRect();
+  /* the page is scaled while the sheet is open; aim at where the tile will be once it is back at scale 1 */
+  const pg=$('.page'),k=new DOMMatrix(getComputedStyle(pg).transform).a||1;
+  if(k!==1){const pr=pg.getBoundingClientRect(),ox=pr.left+pr.width/2,oy=pr.top;
+    r={left:ox+(r.left-ox)/k,right:ox+(r.right-ox)/k,top:oy+(r.top-oy)/k,bottom:oy+(r.bottom-oy)/k}}
   const top=Math.max(0,r.top-s.top),left=Math.max(0,r.left-s.left),right=Math.max(0,s.right-r.right),bottom=Math.max(0,s.bottom-r.bottom);
   return `inset(${top}px ${right}px ${bottom}px ${left}px round 36px)`}
+let ctok=0;
 function openCase(i,t,html){
-  openTile=t;sheet.innerHTML=html||sheetHTML(P[i]);sheet.scrollTop=0;sheet.classList.remove('morph');
+  ctok++;cs.classList.remove('closing');openTile=t;sheet.innerHTML=html||sheetHTML(P[i]);sheet.scrollTop=0;sheet.classList.remove('morph');
   cs.classList.add('open');cs.setAttribute('aria-hidden','false');
   sheet.style.setProperty('--clip',clipFrom(t));void sheet.offsetWidth;
   document.documentElement.classList.add('case-open');lenis&&lenis.stop();tip.classList.remove('show');
@@ -436,9 +443,15 @@ function openCase(i,t,html){
 }
 function closeCase(){
   if(!cs.classList.contains('open'))return;
-  cs.classList.remove('show');document.documentElement.classList.remove('case-open');
+  if(cs.classList.contains('closing'))return;
+  const tok=++ctok;
+  cs.classList.remove('show');cs.classList.add('closing');
   sheet.style.setProperty('--clip',clipFrom(openTile));
-  setTimeout(()=>{cs.classList.remove('open');cs.setAttribute('aria-hidden','true');sheet.classList.remove('morph');lenis&&lenis.start()},780);
+  document.documentElement.classList.remove('case-open');
+  setTimeout(()=>{if(tok!==ctok)return;
+    sheet.classList.remove('morph');cs.classList.remove('open');cs.setAttribute('aria-hidden','true');
+    void sheet.offsetWidth;cs.classList.remove('closing');
+    if(lenis){lenis.scrollTo(window.scrollY,{immediate:true,force:true});lenis.start()}},800);
 }
 $('#x').addEventListener('click',closeCase);$('#scrim').addEventListener('click',closeCase);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
