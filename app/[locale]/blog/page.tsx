@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props) {
     '/blog',
     'Blog',
     locale === 'id'
-      ? 'Catatan tentang AI, infrastruktur, dan pengembangan software'
+      ? 'Catatan soal AI, infrastruktur, dan software development'
       : 'Notes on AI, infrastructure, and software development',
   )
 }
@@ -27,7 +27,7 @@ export default async function Blog({ params }: Props) {
         <h1>{locale === 'id' ? 'Catatan kerja' : 'Working notes'}</h1>
         <p>
           {locale === 'id'
-            ? 'AI, infrastruktur, dan pengembangan software. Artikel ditulis dalam bahasa Inggris'
+            ? 'AI, infrastruktur, dan software development. Artikelnya ditulis dalam bahasa Inggris'
             : 'AI, infrastructure, and software development'}
         </p>
       </header>

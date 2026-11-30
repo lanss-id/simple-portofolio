@@ -128,7 +128,7 @@ export function ProjectCTA({ locale }: { locale: Locale }) {
   return (
     <section className="project-cta">
       <div className="shell cta-layout">
-        <h2>{locale === 'id' ? 'Ada proyek yang ingin dibahas?' : 'Have a project in mind?'}</h2>
+        <h2>{locale === 'id' ? 'Punya proyek yang mau dikerjain?' : 'Have a project in mind?'}</h2>
         <SakugaButton href={'/' + locale + '/consultation'}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
       </div>
     </section>

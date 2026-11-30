@@ -7,12 +7,12 @@ export function CalBooking({ locale }: { locale: Locale }) {
   const t =
     locale === 'id'
       ? {
-          eyebrow: 'Jadwalkan call atau ketemuan',
+          eyebrow: 'Jadwalin call atau ketemuan',
           title: 'Pilih waktu yang cocok',
-          soon: 'Penjadwalan online belum aktif. Kirim email dengan beberapa pilihan waktu (UTC+7), Alan akan konfirmasi.',
+          soon: 'Booking online belum aktif. Email aja beberapa pilihan waktu (UTC+7), nanti Alan konfirmasi.',
           open: 'Buka halaman jadwal',
-          email: 'Jadwalkan lewat email',
-          embed: 'Kalender penjadwalan',
+          email: 'Jadwalin lewat email',
+          embed: 'Kalender booking',
         }
       : {
           eyebrow: 'Book a call or meetup',

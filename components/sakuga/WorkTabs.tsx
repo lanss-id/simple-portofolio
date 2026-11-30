@@ -23,7 +23,7 @@ export function WorkTabs({ projects, locale }: { projects: WorkProject[]; locale
   }, [])
   const t =
     locale === 'id'
-      ? { role: 'Peran saya', why: 'Keputusan utama', proof: 'Bukti', open: 'Baca studi kasus', label: 'Pilih proyek' }
+      ? { role: 'Peran gue', why: 'Keputusan utama', proof: 'Bukti', open: 'Baca case study', label: 'Pilih proyek' }
       : { role: 'My part', why: 'Key decision', proof: 'Evidence', open: 'Read the case study', label: 'Choose a project' }
   return (
     <div className="wt">
