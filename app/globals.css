@@ -129,6 +129,15 @@ textarea:focus-visible {
   max-width: var(--max);
   margin-inline: auto;
 }
+/* EXPERIMENT: edge-to-edge desktop layout - sections and grids use the full
+   screen width instead of a centered 1200px column. Long text keeps its own
+   measure limits; mobile/tablet rules below are untouched. */
+@media (min-width: 1024px) {
+  .shell {
+    width: calc(100% - 64px);
+    max-width: none;
+  }
+}
 .section {
   padding-block: 88px;
 }
