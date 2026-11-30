@@ -46,23 +46,23 @@
   <g font-family="ui-monospace, monospace" font-size="15">
     <g>
       <rect x="700" y="62" width="150" height="44" rx="10" fill="#0d1536" stroke="#5ee7ff" stroke-width="2.5"/>
-      <text x="775" y="90" fill="#5ee7ff" text-anchor="middle">PR · 212 lines</text>
+      <text x="775" y="90" fill="#5ee7ff" text-anchor="middle">PR · small</text>
     </g>
     <g>
       <rect x="700" y="140" width="150" height="44" rx="10" fill="#0d1536" stroke="#5ee7ff" stroke-width="2.5"/>
-      <text x="775" y="168" fill="#5ee7ff" text-anchor="middle">PR · 96 lines</text>
+      <text x="775" y="168" fill="#5ee7ff" text-anchor="middle">PR · small</text>
     </g>
     <g>
       <rect x="700" y="218" width="150" height="44" rx="10" fill="#0d1536" stroke="#5ee7ff" stroke-width="2.5"/>
-      <text x="775" y="246" fill="#5ee7ff" text-anchor="middle">PR · 388 lines</text>
+      <text x="775" y="246" fill="#5ee7ff" text-anchor="middle">PR · small</text>
     </g>
     <g>
       <rect x="700" y="296" width="150" height="44" rx="10" fill="#0d1536" stroke="#5ee7ff" stroke-width="2.5"/>
-      <text x="775" y="324" fill="#5ee7ff" text-anchor="middle">PR · 140 lines</text>
+      <text x="775" y="324" fill="#5ee7ff" text-anchor="middle">PR · small</text>
     </g>
     <g>
       <rect x="700" y="374" width="150" height="44" rx="10" fill="#0d1536" stroke="#5ee7ff" stroke-width="2.5"/>
-      <text x="775" y="402" fill="#5ee7ff" text-anchor="middle">PR · 57 lines</text>
+      <text x="775" y="402" fill="#5ee7ff" text-anchor="middle">PR · small</text>
     </g>
   </g>
 
