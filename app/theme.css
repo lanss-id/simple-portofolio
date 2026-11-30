@@ -395,3 +395,8 @@ body .navigation { border-radius: 0 !important; box-shadow: none !important; cli
 /* Faulty Terminal backdrop (React Bits). Fixed behind everything; scrim keeps text readable. */
 .terminal-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .terminal-bg-scrim { position: absolute; inset: 0; background: rgb(7 12 31 / 32%); }
+/* Wide desktop: headline column takes all space left of the portrait (headline size follows it in TechHeadline.tsx). */
+@media (min-width: 1025px) {
+  .cy .n-hero { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 56px; }
+  .cy .n-hero > .portrait { justify-self: end; }
+}
