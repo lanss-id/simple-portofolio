@@ -1,3 +1,4 @@
+import { BootScreen } from '@/components/layout/BootScreen'
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { Geist, JetBrains_Mono, Nunito, Orbitron } from 'next/font/google'
@@ -42,6 +43,7 @@ export default async function StudioLayout({
         <a className="skip-link" href="#main">
           {locale === 'id' ? 'Langsung ke konten' : 'Skip to content'}
         </a>
+        <BootScreen label={locale === 'id' ? 'Memuat portofolio Lanss' : 'Loading Lanss portfolio'} doneLabel="Welcome" />
         <Navbar locale={locale} />
         {children}
         <Footer locale={locale} />
