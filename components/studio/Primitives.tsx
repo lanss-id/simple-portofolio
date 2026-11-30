@@ -1,3 +1,4 @@
+import { SakugaButton } from '@/components/sakuga/SakugaButton'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -128,10 +129,7 @@ export function ProjectCTA({ locale }: { locale: Locale }) {
     <section className="project-cta">
       <div className="shell cta-layout">
         <h2>{locale === 'id' ? 'Ada proyek yang ingin dibahas?' : 'Have a project in mind?'}</h2>
-        <Link className="button button-primary" href={'/' + locale + '/consultation'}>
-          {locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}
-          <ArrowUpRight size={22} aria-hidden="true" />
-        </Link>
+        <SakugaButton href={'/' + locale + '/consultation'}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
       </div>
     </section>
   )
