@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
@@ -38,7 +37,18 @@ export function HeroPortrait({ alt }: { alt: string }) {
         transition={{ duration: 0.7, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
       >
         <motion.div className="portrait-img" style={{ x: imgX, y: imgY }}>
-          <Image src="/brand/portrait-comic.webp" alt={alt} width={1200} height={1200} priority sizes="(max-width: 860px) 80vw, 400px" />
+          {/* plain img with srcset: the artwork is pre-sized webp (800/1200/1600), so the image optimizer is not needed */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/portrait-comic-1200.webp"
+            srcSet="/brand/portrait-comic-800.webp 800w, /brand/portrait-comic-1200.webp 1200w, /brand/portrait-comic-1600.webp 1600w"
+            sizes="(max-width: 860px) 132vw, 740px"
+            alt={alt}
+            width={1600}
+            height={1600}
+            fetchPriority="high"
+            decoding="async"
+          />
         </motion.div>
       </motion.div>
     </div>
