@@ -38,6 +38,7 @@ export interface FaultyTerminalProps extends Omit<HTMLAttributes<HTMLDivElement>
   variation?: number;
   lightMode?: boolean;
   dpr?: number;
+  fps?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -72,6 +73,7 @@ type Settings = {
   variation?: number;
   lightMode: boolean;
   dpr?: number;
+  fps?: number;
 };
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
@@ -598,6 +600,7 @@ export default function FaultyTerminal({
   variation,
   lightMode = false,
   dpr,
+  fps,
   className = '',
   style,
   ...rest
@@ -634,7 +637,8 @@ export default function FaultyTerminal({
     clickSeconds: CLICK_SECONDS[clickEffect] ?? 1,
     variation,
     lightMode,
-    dpr
+    dpr,
+    fps
   };
   const settingsRef = useRef(settings);
   // Local lint fix: upstream assigns the ref during render (react-hooks/refs); assign after commit instead.
@@ -822,6 +826,11 @@ export default function FaultyTerminal({
       raf = 0;
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
+      // local: optional frame cap. Skipped frames keep `last`, so the clock still advances in real time.
+      if (s.fps && last && now - last < 1000 / s.fps - 2) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = last ? clamp((now - last) / 1000, 0.001, 1 / 20) : 1 / 60;
       last = now;
       clock += dt;

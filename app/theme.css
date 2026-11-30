@@ -405,3 +405,19 @@ body .navigation { border-radius: 0 !important; box-shadow: none !important; cli
 
 /* Primary (Let's talk) buttons are white with dark text. Secondary and the Menu toggle keep the dark style. */
 sakuga-button:not([variant]) { --sk-card: #ffffff; --sk-ink: #0e1a3a; --sk-soft: #2b59ff; }
+
+/* comic portrait: transparent cutout (glitch pixels kept) sitting on the cobalt panel */
+.cy .portrait-frame { background: linear-gradient(165deg, #2b59ff 0%, #12247a 70%, #0a1450 100%); }
+.cy .portrait-img { inset: 0; }
+.cy .portrait-img img { object-fit: contain; object-position: 50% 100%; transform: scale(1.32); transform-origin: 50% 100%; }
+
+/* until the lazy sakuga-button script defines the element, show a CSS-only button of the same shape and colors (no bare text, no ghost) */
+sakuga-button:not(:defined) {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-height: 52px; padding: 0 28px; background: var(--sk-card); color: var(--sk-ink);
+  font: 800 17px/1.1 var(--font-display); letter-spacing: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+/* neon cyberpunk line accents behind the cutout (static SVG, no animation) */
+.cy .portrait-frame { background: url('/brand/portrait-neon.svg') center / cover no-repeat, linear-gradient(165deg, #2b59ff 0%, #12247a 70%, #0a1450 100%); }
