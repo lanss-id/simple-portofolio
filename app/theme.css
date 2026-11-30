@@ -400,3 +400,4 @@ body .navigation { border-radius: 0 !important; box-shadow: none !important; cli
   .cy .n-hero { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 56px; }
   .cy .n-hero > .portrait { justify-self: end; }
 }
+.terminal-bg-static { position: absolute; inset: 0; background-image: radial-gradient(circle, #4a504a 1.4px, transparent 1.6px); background-size: 22px 22px; opacity: .45; }

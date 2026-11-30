@@ -1,5 +1,5 @@
 /* Faulty Terminal from React Bits (https://reactbits.dev/backgrounds/faulty-terminal), registry item FaultyTerminal-TS-CSS,
-   copied unmodified. License: MIT + Commons Clause, https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
+   copied with one local change (settingsRef assigned in an effect instead of during render, fixes react-hooks/refs lint). License: MIT + Commons Clause, https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
 'use client';
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
@@ -637,7 +637,10 @@ export default function FaultyTerminal({
     dpr
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  // Local lint fix: upstream assigns the ref during render (react-hooks/refs); assign after commit instead.
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const container = containerRef.current;
