@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
+import { FlowDiagram } from '@/components/studio/FlowDiagram'
+import { workFlows } from '@/data/flows'
 import { Breadcrumbs, ProjectCTA } from '@/components/studio/Primitives'
 import { locales, services, site, work } from '@/data/studio'
 import { jsonLd, pageLocale, pageMetadata } from '@/lib/site'
@@ -57,6 +59,22 @@ export default async function WorkDetailPage({ params }: Props) {
             <figcaption>{project.image.caption[locale]}</figcaption>
           </figure>
         )}
+        <section className="section flow-section">
+          <FlowDiagram
+            locale={locale}
+            nodes={workFlows[project.slug] ?? []}
+            caption={
+              project.slug === 'trading-holic'
+                ? locale === 'id' ? 'Alur satu pesan di bot, dari Telegram sampai balasan' : 'One message through the bot, from Telegram to reply'
+                : locale === 'id' ? 'Sekilas: masalah, yang dibangun, bukti' : 'At a glance: problem, what was built, proof'
+            }
+          />
+          <p className="chips flow-stack">
+            {project.stack.map((t) => (
+              <span className="chip" key={t}>{t}</span>
+            ))}
+          </p>
+        </section>
         <article className="section detail-grid">
           <div className="prose">
             <section>
