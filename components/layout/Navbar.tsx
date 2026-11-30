@@ -84,7 +84,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           <LocaleSwitch locale={locale} href={alternate} onClick={close} />
         </Suspense>
         <span className="nav-cta-vfx">
-          <SakugaButton href={'/' + locale + '/consultation'}>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
+          <SakugaButton href={'/' + locale + '/consultation'} fxBelow>{locale === 'id' ? 'Ayo ngobrol' : "Let's talk"}</SakugaButton>
         </span>
         <SakugaToggle
           className="menu-toggle"

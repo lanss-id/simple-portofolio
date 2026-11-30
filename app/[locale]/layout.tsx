@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Geist, JetBrains_Mono, Nunito, Orbitron } from 'next/font/google'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { TerminalBackground } from '@/components/layout/TerminalBackground'
 import { Attribution } from '@/components/studio/Attribution'
 import { locales, site } from '@/data/studio'
 import { pageLocale } from '@/lib/site'
@@ -43,6 +44,7 @@ export default async function StudioLayout({
         <a className="skip-link" href="#main">
           {locale === 'id' ? 'Langsung ke konten' : 'Skip to content'}
         </a>
+        <TerminalBackground />
         <BootScreen label={locale === 'id' ? 'Memuat portofolio Lanss' : 'Loading Lanss portfolio'} doneLabel="Welcome" />
         <Navbar locale={locale} />
         {children}

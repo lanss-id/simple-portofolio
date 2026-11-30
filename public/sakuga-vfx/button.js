@@ -1,3 +1,4 @@
+// LOCAL CHANGE (lanss): optional fx-below attribute mirrors the impact lettering/rings/ticks below the button instead of above it (navbar button, so the effect is not clipped by the top of the page). Without the attribute behavior is unchanged.
 // Sakuga Button: a button that reacts like an anime impact frame.
 // Primary: press and it squashes flat with wedges above it. Let go and the button inverts for one frame and tilts, a spiky burst goes off
 // behind it with crystals and four clouds, ドン! lands above it, then it springs tall and smoke rings drift off. Call done() for a check and a glint.
@@ -36,20 +37,20 @@ class SakugaButton extends fx.Base {
       b.addEventListener('click', () => { this.sq.s.x = Math.min(this.sq.s.x, 0.8); this.sq.s.v += 4; const c = at(b, 1, 0); ticks(c.x - 8, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
     } else {
       this.sq = squashy(b, { low: 0.5, wide: 0.24 }); this.back = this.backLayer();
-      b.addEventListener('pointerdown', () => { if (b.disabled) return; const c = at(b); ticks(c.x, c.y - c.h / 2 - 6, { dir: -Math.PI / 2, n: 3, r: 4, len: 14, fan: 0.5 }); wob(c.x - c.w / 2 - 6, c.y, { dir: -1, r: 10, life: 0.3 }); wob(c.x + c.w / 2 + 6, c.y, { dir: 1, r: 10, life: 0.3 }); lines(c.x, c.y + c.h / 2 + 10, { n: 3, dir: 0, len: 16, spread: 0.1, life: 0.25 }); });
+      b.addEventListener('pointerdown', () => { if (b.disabled) return; const c = at(b); const sv = this.hasAttribute('fx-below') ? -1 : 1; ticks(c.x, c.y - sv * (c.h / 2 + 6), { dir: -sv * Math.PI / 2, n: 3, r: 4, len: 14, fan: 0.5 }); wob(c.x - c.w / 2 - 6, c.y, { dir: -1, r: 10, life: 0.3 }); wob(c.x + c.w / 2 + 6, c.y, { dir: 1, r: 10, life: 0.3 }); lines(c.x, c.y + c.h / 2 + 10, { n: 3, dir: 0, len: 16, spread: 0.1, life: 0.25 }); });
       b.addEventListener('click', () => this.impact());
     }
     b.addEventListener('click', () => { if (this.getAttribute('type') === 'submit') this.closest('form')?.requestSubmit(); });
   }
   // the impact: what a click does. You can call it yourself.
   impact() {
-    const b = this.b, sq = this.sq, c = at(b), n = ++this.seq; this.ok.to = 0; this.ok.x = 0;
+    const b = this.b, sq = this.sq, c = at(b), n = ++this.seq, sv = this.hasAttribute('fx-below') ? -1 : 1; this.ok.to = 0; this.ok.x = 0;
     sq.s.x = Math.min(sq.s.x, 0.6); sq.pop.x = 1.24; sq.tilt.x = -5; b.classList.add('inv'); later(190, () => b.classList.remove('inv'));
     burst(c.x, c.y, { r: 98, spikes: 17, life: 0.48, layer: this.back }); shards(c.x, c.y, { n: 11, speed: 260, size: 9, life: 0.95, arc: 6.28, grav: 300 });
-      for (const [dx, dy] of [[-1, -0.5], [1, -1], [-1, 0.9], [1, 1]]) puff(c.x + dx * (c.w / 2 + 6), c.y + dy * 26, { size: rnd(12, 16), n: 5, vx: dx * 46, vy: dy * 30 - 6, life: rnd(0.75, 1.05) });
-      sfx('don', c.x + 10, c.y - 84, { size: 176, rot: -0.12, life: 1.05 }); ticks(c.x - 96, c.y - 70, { dir: -2.4, n: 2, r: 4, len: 22, life: 0.45 }); ticks(c.x + 110, c.y - 60, { dir: -0.7, n: 2, r: 4, len: 22, life: 0.45 });
+      for (const [dx, dy] of [[-1, -0.5], [1, -1], [-1, 0.9], [1, 1]]) puff(c.x + dx * (c.w / 2 + 6), c.y + dy * 26, { size: rnd(12, 16), n: 5, vx: dx * 46, vy: dy * 30 - 6 * sv, life: rnd(0.75, 1.05) });
+      sfx('don', c.x + 10, c.y - 84 * sv, { size: 176, rot: -0.12 * sv, life: 1.05 }); ticks(c.x - 96, c.y - 70 * sv, { dir: -2.4 * sv, n: 2, r: 4, len: 22, life: 0.45 }); ticks(c.x + 110, c.y - 60 * sv, { dir: -0.7 * sv, n: 2, r: 4, len: 22, life: 0.45 });
     later(200, () => { if (n !== this.seq) return; sq.s.x = 1.22; wob(c.x - c.w / 2 - 8, c.y, { dir: -1 }); wob(c.x + c.w / 2 + 8, c.y, { dir: 1 });
-      donut(c.x + 6, c.y - 44, { r: 30, vx: 22, vy: -52, life: 1.25 }); later(90, () => donut(c.x + 54, c.y - 50, { r: 18, vx: 34, vy: -40, life: 1.1 })); later(170, () => donut(c.x + 86, c.y - 46, { r: 10, vx: 40, vy: -30, life: 0.95 }));
+      donut(c.x + 6, c.y - 44 * sv, { r: 30, vx: 22, vy: -52 * sv, life: 1.25 }); later(90, () => donut(c.x + 54, c.y - 50 * sv, { r: 18, vx: 34, vy: -40 * sv, life: 1.1 })); later(170, () => donut(c.x + 86, c.y - 46 * sv, { r: 10, vx: 40, vy: -30 * sv, life: 0.95 }));
         shards(c.x - 30, c.y + 30, { n: 2, speed: 20, size: 6, dir: Math.PI / 2, arc: 1, grav: 380 }); shards(c.x + 34, c.y + 30, { n: 2, speed: 20, size: 6, dir: Math.PI / 2, arc: 1, grav: 380 }); });
   }
   // a check lands on the button with a glint, and goes after a while. hold is how long it stays, in seconds.
