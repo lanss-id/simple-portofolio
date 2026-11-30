@@ -124,11 +124,9 @@ html:not(.go) .pillnav{opacity:0}
 .art .tb{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.35em .5em;font-size:.72em;margin-top:.2em}
 .art .tb i{height:.7em;border-radius:99px;background:rgba(38,28,22,.12);display:block}
 .art .tb i.a{background:var(--acc);opacity:.6}
-.t3 .pc.c img{object-fit:cover;object-position:50% 0;background:#fff;animation:panY 22s ease-in-out 1.5s infinite alternate}
-.t4 .pc.c img{object-fit:cover;object-position:30% 50%;animation:panX 14s ease-in-out 1.5s infinite alternate}
-@keyframes panY{to{object-position:50% 100%}}
-@keyframes panX{to{object-position:75% 50%}}
-@media(prefers-reduced-motion:reduce){.t3 .pc.c img,.t4 .pc.c img{animation:none}}
+.t1 .pc.c img,.t2 .pc.c img,.t4 .pc.c img{object-fit:cover;object-position:50% 0}
+.t3 .art{justify-content:space-between}
+.t3 .ar{flex:1;min-height:.7em}
 .t1{background:linear-gradient(150deg,#232a6b,#4a56d6);--acc:#4a56d6}
 .t2{background:linear-gradient(150deg,#c8402a,#f09a3c);--acc:#c8402a}
 .t3{background:linear-gradient(150deg,#0b6b4a,#74c043);--acc:#0b6b4a}
@@ -335,21 +333,21 @@ const I18N={
  en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',h1:'Maulana Kayyis',role:'Full-stack engineer, AI dev',where:'Jakarta, Indonesia',about_h:'About',
   about_p1:'I build web apps, API integrations and AI automation.',about_p2:'Full-stack engineer. Team products and my own projects, from backend to UI.',contact_h:"Let's talk",nav_blog:"Blog",blog_h:"Blog",f_title:"Start with what you need",f_sub:"No full spec needed. Just tell me what you are dealing with.",f_name:"Name",f_company:"Company (optional)",f_service:"What do you need help with",f_unsure:"Not sure yet",f_s1:"Business systems",f_s2:"AI automation",f_s3:"Continuous engineering",f_problem:"The problem to solve",f_budget:"Budget (optional)",f_time:"Timeline (optional)",f_consent:"I agree my details are used to reply to this inquiry.",f_send:"Send inquiry",c_title:"Pick a time that works",c_sub:"Book a call or meetup",c_mail:"Email",c_wa:"WhatsApp",c_tz:"Indonesia, UTC+7 \u00b7 English or Bahasa Indonesia",tip:'View case study',cs:'Case study',role_l:'Role',stack_l:'Stack',kind_l:'Type'}
 };
-const ART={'trading-holic':`<div class="art"><div class="tg"><s></s>Trading Holic bot</div><div class="ch"><div>M15<svg viewBox="0 0 60 26" preserveAspectRatio="none"><polyline fill="none" stroke="#7ee0a6" stroke-width="2" points="0,20 8,16 14,19 22,11 30,14 38,6 46,10 60,3"/></svg></div><div>H1<svg viewBox="0 0 60 26" preserveAspectRatio="none"><polyline fill="none" stroke="#7ee0a6" stroke-width="2" points="0,18 10,20 18,12 26,15 36,8 46,11 60,4"/></svg></div><div>H4<svg viewBox="0 0 60 26" preserveAspectRatio="none"><polyline fill="none" stroke="#7ee0a6" stroke-width="2" points="0,22 12,17 22,18 32,10 44,12 52,6 60,8"/></svg></div></div><div class="bub">EURUSD</div><div class="bot"><b>Analisis multi-timeframe</b><div class="row"><span>Struktur</span><span>H4 / H1 / M15</span></div><div class="row"><span>Entry</span><span>zona</span></div><div class="row"><span>Stop</span><span>level</span></div><div class="row"><span>Target</span><span>TP1 / TP2</span></div></div></div>`,'emis-government':`<div class="art"><div class="nd"><span class="ic"></span><span>REST API<small>Laravel</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>Microservice<small>Data pendidikan</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>PostgreSQL<small>PDDikti</small></span></div><div class="tb"><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i></div></div>`};
+const ART={'trading-holic':`<div class="art"><div class="tg"><s></s>Trading Holic bot</div><div class="nd"><span class="ic"></span><span>Kirim 3 chart<small>H1 · M15 · M5</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>Bot cek & simpan<small>Database</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>AI baca chart<small>Vision + validasi</small></span></div><div class="ar"></div><div class="bub">Balasan: bias + setup</div></div>`};
 const P=[
- {slug:'repro-doctor',cls:'t1',title:'Repro Doctor',img:'assets/repro-doctor-center-stage.jpg',
+ {slug:'repro-doctor',cls:'t1',title:'Repro Doctor',img:'assets/repro-doctor-mobile.png',
   cat:{id:'Open source · Proyek pribadi',en:'Open source · Personal project'},kind:{id:'Proyek sendiri',en:'Own project'},
   sum:{id:'Harness yang nyuruh model benerin repository TypeScript yang rusak, terus nilai patch-nya pake tes yang belum pernah diliat model',en:'A harness that lets a model repair a broken TypeScript repository, then judges the patch with a test the model never saw'},
   role:{id:'Proyek pribadi',en:'Personal project'},stack:['TypeScript','Node','Sandbox'],chips:['140 runs','+12.9 pts','10 fixtures']},
- {slug:'gamgen',cls:'t2',title:'Gamgen',img:'assets/gamgen-center-stage.jpg',
+ {slug:'gamgen',cls:'t2',title:'Gamgen',img:'assets/gamgen-mobile.png',
   cat:{id:'Produk AI · Pekerjaan',en:'AI product · Employment'},kind:{id:'Produk tim',en:'Team product'},
   sum:{id:'Fitur audio generation dan MCP buat produk AI gambar, video, dan audio, dikerjain sebagai full-stack engineer dalam tim',en:'Audio generation and MCP features for an AI image, video and audio product, built as a full-stack engineer on a team'},
   role:{id:'Full-Stack Engineer di CFactory',en:'Full-Stack Engineer at CFactory'},stack:['TypeScript','React','MCP'],chips:['Audio studio','MCP UI','Speech-to-text']},
- {slug:'trading-holic',cls:'t3',title:'Trading Holic',img:'assets/th-arch.png',nohd:1,
+ {slug:'trading-holic',cls:'t3',title:'Trading Holic',
   cat:{id:'Otomasi AI · Proyek pribadi',en:'AI automation · Personal project'},kind:{id:'Proyek sendiri',en:'Own project'},
   sum:{id:'Bot Telegram yang baca tiga screenshot chart forex pake model vision terus bales dengan analisis terstruktur',en:'A Telegram bot that reads three forex chart screenshots with a vision model and replies with a structured analysis'},
   role:{id:'Proyek pribadi',en:'Personal project'},stack:['Telegram','Vision model','Database'],chips:['3 charts','Vision','Structured']},
- {slug:'emis-government',cls:'t4',title:'EMIS',img:'assets/emis-public-banner.png',nohd:1,
+ {slug:'emis-government',cls:'t4',title:'EMIS',img:'assets/emis-mobile.png',nohd:1,
   cat:{id:'Sistem pendidikan · Pekerjaan',en:'Education systems · Employment'},kind:{id:'Sistem tim',en:'Team system'},
   sum:{id:'Kerjaan backend di API data pendidikan dalam sistem pemerintah yang udah jalan',en:'Backend work on education data APIs inside an existing government system'},
   role:{id:'Backend',en:'Backend'},stack:['API','Backend','Data'],chips:['Education data','APIs','Backend']}
