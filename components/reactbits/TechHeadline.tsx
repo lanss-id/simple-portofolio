@@ -39,7 +39,7 @@ export function TechHeadline({ lines, label }: { lines: string[]; label: string 
   // so the headline column grows with the screen instead of stopping at 640px. Narrower desktops keep the old 640px column.
   const wide = vw > 1024
   const colWidth = small ? avail : wide ? Math.max(640, vw - 64 - 360 - 56) : 640
-  const size = Math.min(small ? 54 : wide ? 150 : 76, Math.floor((colWidth * 0.86) / (longest * 0.6)))
+  const size = Math.min(small ? 54 : wide ? Math.min(220, Math.round(vw * 0.1)) : 76, Math.floor((colWidth * 0.86) / (longest * 0.6)))
   // TechText also fits each canvas to its box height by the ink of its own text (descenders shrink a line), so the box
   // must be tall enough to never bind; the extra height is pulled back with a negative margin to keep the lines tight.
   const h = Math.round(size * 1.6)
