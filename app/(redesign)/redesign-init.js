@@ -48,7 +48,7 @@ function split(el){
   }
   el.classList.add('is-split');
 }
-const TAG={'repro-doctor':{id:'Menilai patch AI dengan tes tersembunyi',en:'Judging AI patches with a hidden test'},'gamgen':{id:'Audio generation dan MCP untuk produk AI',en:'Audio generation and MCP for an AI product'},'trading-holic':{id:'Bot Telegram analisis chart forex',en:'Telegram bot for forex chart analysis'},'emis-government':{id:'Backend API data pendidikan',en:'Backend for education data APIs'}};
+const TAG={'repro-doctor':{id:'Menguji patch AI, tes tersembunyi',en:'Testing AI patches, hidden test'},'gamgen':{id:'Audio generation dan MCP untuk produk AI',en:'Audio generation and MCP for an AI product'},'trading-holic':{id:'Bot Telegram analisis chart forex',en:'Telegram bot for forex chart analysis'},'emis-government':{id:'Backend API data pendidikan',en:'Backend for education data APIs'}};
 function applyLang(){setTimeout(()=>{typeof renderCal==='function'&&renderCal()},0);
   document.documentElement.lang=lang;$('#lang').textContent=lang==='id'?'EN':'ID';
   $$('[data-i18n]').forEach(e=>{const t=I18N[lang][e.dataset.i18n];if(t==null)return;

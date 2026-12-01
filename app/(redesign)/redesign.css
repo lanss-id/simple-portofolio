@@ -350,3 +350,17 @@ html::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:transpa
 .grid .stage{bottom:clamp(64px,5vw,84px)}
 @media(max-width:760px){.grid .stage{bottom:78px}.tile{aspect-ratio:350/360}}
 .cap{background:linear-gradient(to top,rgba(10,8,7,.42) 0%,rgba(10,8,7,.16) 60%,rgba(10,8,7,0) 100%)}
+/* v4: real masked backdrop blur at the card bottom (same recipe as the reference: radial mask from the bottom-left, small blur, light tint) */
+.grid .stage{bottom:0}
+@media(max-width:760px){.grid .stage{bottom:0}}
+.tile{--tint:20,24,100}
+.tile:nth-child(2){--tint:150,45,12}
+.tile:nth-child(3){--tint:10,84,34}
+.tile:nth-child(4){--tint:28,70,96}
+.tile::after{content:"";position:absolute;inset:38% -24px -24px -24px;z-index:4;pointer-events:none;
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  background:radial-gradient(120% 110% at 24px calc(100% - 24px),rgba(var(--tint),.46) 0%,rgba(var(--tint),.3) 40%,rgba(var(--tint),0) 86%);
+  -webkit-mask-image:radial-gradient(120% 110% at 24px calc(100% - 24px),#000 34%,rgba(0,0,0,.6) 58%,transparent 86%);
+  mask-image:radial-gradient(120% 110% at 24px calc(100% - 24px),#000 34%,rgba(0,0,0,.6) 58%,transparent 86%)}
+.cap{z-index:5;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;padding-top:0}
+.cap h3,.cap p{text-shadow:0 1px 14px rgba(0,0,0,.18)}
