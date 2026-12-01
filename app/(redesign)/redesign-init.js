@@ -148,7 +148,7 @@ if(!window.__calFit){window.__calFit=true;addEventListener('message',e=>{
   try{const d=e.data;if(!d||d.originator!=='CAL'||d.type!=='__dimensionChanged')return;
     const f=document.querySelector('#cal-slot iframe');if(!f||!window.__CAL_URL)return;
     if(e.origin!==new URL(window.__CAL_URL).origin)return;
-    const h=Math.ceil(d.data&&d.data.iframeHeight);if(h>100&&h<3000)f.style.height=h+'px'}catch(_){}})}
+    const h=Math.ceil(d.data&&d.data.iframeHeight);if(h>100&&h<3000)f.style.height=(h-(f.clientWidth>700?30:0))+'px'}catch(_){}})}
 let attempt=null;
 const cf=$('#cform');
 cf.addEventListener('submit',async e=>{e.preventDefault();const f=FM[lang];
