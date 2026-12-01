@@ -8,10 +8,27 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
 
-export const metadata: Metadata = {
-  title: 'Alan, full-stack engineer di Jakarta',
-  description:
-    'Portofolio Alan (Maulana Kayyis Purnadiva), full-stack engineer di Jakarta: aplikasi web, integrasi API, dan otomasi AI',
+const COPY = {
+  id: {
+    title: 'Maulana Kayyis, full-stack engineer di Jakarta',
+    description: 'Portofolio Maulana Kayyis (Alan), full-stack engineer di Jakarta: aplikasi web, integrasi API, dan otomasi AI',
+  },
+  en: {
+    title: 'Maulana Kayyis, full-stack engineer in Jakarta',
+    description: 'Portfolio of Maulana Kayyis (Alan), a full-stack engineer in Jakarta: web apps, API integrations and AI automation',
+  },
+} as const
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const c = locale === 'en' ? COPY.en : COPY.id
+  return {
+    title: c.title,
+    description: c.description,
+    alternates: { canonical: `/${locale}`, languages: { id: '/id', en: '/en' } },
+    openGraph: { type: 'website', siteName: 'Maulana Kayyis', title: c.title, description: c.description, url: `/${locale}`, locale: locale === 'en' ? 'en_US' : 'id_ID' },
+    twitter: { card: 'summary_large_image', title: c.title, description: c.description },
+  }
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {

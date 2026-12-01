@@ -5,25 +5,25 @@ export function initRedesign(){
 
 const I18N={
  id:{nav_work:'Karya',priv:'Privasi',nav_about:'Tentang',nav_contact:'Kontak',h1:'Maulana Kayyis',role:'Full-stack engineer, AI dev',where:'Jakarta, Indonesia',about_h:'Tentang',
-  about_p1:'Gue bikin aplikasi web, integrasi API, dan otomasi AI.',about_p2:'Full-stack engineer. Kerja di produk tim dan proyek sendiri, dari backend sampai UI.',contact_h:'Ayo ngobrol',nav_blog:"Blog",blog_h:"Blog",f_title:"Mulai dari kebutuhan lo",f_sub:"Nggak perlu spesifikasi lengkap. Ceritain aja lagi ngadepin apa.",f_name:"Nama",f_company:"Perusahaan (opsional)",f_service:"Butuh bantuan apa",f_unsure:"Belum yakin",f_s1:"Sistem bisnis",f_s2:"Otomasi AI",f_s3:"Engineering berkelanjutan",f_problem:"Masalah yang mau diberesin",f_budget:"Budget (opsional)",f_time:"Timeline (opsional)",f_consent:"Gue setuju datanya dipakai buat bales inquiry ini.",f_send:"Kirim inquiry",c_title:"Pilih waktu yang cocok",c_sub:"Jadwalin call atau ketemuan",c_mail:"Email",c_wa:"WhatsApp",c_tz:"Indonesia, UTC+7 \u00b7 Bahasa Indonesia atau Inggris",tip:'Lihat case study',cs:'Case study',role_l:'Peran',stack_l:'Stack',kind_l:'Jenis'},
+  about_p1:'Gue bikin aplikasi web, integrasi API, dan otomasi AI.',about_p2:'Full-stack engineer. Kerja di produk tim dan proyek sendiri, dari backend sampai UI.',contact_h:'Ayo ngobrol',nav_blog:"Blog",blog_h:"Blog",f_title:"Mulai dari kebutuhan lo",f_sub:"Nggak perlu spesifikasi lengkap. Ceritain aja lagi ngadepin apa.",f_name:"Nama",f_company:"Perusahaan (opsional)",f_service:"Butuh bantuan apa",f_unsure:"Belum yakin",f_s1:"Sistem bisnis",f_s2:"Otomasi AI",f_s3:"Engineering berkelanjutan",f_problem:"Masalah yang mau diberesin",b0:"Pilih range (opsional)",b1:"Rp 8-20 juta · Fitur atau integrasi kecil",b2:"Rp 20-50 juta · Aplikasi atau otomasi AI",b3:"Rp 50-120 juta · Sistem bisnis lengkap",b4:"Di atas Rp 120 juta · Sistem besar atau jangka panjang",b5:"Belum tau, diskusi dulu",t0:"Pilih timeline (opsional)",t1:"Secepatnya · Kurang dari 2 minggu",t2:"2-4 minggu",t3:"1-3 bulan",t4:"Lebih dari 3 bulan",t5:"Fleksibel",f_budget:"Budget (opsional)",f_time:"Timeline (opsional)",f_consent:"Gue setuju datanya dipakai buat bales inquiry ini.",f_send:"Kirim inquiry",c_title:"Pilih waktu yang cocok",c_sub:"Jadwalin call atau ketemuan",c_mail:"Email",c_wa:"WhatsApp",c_tz:"Indonesia, UTC+7 \u00b7 Bahasa Indonesia atau Inggris",tip:'Lihat case study',cs:'Case study',role_l:'Peran',stack_l:'Stack',kind_l:'Jenis'},
  en:{nav_work:'Work',priv:'Privacy',nav_about:'About',nav_contact:'Contact',h1:'Maulana Kayyis',role:'Full-stack engineer, AI dev',where:'Jakarta, Indonesia',about_h:'About',
-  about_p1:'I build web apps, API integrations and AI automation.',about_p2:'Full-stack engineer. Team products and my own projects, from backend to UI.',contact_h:"Let's talk",nav_blog:"Blog",blog_h:"Blog",f_title:"Start with what you need",f_sub:"No full spec needed. Just tell me what you are dealing with.",f_name:"Name",f_company:"Company (optional)",f_service:"What do you need help with",f_unsure:"Not sure yet",f_s1:"Business systems",f_s2:"AI automation",f_s3:"Continuous engineering",f_problem:"The problem to solve",f_budget:"Budget (optional)",f_time:"Timeline (optional)",f_consent:"I agree my details are used to reply to this inquiry.",f_send:"Send inquiry",c_title:"Pick a time that works",c_sub:"Book a call or meetup",c_mail:"Email",c_wa:"WhatsApp",c_tz:"Indonesia, UTC+7 \u00b7 English or Bahasa Indonesia",tip:'View case study',cs:'Case study',role_l:'Role',stack_l:'Stack',kind_l:'Type'}
+  about_p1:'I build web apps, API integrations and AI automation.',about_p2:'Full-stack engineer. Team products and my own projects, from backend to UI.',contact_h:"Let's talk",nav_blog:"Blog",blog_h:"Blog",f_title:"Start with what you need",f_sub:"No full spec needed. Just tell me what you are dealing with.",f_name:"Name",f_company:"Company (optional)",f_service:"What do you need help with",f_unsure:"Not sure yet",f_s1:"Business systems",f_s2:"AI automation",f_s3:"Continuous engineering",f_problem:"The problem to solve",b0:"Choose a range (optional)",b1:"Rp 8-20 million · Small feature or integration",b2:"Rp 20-50 million · App or AI automation",b3:"Rp 50-120 million · Full business system",b4:"Over Rp 120 million · Large or long-running system",b5:"Not sure, let's discuss",t0:"Choose a timeline (optional)",t1:"As soon as possible · Under 2 weeks",t2:"2-4 weeks",t3:"1-3 months",t4:"More than 3 months",t5:"Flexible",f_budget:"Budget (optional)",f_time:"Timeline (optional)",f_consent:"I agree my details are used to reply to this inquiry.",f_send:"Send inquiry",c_title:"Pick a time that works",c_sub:"Book a call or meetup",c_mail:"Email",c_wa:"WhatsApp",c_tz:"Indonesia, UTC+7 \u00b7 English or Bahasa Indonesia",tip:'View case study',cs:'Case study',role_l:'Role',stack_l:'Stack',kind_l:'Type'}
 };
 const ART={'trading-holic':`<div class="art"><div class="tg"><s></s>Trading Holic bot</div><div class="nd"><span class="ic"></span><span>Kirim 3 chart<small>H1 · M15 · M5</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>Bot cek & simpan<small>Database</small></span></div><div class="ar"></div><div class="nd"><span class="ic"></span><span>AI baca chart<small>Vision + validasi</small></span></div><div class="ar"></div><div class="bub">Balasan: bias + setup</div></div>`};
 const P=[
- {slug:'repro-doctor',cls:'t1',title:'Repro Doctor',img:'/redesign/assets/repro-doctor-mobile.png',
+ {slug:'repro-doctor',cls:'t1',title:'Repro Doctor',img:'/redesign/assets/repro-doctor-mobile.png',shots:{l:'/redesign/assets/rd-how.jpg',r:'/redesign/assets/rd-result.jpg'},
   cat:{id:'Open source · Proyek pribadi',en:'Open source · Personal project'},kind:{id:'Proyek sendiri',en:'Own project'},
   sum:{id:'Harness yang nyuruh model benerin repository TypeScript yang rusak, terus nilai patch-nya pake tes yang belum pernah diliat model',en:'A harness that lets a model repair a broken TypeScript repository, then judges the patch with a test the model never saw'},
   role:{id:'Proyek pribadi',en:'Personal project'},stack:['TypeScript','Node','Sandbox'],chips:['140 runs','+12.9 pts','10 fixtures']},
- {slug:'gamgen',cls:'t2',title:'Gamgen',img:'/redesign/assets/gamgen-mobile.png',
+ {slug:'gamgen',cls:'t2',title:'Gamgen',desk:1,img:'/redesign/assets/gamgen-audio.jpg',shots:{l:'/redesign/assets/gamgen-music.jpg',r:'/redesign/assets/gamgen-cinema.jpg'},
   cat:{id:'Produk AI · Pekerjaan',en:'AI product · Employment'},kind:{id:'Produk tim',en:'Team product'},
   sum:{id:'Fitur audio generation dan MCP buat produk AI gambar, video, dan audio, dikerjain sebagai full-stack engineer dalam tim',en:'Audio generation and MCP features for an AI image, video and audio product, built as a full-stack engineer on a team'},
   role:{id:'Full-Stack Engineer di CFactory',en:'Full-Stack Engineer at CFactory'},stack:['TypeScript','React','MCP'],chips:['Audio studio','MCP UI','Speech-to-text']},
- {slug:'trading-holic',cls:'t3',title:'Trading Holic',
+ {slug:'trading-holic',cls:'t3',title:'Trading Holic',shots:{l:'/redesign/assets/th-l.jpg',r:'/redesign/assets/th-r.jpg'},
   cat:{id:'Otomasi AI · Proyek pribadi',en:'AI automation · Personal project'},kind:{id:'Proyek sendiri',en:'Own project'},
   sum:{id:'Bot Telegram yang baca tiga screenshot chart forex pake model vision terus bales dengan analisis terstruktur',en:'A Telegram bot that reads three forex chart screenshots with a vision model and replies with a structured analysis'},
   role:{id:'Proyek pribadi',en:'Personal project'},stack:['Telegram','Vision model','Database'],chips:['3 charts','Vision','Structured']},
- {slug:'emis-government',cls:'t4',title:'EMIS',img:'/redesign/assets/emis-mobile.png',nohd:1,
+ {slug:'emis-government',cls:'t4',title:'EMIS',desk:1,img:'/redesign/assets/emis-c.jpg',shots:{l:'/redesign/assets/emis-l.jpg',r:'/redesign/assets/emis-r.jpg'},
   cat:{id:'Sistem pendidikan · Pekerjaan',en:'Education systems · Employment'},kind:{id:'Sistem tim',en:'Team system'},
   sum:{id:'Kerjaan backend di API data pendidikan dalam sistem pemerintah yang udah jalan',en:'Backend work on education data APIs inside an existing government system'},
   role:{id:'Backend',en:'Backend'},stack:['API','Backend','Data'],chips:['Education data','APIs','Backend']}
@@ -53,17 +53,17 @@ function applyLang(){setTimeout(()=>{typeof renderCal==='function'&&renderCal()}
   $$('[data-i18n]').forEach(e=>{const t=I18N[lang][e.dataset.i18n];if(t==null)return;
     if(e.dataset.reveal){const was=e.classList.contains('is-in');e.dataset.src=t;e.classList.remove('is-in');split(e);if(was)requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('is-in')))}else e.textContent=t});
   $$('.tile').forEach((t,i)=>{const p=P[i];$('.cap span',t).textContent=p.cat[lang];$('.cap p',t).textContent=p.sum[lang];$('.cs-btn b',t).textContent=I18N[lang].cs});
-  $('#tipt').textContent=I18N[lang].tip;placeInd();
+  $('#tipt').textContent=I18N[lang].tip;placeInd();typeof refreshSelects==='function'&&refreshSelects();
 }
 /* build tiles */
 function pcs(p){
   const mid=p.img?`<img src="${p.img}" alt="" loading="lazy">`:ART[p.slug]?ART[p.slug]:`<div class="in"><span class="chip">${p.title}</span><b>${p.chips[0]}</b><i></i><i class="s"></i><div class="bars"><u style="height:40%"></u><u style="height:70%"></u><u style="height:55%"></u><u style="height:90%"></u></div></div>`;
-  const l=`<div class="in"><span class="chip">${p.chips[1]}</span><b>${p.chips[2]}</b><i></i><i></i><i class="s"></i></div>`;
-  const r=`<div class="in"><span class="chip">${p.stack[0]}</span><i></i><i class="s"></i><div class="bars"><u style="height:60%"></u><u style="height:35%"></u><u style="height:80%"></u></div></div>`;
+  const l=p.shots?`<img src="${p.shots.l}" alt="" loading="lazy">`:`<div class="in"><span class="chip">${p.chips[1]}</span><b>${p.chips[2]}</b><i></i><i></i><i class="s"></i></div>`;
+  const r=p.shots?`<img src="${p.shots.r}" alt="" loading="lazy">`:`<div class="in"><span class="chip">${p.stack[0]}</span><i></i><i class="s"></i><div class="bars"><u style="height:60%"></u><u style="height:35%"></u><u style="height:80%"></u></div></div>`;
   return `<div class="stage"><div class="pc l">${l}</div><div class="pc r">${r}</div><div class="pc c">${mid}</div></div>`;
 }
 P.forEach((p,i)=>{
-  const b=document.createElement('button');b.className='tile '+p.cls;b.dataset.i=i;
+  const b=document.createElement('button');b.className='tile '+p.cls+(p.desk?' desk':'');b.dataset.i=i;
   b.innerHTML=`<div class="cap"><h3>${p.title}</h3><span></span><p></p></div><span class="cs-btn"><b></b>${ARW}</span>${pcs(p)}`;
   $('#grid').append(b);
 });
@@ -96,8 +96,7 @@ $$('.tile').forEach(t=>{
 /* case overlay: clip-path morph from the tile rect */
 const cs=$('#case'),sheet=$('#sheet');let openTile=null;
 function sheetHTML(p){const L=I18N[lang];
-  const head=(p.img&&!p.nohd)?`<img src="${p.img}" alt="">`:`<div class="stg ${p.cls}" style="position:absolute;inset:0"></div>`;
-  return `<div class="hd ${p.cls}">${head}</div><div class="body"><div class="kick fx" style="--k:0">${p.cat[lang]}</div><h2 class="fx" style="--k:1">${p.title}</h2><p class="lead fx" style="--k:2">${p.sum[lang]}</p>
+  return `<div class="hd ${p.cls}"><div class="hdst seen${p.desk?' desk':''}">${pcs(p)}</div></div><div class="body"><div class="kick fx" style="--k:0">${p.cat[lang]}</div><h2 class="fx" style="--k:1">${p.title}</h2><p class="lead fx" style="--k:2">${p.sum[lang]}</p>
   <dl class="fx" style="--k:3"><dt>${L.role_l}</dt><dd>${p.role[lang]}</dd><dt>${L.kind_l}</dt><dd>${p.kind[lang]}</dd><dt>${L.stack_l}</dt><dd><div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></dd></dl></div>`}
 function clipFrom(t){let r=t.getBoundingClientRect();const s=sheet.getBoundingClientRect();
   /* the page is scaled while the sheet is open; aim at where the tile will be once it is back at scale 1 */
@@ -131,6 +130,46 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
 $('#lang').addEventListener('click',()=>{lang=lang==='id'?'en':'id';localStorage.setItem('mk-lang',lang);applyLang()});
 addEventListener('resize',()=>placeInd());
 
+
+/* themed dropdowns: native <select> stays as the form value, a button + listbox sits on top */
+const SELS=[];
+function ddMain(t){return (t||'').split(' · ')[0]}
+function ddBuild(o){const sel=o.sel;
+  o.list.innerHTML=[...sel.options].map((op,i)=>{const p=(op.textContent||'').split(' · ');return `<li role="option" id="${sel.id}-o${i}" data-i="${i}" aria-selected="${i===sel.selectedIndex}"><span>${p[0]}</span>${p[1]?`<small>${p[1]}</small>`:''}</li>`}).join('');
+  $('.dd-v',o.btn).textContent=ddMain(sel.options[sel.selectedIndex].textContent);
+  o.btn.classList.toggle('ph',sel.options[sel.selectedIndex].value==='');}
+function refreshSelects(){SELS.forEach(ddBuild)}
+function ddSet(o,i,close){o.hl=i;$$('li',o.list).forEach((li,k)=>li.classList.toggle('hl',k===i));
+  const li=o.list.children[i];if(li){const t=li.offsetTop,b=t+li.offsetHeight;if(t<o.list.scrollTop)o.list.scrollTop=t-6;else if(b>o.list.scrollTop+o.list.clientHeight)o.list.scrollTop=b-o.list.clientHeight+6}}
+function ddOpen(o){SELS.forEach(x=>x!==o&&ddClose(x));
+  const r=o.btn.getBoundingClientRect();o.wrap.classList.toggle('up',innerHeight-r.bottom<300&&r.top>innerHeight-r.bottom);
+  o.wrap.classList.add('open');o.btn.setAttribute('aria-expanded','true');ddSet(o,o.sel.selectedIndex)}
+function ddClose(o){o.wrap.classList.remove('open');o.btn.setAttribute('aria-expanded','false')}
+function ddPick(o,i){o.sel.selectedIndex=i;o.sel.dispatchEvent(new Event('change',{bubbles:true}));ddBuild(o);ddClose(o)}
+function initSelects(){
+  $$('#cform select').forEach(sel=>{
+    const wrap=document.createElement('div');wrap.className='dd';sel.parentNode.insertBefore(wrap,sel);wrap.append(sel);
+    sel.classList.add('dd-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+    const btn=document.createElement('button');btn.type='button';btn.className='dd-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span class="dd-v"></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+    const list=document.createElement('ul');list.className='dd-list';list.setAttribute('role','listbox');list.tabIndex=-1;
+    wrap.append(btn,list);
+    const lab=document.querySelector('label[for="'+sel.id+'"]');if(lab){lab.id=lab.id||sel.id+'-l';btn.setAttribute('aria-labelledby',lab.id);lab.addEventListener('click',e=>{e.preventDefault();btn.focus()})}
+    const o={sel,wrap,btn,list,hl:0};SELS.push(o);ddBuild(o);
+    btn.addEventListener('click',()=>wrap.classList.contains('open')?ddClose(o):ddOpen(o));
+    list.addEventListener('pointerdown',e=>e.preventDefault());
+    list.addEventListener('click',e=>{const li=e.target.closest('li');if(li)ddPick(o,+li.dataset.i);btn.focus()});
+    list.addEventListener('pointermove',e=>{const li=e.target.closest('li');if(li)ddSet(o,+li.dataset.i)});
+    btn.addEventListener('keydown',e=>{const n=sel.options.length,open=wrap.classList.contains('open');
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)return ddOpen(o);ddSet(o,(o.hl+(e.key==='ArrowDown'?1:n-1))%n)}
+      else if(e.key==='Home'&&open){e.preventDefault();ddSet(o,0)}else if(e.key==='End'&&open){e.preventDefault();ddSet(o,n-1)}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();open?ddPick(o,o.hl):ddOpen(o)}
+      else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();ddClose(o)}
+      else if(e.key==='Tab')ddClose(o)});
+  });
+  document.addEventListener('pointerdown',e=>SELS.forEach(o=>{if(!o.wrap.contains(e.target))ddClose(o)}));
+}
+
 /* blog + contact */
 const POSTS=[{"slug": "judging-an-ai-patch-with-a-hidden-test", "title": "Judging a coding agent's patch with a test it never saw", "date": "2026-11-30", "sum": "I built Repro Doctor, a harness that lets a model repair a broken TypeScript repo, then grades the patch with a hidden test. The honest results, including where it does not work.", "tags": "ai, evaluation", "html": "<p>Once a coding agent hands back a diff, there is one question that matters: do I believe it?</p>\n<p>The obvious check is to run the tests. The problem is that an agent that can see the check can make the check pass without fixing anything, and in a transcript the two outcomes look identical. Reviewing a patch closely enough to trust it costs about as much attention as writing it.</p>\n<h2>The idea: an oracle the agent cannot reach</h2>\n<p>Repro Doctor is my attempt at an answer. It is a harness that copies a broken TypeScript repository into a sandbox, lets a model run a repair loop on the copy, and only after the session ends scores the result with a test the model never saw.</p>\n<p>A few design choices matter more than the code:</p>\n<ul>\n<li><strong>The oracle lives outside the workspace.</strong> The pass/fail signal comes from a program stored outside the workspace, mounted read-only, run in a separate container on a fresh copy of the repaired tree, after the session has ended. The repository is checksummed before and after to show it was not touched.</li>\n<li><strong>Same model, same budget, two structures.</strong> The baseline gets a generic instruction. The advanced setup adds a preflight, a hypothesis ledger, a minimal-patch instruction and one feedback retry. Everything else is held equal, and the extra turn and oracle run the advanced setup spends are written down in <code>docs/EVALUATION.md</code> instead of left for the reader to find.</li>\n<li><strong>Test on a repository I did not write.</strong> My ten fixtures are mine, so a good score could just mean I wrote both halves of a puzzle. I added a real case on commander.js, using commander's own regression test from the PR that fixed the bug as the oracle.</li>\n</ul>\n<h2>The honest results</h2>\n<p>After 140 runs (70 per mode), advanced minus baseline is +12.9 points, with a 95% confidence interval of -2.8 to +27.6. That interval includes zero, and the repository says so out loud: by the decision rule fixed before the batch ran, that is a null result. The headline comparison is not statistically distinguishable from noise yet.</p>\n<p>On commander.js the result was more interesting than a score. All 1,371 of its own tests pass while the bug is still present. The agent did not repair it. The patches it produced on commander and on a second real repository each looked plausible, and each was rejected by the upstream project's own regression tests. That is exactly the failure mode the harness exists to catch.</p>\n<p>The real-repository runs also exposed seven defects in my own harness, not in the agent: stripped dependencies, a budget line off by six calls, a file reader that showed only the first 4% of an 87,607-byte file, and four more. All fixed and covered by regression tests. A benchmark you cannot trust is worse than no benchmark.</p>\n<h2>Where this leaves the harness</h2>\n<p>The repair scoring is still an open question; the numbers do not yet establish that the advanced structure helps. Separate from the scoring, the harness has a <code>verify</code> command: it applies any unified diff, from another agent, a colleague or git, and returns a verdict with no model and no API key. Docker and an OpenAI API key are only needed for the repair loop.</p>\n<p>Code and evaluation notes: <a href=\"https://github.com/lanss-id/repro-doctor\">github.com/lanss-id/repro-doctor</a>, with the walkthrough on the <a href=\"https://lanss-id.github.io/repro-doctor/\">project page</a>.</p>"}, {"slug": "the-147-file-branch", "title": "The 147-file branch", "date": "2026-11-30", "sum": "The first version of an audio studio redesign I worked on grew to 147 files on one branch. The case study on my work page records how it shipped instead. Some notes on small pull requests.", "tags": "workflow, code-review", "html": "<p>The work page of this site carries a case study I can only tell in public-safe detail, because the code is my employer's and private. The facts it records are these: I redesigned an audio studio from separate tools into one page with a single session feed for Text to Speech, Music, Sound Effects and Transform. The first version of that redesign grew to 147 files on one branch. I split it into small pull requests, in increments of at most about 400 lines, so reviewers could actually review it. Change Voice, Transcribe and Video to Sound each have an end-to-end journey, and each journey passed before the redesign went to the team's staging environment in early November 2026.</p>\n<p>That is the documented part. What follows is not a claim about what happened there, just the general practice the story points at, spelled out because I get asked about it.</p>\n<p>A pull request has two budgets, and they are not the same. The author budget is how much context the person who wrote the change can hold. The reviewer budget is how much a colleague can actually read in one sitting, and it is almost always smaller. A branch that only respects the author budget tends to get a ceremonial review: scroll, nod, approve the shape of the diff.</p>\n<p>A size limit like 400 lines is not really about the number. It is a forcing function with two useful effects. It keeps each PR inside a reviewer's sitting, so feedback comes back about substance instead of about the diff's shape. And it makes coupling visible early: a change that cannot be split into pieces that each stand alone is usually telling you something about its own design.</p>\n<p>The other habit the case study records is cutting verification along user journeys rather than along files. \"This journey works end to end\" is a statement a reviewer can check and disagree with. \"These 40 files changed\" is not.</p>\n<p>None of this is exotic. It is the same advice floating around every engineering team, written down here so the next time a branch starts growing past one sitting, the rule is already on record: split it before it gets a PR.</p>"}];
 const FM={id:{ok:'Inquiry sudah tersimpan. Alan bakal baca dan ngabarin lewat email.',bad:'Inquiry-nya belum kekirim. Coba lagi, atau hubungi lewat email atau WhatsApp.',inv:'Cek dulu kolom yang ditandai.',req:'Kolom ini wajib diisi',short:'Ceritain dikit lebih lengkap, minimal 20 karakter',emailbad:'Cek isi email',sending:'Mengirim…',soon:'Booking online belum aktif. Email aja beberapa pilihan waktu (UTC+7), nanti Alan konfirmasi.',sched:'Jadwalin lewat email',open:'Buka halaman jadwal',rate:'Kebanyakan inquiry dalam waktu singkat. Tunggu 10 menit atau hubungi lewat email.',read:'Baca'},
@@ -150,7 +189,7 @@ if(!window.__calFit){window.__calFit=true;addEventListener('message',e=>{
     if(e.origin!==new URL(window.__CAL_URL).origin)return;
     const h=Math.ceil(d.data&&d.data.iframeHeight);if(h>100&&h<3000)f.style.height=h+'px'}catch(_){}})}
 let attempt=null;
-const cf=$('#cform');
+const cf=$('#cform');initSelects();cf.addEventListener('reset',()=>setTimeout(refreshSelects,0));
 cf.addEventListener('submit',async e=>{e.preventDefault();const f=FM[lang];
   $$('.err',cf).forEach(x=>x.textContent='');const msg=$('#fmsg');msg.className='fmsg';msg.textContent='';
   const d=new FormData(cf);const errs={};

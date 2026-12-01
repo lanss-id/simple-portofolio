@@ -1,76 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Illustration: a code diff being scanned while a sealed oracle judges it from behind a barrier">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070c1f"/>
-      <stop offset="0.7" stop-color="#0b1433"/>
-      <stop offset="1" stop-color="#10206b"/>
-    </linearGradient>
-    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.4" cy="1.4" r="1.4" fill="#2b59ff" opacity="0.35"/>
-    </pattern>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5ee7ff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-
-  <rect width="1200" height="480" fill="url(#bg)"/>
-  <rect width="1200" height="480" fill="url(#dots)"/>
-  <rect x="0" y="0" width="10" height="480" fill="#2b59ff"/>
-
-  <!-- scan beam -->
-  <rect x="120" y="60" width="180" height="360" fill="url(#beam)"/>
-  <rect x="118" y="60" width="3" height="360" fill="#5ee7ff" filter="url(#glow)"/>
-
-  <!-- terminal / diff window -->
-  <g>
-    <rect x="170" y="90" width="520" height="300" rx="14" fill="#0d1536" stroke="#2b59ff" stroke-width="2"/>
-    <rect x="170" y="90" width="520" height="44" rx="14" fill="#12247a"/>
-    <rect x="170" y="120" width="520" height="14" fill="#12247a"/>
-    <circle cx="200" cy="112" r="6" fill="#ff2bd6"/>
-    <circle cx="222" cy="112" r="6" fill="#5ee7ff"/>
-    <circle cx="244" cy="112" r="6" fill="#2b59ff"/>
-    <text x="430" y="118" font-family="ui-monospace, monospace" font-size="16" fill="#9fb0e6" text-anchor="middle">agent.patch — under review</text>
-
-    <g font-family="ui-monospace, monospace" font-size="20">
-      <rect x="190" y="156" width="480" height="26" fill="#ff2bd6" opacity="0.12"/>
-      <text x="204" y="175" fill="#ff2bd6">- if (tests.pass()) ship();</text>
-      <rect x="190" y="190" width="480" height="26" fill="#5ee7ff" opacity="0.12"/>
-      <text x="204" y="209" fill="#5ee7ff">+ if (hiddenOracle.pass()) ship();</text>
-      <text x="204" y="251" fill="#9fb0e6">  // 1,371 tests pass, bug still present</text>
-      <text x="204" y="293" fill="#9fb0e6">  // patch looks plausible…</text>
-      <rect x="190" y="318" width="480" height="26" fill="#5ee7ff" opacity="0.12"/>
-      <text x="204" y="337" fill="#5ee7ff">+ verdict: reject — upstream regression</text>
-    </g>
-    <!-- chromatic frame ghost -->
-    <rect x="176" y="96" width="520" height="300" rx="14" fill="none" stroke="#ff2bd6" stroke-width="1.5" opacity="0.5"/>
-    <rect x="164" y="84" width="520" height="300" rx="14" fill="none" stroke="#5ee7ff" stroke-width="1.5" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Illustration: a patch goes to a hidden test and comes out checked">
+  <rect width="1200" height="480" fill="#efe9df"/>
+  <circle cx="1040" cy="90" r="150" fill="#e6dccd"/>
+  <circle cx="120" cy="430" r="120" fill="#e6dccd"/>
+  <!-- patch card -->
+  <g transform="rotate(-5 250 250)">
+    <rect x="110" y="120" width="290" height="250" rx="28" fill="#fffdfa"/>
+    <rect x="110" y="120" width="290" height="250" rx="28" fill="none" stroke="#261c16" stroke-width="4"/>
+    <rect x="140" y="152" width="90" height="18" rx="9" fill="#4a56d6"/>
+    <rect x="140" y="196" width="22" height="16" rx="8" fill="#c8402a"/><rect x="172" y="196" width="170" height="16" rx="8" fill="#e9d3cc"/>
+    <rect x="140" y="226" width="22" height="16" rx="8" fill="#0b6b4a"/><rect x="172" y="226" width="130" height="16" rx="8" fill="#cfe4d8"/>
+    <rect x="140" y="256" width="22" height="16" rx="8" fill="#0b6b4a"/><rect x="172" y="256" width="190" height="16" rx="8" fill="#cfe4d8"/>
+    <rect x="140" y="296" width="22" height="16" rx="8" fill="#ddd5cb"/><rect x="172" y="296" width="110" height="16" rx="8" fill="#ddd5cb"/>
   </g>
-
-  <!-- barrier -->
-  <line x1="770" y1="70" x2="770" y2="410" stroke="#2b59ff" stroke-width="2" stroke-dasharray="10 8"/>
-
-  <!-- sealed oracle -->
-  <g filter="url(#glow)">
-    <rect x="830" y="150" width="240" height="180" rx="16" fill="#12247a" stroke="#5ee7ff" stroke-width="2.5"/>
-    <rect x="830" y="150" width="240" height="180" rx="16" fill="none" stroke="#ff2bd6" stroke-width="1.5" opacity="0.6" transform="translate(5 5)"/>
-  </g>
-  <!-- lock -->
-  <g stroke="#e8eeff" stroke-width="7" fill="none">
-    <rect x="924" y="216" width="52" height="44" rx="8" fill="#0d1536"/>
-    <path d="M936 216 v-14 a14 14 0 0 1 28 0 v14"/>
-  </g>
-  <circle cx="950" cy="238" r="6" fill="#5ee7ff"/>
-  <text x="950" y="300" font-family="ui-monospace, monospace" font-size="17" fill="#5ee7ff" text-anchor="middle">ORACLE · unseen</text>
-  <text x="950" y="376" font-family="ui-monospace, monospace" font-size="15" fill="#9fb0e6" text-anchor="middle">mounted read-only · checksummed</text>
-
-  <!-- verdict stamp -->
-  <g transform="rotate(-8 1070 110)">
-    <rect x="1000" y="86" width="150" height="44" rx="8" fill="none" stroke="#ff2bd6" stroke-width="3"/>
-    <text x="1075" y="115" font-family="ui-monospace, monospace" font-size="20" font-weight="bold" fill="#ff2bd6" text-anchor="middle">REJECTED</text>
-  </g>
+  <!-- arrow 1 -->
+  <path d="M420 250 H 500" stroke="#261c16" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M486 236 L 502 250 L 486 264" stroke="#261c16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- hidden test box -->
+  <rect x="520" y="140" width="220" height="220" rx="36" fill="#261c16"/>
+  <rect x="582" y="238" width="96" height="76" rx="16" fill="#D9A52B"/>
+  <path d="M600 238 V 214 a 30 30 0 0 1 60 0 V 238" stroke="#D9A52B" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <circle cx="630" cy="268" r="9" fill="#261c16"/><rect x="625" y="270" width="10" height="22" rx="5" fill="#261c16"/>
+  <!-- arrow 2 -->
+  <path d="M760 250 H 840" stroke="#261c16" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M826 236 L 842 250 L 826 264" stroke="#261c16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- result -->
+  <circle cx="960" cy="250" r="96" fill="#0b6b4a"/>
+  <path d="M916 252 L 949 285 L 1008 218" stroke="#fffdfa" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="1070" cy="148" r="14" fill="#4a56d6"/><circle cx="880" cy="140" r="9" fill="#c8402a"/>
 </svg>
