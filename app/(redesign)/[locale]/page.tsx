@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: c.title,
     description: c.description,
     alternates: { canonical: `/${locale}`, languages: { id: '/id', en: '/en' } },
-    openGraph: { type: 'website', siteName: 'Maulana Kayyis', title: c.title, description: c.description, url: `/${locale}`, locale: locale === 'en' ? 'en_US' : 'id_ID' },
-    twitter: { card: 'summary_large_image', title: c.title, description: c.description },
+    openGraph: { type: 'website', siteName: 'Maulana Kayyis', title: c.title, description: c.description, url: `/${locale}`, images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Maulana Kayyis, full-stack engineer and AI dev in Jakarta' }], locale: locale === 'en' ? 'en_US' : 'id_ID' },
+    twitter: { card: 'summary_large_image', title: c.title, description: c.description, images: ['/opengraph-image.png'] },
   }
 }
 
