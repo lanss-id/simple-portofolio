@@ -229,3 +229,12 @@ html{scrollbar-gutter:stable}
 /* portrait app screenshots in a case header: show as a phone card on the gradient, not a zoomed crop */
 .sheet .hd img[src$=".png"],.sheet .hd img[src$=".jpg"]{inset:auto;left:50%;bottom:0;top:auto;width:auto;height:88%;max-width:70%;transform:translateX(-50%);object-fit:cover;object-position:top;border-radius:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 0 0;box-shadow:0 18px 50px rgba(10,11,14,.3)}
 .sheet .hd{overflow:hidden}
+/* booking panel sits below the form at full width */
+.cgrid{grid-template-columns:1fr}
+.cal iframe{height:clamp(620px,62vw,700px);color-scheme:light}
+@media(max-width:760px){.cal iframe{height:780px}}
+/* thin themed scrollbars (own page and case sheet) */
+html,.sheet{scrollbar-width:thin;scrollbar-color:rgba(38,28,22,.35) transparent}
+html::-webkit-scrollbar,.sheet::-webkit-scrollbar{width:8px;height:8px}
+html::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb{background:rgba(38,28,22,.3);border-radius:99px}
+html::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:transparent}
