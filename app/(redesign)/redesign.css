@@ -368,3 +368,51 @@ html::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:transpa
 .tile::after{inset:auto -24px -24px -24px;height:calc(var(--caph,96px) + 24px + 34px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tile{--caph:clamp(78px,6.4vw,96px)}
 @media(max-width:760px){.tile{--caph:88px}}
+
+/* case study blocks (Repro Doctor first) */
+.cs-x{max-width:1040px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 96px}
+.cs-x h3{font:500 clamp(22px,2.2vw,28px)/1.1 var(--font);letter-spacing:-.02em;margin:0}
+.cs-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 56px}
+.cs-facts>div{background:rgba(38,28,22,.045);border-radius:24px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.cs-facts b{font:500 clamp(34px,4vw,52px)/1 var(--font);letter-spacing:-.03em}
+.cs-facts span{font-size:14px;color:var(--muted);line-height:1.3}
+.cs-sec{display:grid;grid-template-columns:minmax(150px,1fr) 2.4fr;gap:20px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.cs-sec p{margin:0 0 1em;font-size:17px;line-height:1.55;max-width:62ch}
+.cs-wide{padding:36px 0;border-top:1px solid var(--line)}
+.cs-wide h3{margin-bottom:22px}
+.cflow{display:grid;gap:10px}
+.clane{border-radius:28px;padding:18px 20px 22px}
+.clane.a{background:rgba(70,150,90,.12)}.clane.b{background:rgba(38,28,22,.9);color:#fff}
+.clab{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:14px}
+.crow{display:flex;align-items:stretch;gap:0}
+.cnode{flex:1 1 0;min-width:0;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(38,28,22,.06)}
+.cnode b{font:600 15px/1.2 var(--text)}.cnode small{font-size:13px;color:var(--muted);line-height:1.25}
+.carr{flex:0 0 28px;align-self:center;height:2px;background:currentColor;opacity:.4;position:relative}
+.carr::after{content:"";position:absolute;right:0;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.cann{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:40px;align-items:start}
+.cann figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#fafaf8;box-shadow:0 18px 50px rgba(38,28,22,.14)}
+.cann figure img{display:block;width:100%;height:auto}
+.pin,.cann li>i{font:600 13px/1 var(--text);font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2d5bff;color:#fff}
+.pin{position:absolute;left:3%;transform:translateY(-50%);box-shadow:0 0 0 4px rgba(45,91,255,.22)}
+.cann ol{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.cann li{display:grid;grid-template-columns:26px 1fr;gap:14px}
+.cann li b,.cdec b{display:block;font:600 18px/1.25 var(--text);margin-bottom:6px}
+.cann li p,.cdec p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.cdec{display:grid;gap:28px}.cdec>div{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.cdec span{font:500 14px var(--text);color:var(--muted);padding-top:3px}
+.cfig{margin:28px 0 0;display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:24px;align-items:center}
+.cfig img{width:100%;border-radius:18px;box-shadow:0 12px 36px rgba(38,28,22,.12)}
+.cfig figcaption{font-size:14px;line-height:1.5;color:var(--muted)}
+.cs-quote{margin:24px 0 8px;padding:clamp(28px,5vw,56px);border-radius:32px;background:rgba(45,91,255,.08);font:500 clamp(26px,3.6vw,44px)/1.1 var(--font);letter-spacing:-.025em}
+.cs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cs-links a{padding:12px 20px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px var(--text)}
+.cs-links a:last-child{background:rgba(38,28,22,.07);color:var(--ink)}
+@media(max-width:760px){
+ .cs-facts{grid-template-columns:1fr 1fr}
+ .cs-sec{grid-template-columns:1fr;padding:28px 0}
+ .crow{flex-direction:column}.carr{flex:0 0 22px;width:2px;height:22px;align-self:center}
+ .carr::after{right:auto;left:-4px;top:auto;bottom:0;border:5px solid transparent;border-top:7px solid currentColor;border-bottom:0}
+ .cann{grid-template-columns:1fr;gap:28px}.cann figure{max-width:300px}
+ .cfig{grid-template-columns:1fr}
+}
+.cfig img{aspect-ratio:728/760;object-fit:cover;object-position:0 79%}

@@ -103,9 +103,51 @@ $$('.tile').forEach(t=>{
 });
 /* case overlay: clip-path morph from the tile rect */
 const cs=$('#case'),sheet=$('#sheet');let openTile=null;
+
+const CS={'repro-doctor':{
+ en:{facts:[['140','runs, 70 per mode'],['+12.9','pts advanced vs baseline, null result'],['10','own fixtures plus a real repo'],['7','harness defects found and fixed']],
+  h_ctx:'The problem',ctx:['Once a coding agent hands back a diff, one question matters: do I believe it?','Running the tests is not enough. An agent that can see the check can make it pass without fixing anything, and in a transcript the two outcomes look the same. Reviewing a patch closely enough to trust it costs about as much attention as writing it.'],
+  h_flow:'How a run works',flow_a:'Inside the sandbox (the agent can see this)',flow_b:'Out of the agent\'s reach',
+  fa:[['Broken repo','TypeScript'],['Copy + checksum','hash before'],['Repair loop','4 tools, 12 calls, no network']],
+  fb:[['Session ends','workspace is frozen'],['Fresh copy','of the repaired tree'],['Hidden oracle','read-only, separate container'],['Verdict','hash after, must match']],
+  h_ann:'The project page, point by point',ann_img:'/redesign/assets/rd-how.jpg',
+  ann:[['The repository is copied, never touched','The tree is checksummed before and after, and every run publishes both hashes. "It did not modify my code" becomes something you check.'],['The agent works in an empty container','No network, read-only root, all capabilities dropped, no Docker socket, no credentials. Four tools, twelve calls, one deadline.'],['The oracle runs afterwards, on a fresh copy','One Node script, mounted read-only, run after the session has ended. You write down what the repository should do once, as a script.']],
+  h_dec:'Decisions',dec:[['Oracle outside the workspace','An agent that can see the check can pass it without fixing anything. The pass/fail signal comes from a program the agent cannot reach.'],['Same model, same budget, two structures','Baseline gets a generic instruction. Advanced adds a preflight, a hypothesis ledger, a minimal-patch rule and one feedback retry. The extra turn and oracle run it spends are written down in docs/EVALUATION.md.'],['Test on a repository I did not write','My ten fixtures are mine, so a good score could mean I wrote both halves of the puzzle. I added commander.js, using the regression test from the PR that fixed the bug as the oracle.']],
+  why:'Why',h_out:'Outcome',
+  out:['After 140 runs, advanced minus baseline is +12.9 points with a 95% interval of -2.8 to +27.6. The interval includes zero, so by the rule fixed before the batch ran, this is a null result, and the repository says so.','On commander.js all 1,371 of its own tests pass while the bug is still present. The patches the agent made on two real repositories each looked plausible, and each was rejected by the upstream project\'s own regression test. That is the failure the harness is built to catch.','The real-repository runs also exposed seven defects in the harness, not in the agent. All are fixed and covered by regression tests.'],
+  fig:'/redesign/assets/rd-result.jpg',figcap:'Points of verified repair rate lost by removing each piece, on the five hard cases, 70 runs each. Removing the retry turn and its reserved call costs 34.3, the turn alone 25.7. Neither interval crosses zero.',
+  quote:'A benchmark you cannot trust is worse than no benchmark.',
+  links:[['Code and evaluation notes','https://github.com/lanss-id/repro-doctor'],['Read the write-up','/en/blog/judging-an-ai-patch-with-a-hidden-test']]},
+ id:{facts:[['140','run, 70 per mode'],['+12,9','poin advanced vs baseline, hasil null'],['10','fixture sendiri plus satu repo asli'],['7','cacat harness ditemukan dan diperbaiki']],
+  h_ctx:'Masalahnya',ctx:['Begitu coding agent ngasih balik sebuah diff, pertanyaannya cuma satu: gue percaya nggak?','Jalanin tes aja nggak cukup. Agent yang bisa liat pengecekannya bisa bikin tes lolos tanpa benerin apa-apa, dan di transkrip dua hasil itu keliatan sama. Review patch sampai bisa dipercaya makan perhatian hampir sebanyak nulisnya.'],
+  h_flow:'Cara satu run jalan',flow_a:'Di dalam sandbox (agent bisa liat ini)',flow_b:'Di luar jangkauan agent',
+  fa:[['Repo rusak','TypeScript'],['Salin + checksum','hash sebelum'],['Loop perbaikan','4 tool, 12 call, tanpa network']],
+  fb:[['Sesi selesai','workspace dibekukan'],['Salinan baru','dari tree hasil perbaikan'],['Oracle tersembunyi','read-only, container terpisah'],['Verdict','hash sesudah, harus sama']],
+  h_ann:'Halaman proyeknya, poin per poin',ann_img:'/redesign/assets/rd-how.jpg',
+  ann:[['Repository disalin, tidak pernah disentuh','Tree di-checksum sebelum dan sesudah, dan tiap run mempublikasikan kedua hash. "Kode gue nggak diubah" jadi sesuatu yang bisa dicek.'],['Agent kerja di container kosong','Tanpa network, root read-only, semua capability dibuang, tanpa Docker socket, tanpa kredensial. Empat tool, dua belas call, satu deadline.'],['Oracle jalan belakangan, di salinan baru','Satu script Node, di-mount read-only, dijalanin setelah sesi selesai. Lo cukup nulis sekali apa yang harus dilakukan repository-nya, sebagai script.']],
+  h_dec:'Keputusan',dec:[['Oracle di luar workspace','Agent yang bisa liat pengecekannya bisa meloloskannya tanpa benerin apa-apa. Sinyal lolos/gagal datang dari program yang nggak bisa dijangkau agent.'],['Model sama, budget sama, dua struktur','Baseline dapat instruksi generik. Advanced nambah preflight, hypothesis ledger, aturan patch minimal, dan satu retry berdasarkan feedback. Giliran dan run oracle ekstra yang dipakai dicatat di docs/EVALUATION.md.'],['Tes di repository yang bukan gue tulis','Sepuluh fixture itu gue yang bikin, jadi skor bagus bisa berarti gue nulis dua sisi teka-tekinya. Gue tambah commander.js, pakai regression test dari PR yang benerin bug-nya sebagai oracle.']],
+  why:'Kenapa',h_out:'Hasil',
+  out:['Setelah 140 run, advanced dikurangi baseline adalah +12,9 poin dengan interval 95% dari -2,8 sampai +27,6. Interval itu mencakup nol, jadi menurut aturan yang ditetapkan sebelum batch jalan, ini hasil null, dan repository-nya bilang begitu.','Di commander.js, semua 1.371 tesnya sendiri lolos padahal bug-nya masih ada. Patch yang dibikin agent di dua repository asli sama-sama keliatan masuk akal, dan masing-masing ditolak regression test milik project upstream-nya. Itu kegagalan yang memang mau ditangkap harness ini.','Run di repository asli juga membongkar tujuh cacat di harness, bukan di agent. Semuanya sudah diperbaiki dan ditutup regression test.'],
+  fig:'/redesign/assets/rd-result.jpg',figcap:'Poin verified repair rate yang hilang kalau tiap bagian dicopot, di lima kasus sulit, masing-masing 70 run. Mencopot turn retry beserta call cadangannya menghilangkan 34,3, turn-nya saja 25,7. Kedua interval tidak melewati nol.',
+  quote:'Benchmark yang nggak bisa dipercaya lebih buruk daripada nggak punya benchmark.',
+  links:[['Kode dan catatan evaluasi','https://github.com/lanss-id/repro-doctor'],['Baca tulisannya','/id/blog/judging-an-ai-patch-with-a-hidden-test']]}
+}};
+function csExtra(p){const c=CS[p.slug];if(!c)return '';const t=c[lang];let k=4;const n=()=>`style="--k:${k++}"`;
+  const node=(a)=>`<div class="cnode"><b>${a[0]}</b><small>${a[1]}</small></div>`;
+  const lane=(label,arr,cl)=>`<div class="clane ${cl}"><span class="clab">${label}</span><div class="crow">${arr.map(node).join('<i class="carr"></i>')}</div></div>`;
+  return `<div class="cs-x">
+  <div class="cs-facts fx" ${n()}>${t.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+  <section class="cs-sec fx" ${n()}><h3>${t.h_ctx}</h3><div>${t.ctx.map(x=>`<p>${x}</p>`).join('')}</div></section>
+  <section class="cs-wide fx" ${n()}><h3>${t.h_flow}</h3><div class="cflow">${lane(t.flow_a,t.fa,'a')}${lane(t.flow_b,t.fb,'b')}</div></section>
+  <section class="cs-sec cs-ann fx" ${n()}><h3>${t.h_ann}</h3><div class="cann"><figure><img src="${t.ann_img}" alt="" loading="lazy"><i class="pin" style="top:41.5%">1</i><i class="pin" style="top:67%">2</i><i class="pin" style="top:92.5%">3</i></figure><ol>${t.ann.map((a,i)=>`<li><i>${i+1}</i><div><b>${a[0]}</b><p>${a[1]}</p></div></li>`).join('')}</ol></div></section>
+  <section class="cs-sec fx" ${n()}><h3>${t.h_dec}</h3><div class="cdec">${t.dec.map((d,i)=>`<div><span>0${i+1}</span><div><b>${d[0]}</b><p>${d[1]}</p></div></div>`).join('')}</div></section>
+  <section class="cs-sec fx" ${n()}><h3>${t.h_out}</h3><div>${t.out.map(x=>`<p>${x}</p>`).join('')}<figure class="cfig"><img src="${t.fig}" alt="" loading="lazy"><figcaption>${t.figcap}</figcaption></figure></div></section>
+  <blockquote class="cs-quote fx" ${n()}>${t.quote}</blockquote>
+  <div class="cs-links fx" ${n()}>${t.links.map(l=>`<a href="${l[1]}" ${l[1][0]=='h'?'target="_blank" rel="noopener"':''}>${l[0]} <span>&#8599;</span></a>`).join('')}</div>
+  </div>`}
 function sheetHTML(p){const L=I18N[lang];
   return `<div class="hd ${p.cls}"><div class="hdst seen${p.desk?' desk':''}">${pcs(p)}</div></div><div class="body"><div class="kick fx" style="--k:0">${p.cat[lang]}</div><h2 class="fx" style="--k:1">${p.title}</h2><p class="lead fx" style="--k:2">${p.sum[lang]}</p>
-  <dl class="fx" style="--k:3"><dt>${L.role_l}</dt><dd>${p.role[lang]}</dd><dt>${L.kind_l}</dt><dd>${p.kind[lang]}</dd><dt>${L.stack_l}</dt><dd><div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></dd></dl></div>`}
+  <dl class="fx" style="--k:3"><dt>${L.role_l}</dt><dd>${p.role[lang]}</dd><dt>${L.kind_l}</dt><dd>${p.kind[lang]}</dd><dt>${L.stack_l}</dt><dd><div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></dd></dl></div>${csExtra(p)}`}
 function clipFrom(t){let r=t.getBoundingClientRect();const s=sheet.getBoundingClientRect();
   /* the page is scaled while the sheet is open; aim at where the tile will be once it is back at scale 1 */
   const pg=$('.page'),k=new DOMMatrix(getComputedStyle(pg).transform).a||1;
