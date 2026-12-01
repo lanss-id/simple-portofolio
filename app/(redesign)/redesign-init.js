@@ -48,11 +48,12 @@ function split(el){
   }
   el.classList.add('is-split');
 }
+const TAG={'repro-doctor':{id:'Harness yang menilai patch AI dengan tes tersembunyi',en:'A harness that judges AI patches with a hidden test'},'gamgen':{id:'Audio generation dan MCP untuk produk AI',en:'Audio generation and MCP for an AI product'},'trading-holic':{id:'Bot Telegram analisis chart forex',en:'Telegram bot for forex chart analysis'},'emis-government':{id:'Backend API data pendidikan',en:'Backend for education data APIs'}};
 function applyLang(){setTimeout(()=>{typeof renderCal==='function'&&renderCal()},0);
   document.documentElement.lang=lang;$('#lang').textContent=lang==='id'?'EN':'ID';
   $$('[data-i18n]').forEach(e=>{const t=I18N[lang][e.dataset.i18n];if(t==null)return;
     if(e.dataset.reveal){const was=e.classList.contains('is-in');e.dataset.src=t;e.classList.remove('is-in');split(e);if(was)requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('is-in')))}else e.textContent=t});
-  $$('.tile').forEach((t,i)=>{const p=P[i];$('.cap span',t).textContent=p.cat[lang];$('.cap p',t).textContent=p.sum[lang];$('.cs-btn b',t).textContent=I18N[lang].cs});
+  $$('.tile').forEach((t,i)=>{const p=P[i];$('.cap span',t).textContent=p.cat[lang];$('.cap p',t).textContent=(TAG[p.slug]||p.sum)[lang]||p.sum[lang];$('.cs-btn b',t).textContent=I18N[lang].cs});
   $('#tipt').textContent=I18N[lang].tip;placeInd();typeof refreshSelects==='function'&&refreshSelects();
 }
 /* build tiles */
@@ -67,6 +68,13 @@ P.forEach((p,i)=>{
   b.innerHTML=`<div class="cap"><h3>${p.title}</h3><span></span><p></p></div><span class="cs-btn"><b></b>${ARW}</span>${pcs(p)}`;
   $('#grid').append(b);
 });
+/* size each tile's mockups from the tile's own box (cq units can't be used here: .pc is itself a container) */
+(function(){const mq=matchMedia('(max-width:760px)');
+  const fit=st=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const t=st.closest('.tile'),i=+t.dataset.i,desk=t.classList.contains('desk'),m=mq.matches;
+    const [a,b]=m?(desk?[.46,.8]:[.34,.62]):(desk?[.34,.9]:(i===2?[.31,.62]:[.3,.62]));
+    const W=Math.max(90,Math.min(a*w,b*h));st.style.setProperty('--W',W+'px');st.style.setProperty('--T',(W*.5)+'px')};
+  const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+  $$('.tile .stage').forEach(st=>{ro.observe(st);fit(st)});mq.addEventListener&&mq.addEventListener('change',()=>$$('.tile .stage').forEach(fit))})();
 /* reveal on view */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('tile')?'seen':'is-in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 function observe(){$$('.tile').forEach(t=>io.observe(t));$$('[data-reveal]').forEach(e=>{if(!e.closest('.hero'))io.observe(e)})}
