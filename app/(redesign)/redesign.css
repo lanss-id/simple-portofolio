@@ -226,3 +226,6 @@ html{scrollbar-gutter:stable}
   .tile,.pc,.sheet .fx{opacity:1!important;translate:none!important;transform:none!important;filter:none!important}
   [data-reveal] .rc{opacity:1;filter:none;transform:none}
 }
+/* portrait app screenshots in a case header: show as a phone card on the gradient, not a zoomed crop */
+.sheet .hd img[src$=".png"],.sheet .hd img[src$=".jpg"]{inset:auto;left:50%;bottom:0;top:auto;width:auto;height:88%;max-width:70%;transform:translateX(-50%);object-fit:cover;object-position:top;border-radius:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 0 0;box-shadow:0 18px 50px rgba(10,11,14,.3)}
+.sheet .hd{overflow:hidden}
