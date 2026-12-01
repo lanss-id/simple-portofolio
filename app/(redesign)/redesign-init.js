@@ -179,15 +179,26 @@ function renderBlog(){const g=$('#posts');if(!g)return;
   g.innerHTML=POSTS.map((p,i)=>`<button class="post-card" data-p="${i}" type="button"><div class="cv"><img src="/redesign/assets/${p.slug}.svg" alt="" loading="lazy"></div><div class="pt"><div class="meta">${p.date} · ${p.tags}</div><h3>${p.title}</h3><p>${p.sum}</p></div></button>`).join('');
   $$('.post-card',g).forEach(b=>b.addEventListener('click',()=>{const p=POSTS[+b.dataset.p];
     openCase(0,b,`<div class="hd t1"><img src="/redesign/assets/${p.slug}.svg" alt=""></div><div class="body"><div class="kick">${p.date} · ${p.tags}</div><h2>${p.title}</h2><div class="post-body">${p.html}</div></div>`)}));}
+function calStart(){const fr=$('#cal-slot iframe');if(!fr||fr.src)return;fr.src=fr.dataset.src}
 function renderCal(){const f=FM[lang],el=$('#cal-slot');if(!el)return;
-  el.innerHTML=CAL_URL?`<iframe src="${CAL_URL}${CAL_URL.includes('?')?'&':'?'}embed=true" title="Cal" loading="lazy"></iframe><p><a class="ul" href="${CAL_URL}">${f.open}</a></p>`
-   :`<p style="margin:0 0 14px;color:var(--muted)">${f.soon}</p><a class="btn" href="mailto:maulanakayyis354@gmail.com?subject=${encodeURIComponent(lang==='id'?'Jadwal call':'Schedule a call')}">${f.sched}</a>`}
+  if(!CAL_URL){el.innerHTML=`<p style="margin:0 0 14px;color:var(--muted)">${f.soon}</p><a class="btn" href="mailto:maulanakayyis354@gmail.com?subject=${encodeURIComponent(lang==='id'?'Jadwal call':'Schedule a call')}">${f.sched}</a>`;return}
+  const link=el.querySelector('p a.ul');
+  if(link){link.textContent=f.open;return}
+  const src=CAL_URL+(CAL_URL.includes('?')?'&':'?')+'embed=true';
+  el.innerHTML=`<div class="calfr"><div class="cal-sk" aria-hidden="true"><i></i><i></i><i></i></div><iframe data-src="${src}" title="Cal"></iframe></div><p><a class="ul" href="${CAL_URL}">${f.open}</a></p>`;
+  const fr=el.querySelector('iframe'),fx=el.querySelector('.calfr');
+  fr.addEventListener('load',()=>fx.classList.add('ready'));
+  /* start loading Cal right after the page is idle, not when the user scrolls to it */
+  const go=()=>{('requestIdleCallback' in window)?requestIdleCallback(calStart,{timeout:2500}):setTimeout(calStart,1200)};
+  document.readyState==='complete'?go():addEventListener('load',go,{once:true});
+  if('IntersectionObserver' in window){new IntersectionObserver((en,o)=>{if(en.some(x=>x.isIntersecting)){calStart();o.disconnect()}},{rootMargin:'1500px 0px'}).observe(el)}}
 /* auto-fit the Cal embed height to its content (Cal posts __dimensionChanged to the parent) */
 if(!window.__calFit){window.__calFit=true;addEventListener('message',e=>{
   try{const d=e.data;if(!d||d.originator!=='CAL'||d.type!=='__dimensionChanged')return;
     const f=document.querySelector('#cal-slot iframe');if(!f||!window.__CAL_URL)return;
     if(e.origin!==new URL(window.__CAL_URL).origin)return;
     const h=Math.ceil(d.data&&d.data.iframeHeight);if(h>100&&h<3000)f.style.height=h+'px'}catch(_){}})}
+try{if(window.__CAL_URL){const o=new URL(window.__CAL_URL).origin;if(!document.querySelector('link[rel=preconnect][href^="'+o+'"]')){const l=document.createElement('link');l.rel='preconnect';l.href=o;l.crossOrigin='';document.head.appendChild(l)}}}catch(_){}
 let attempt=null;
 const cf=$('#cform');initSelects();cf.addEventListener('reset',()=>setTimeout(refreshSelects,0));
 cf.addEventListener('submit',async e=>{e.preventDefault();const f=FM[lang];

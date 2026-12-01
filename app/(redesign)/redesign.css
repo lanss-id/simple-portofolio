@@ -273,3 +273,13 @@ html::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:transpa
 .dd-list li[aria-selected="true"]{font-weight:600}
 .dd-list li[aria-selected="true"]::before{content:"";position:absolute;left:13px;top:14px;width:10px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
 .dd-list li[aria-selected="true"] small{font-weight:400}
+
+.calfr{position:relative;border-radius:14px;overflow:hidden}
+.calfr iframe{opacity:0;transition:opacity .35s ease,height 200ms ease}
+.calfr.ready iframe{opacity:1}
+.cal-sk{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2fr 1fr;gap:14px;padding:18px;background:#fff;border:1px solid var(--line,rgba(0,0,0,.08));border-radius:14px;transition:opacity .35s ease}
+.cal-sk i{display:block;border-radius:12px;background:linear-gradient(90deg,#f1eee9 25%,#faf8f5 50%,#f1eee9 75%);background-size:200% 100%;animation:calsk 1.4s linear infinite}
+.calfr.ready .cal-sk{opacity:0;pointer-events:none}
+@keyframes calsk{to{background-position:-200% 0}}
+@media(max-width:760px){.cal-sk{grid-template-columns:1fr}.cal-sk i:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.cal-sk i{animation:none}}

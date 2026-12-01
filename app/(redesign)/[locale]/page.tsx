@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { preconnect } from 'react-dom'
 import { locales } from '@/data/studio'
 import { calBookingUrl } from '@/lib/cal'
 import { Redesign } from '../Redesign'
@@ -34,5 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!(locales as readonly string[]).includes(locale)) notFound()
+  const cal = calBookingUrl()
+  if (cal) preconnect(cal.origin)
   return <Redesign locale={locale} calUrl={calBookingUrl()?.toString() ?? ''} />
 }
