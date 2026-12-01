@@ -143,6 +143,12 @@ function renderBlog(){const g=$('#posts');if(!g)return;
 function renderCal(){const f=FM[lang],el=$('#cal-slot');if(!el)return;
   el.innerHTML=CAL_URL?`<iframe src="${CAL_URL}${CAL_URL.includes('?')?'&':'?'}embed=true" title="Cal" loading="lazy"></iframe><p><a class="ul" href="${CAL_URL}">${f.open}</a></p>`
    :`<p style="margin:0 0 14px;color:var(--muted)">${f.soon}</p><a class="btn" href="mailto:maulanakayyis354@gmail.com?subject=${encodeURIComponent(lang==='id'?'Jadwal call':'Schedule a call')}">${f.sched}</a>`}
+/* auto-fit the Cal embed height to its content (Cal posts __dimensionChanged to the parent) */
+if(!window.__calFit){window.__calFit=true;addEventListener('message',e=>{
+  try{const d=e.data;if(!d||d.originator!=='CAL'||d.type!=='__dimensionChanged')return;
+    const f=document.querySelector('#cal-slot iframe');if(!f||!window.__CAL_URL)return;
+    if(e.origin!==new URL(window.__CAL_URL).origin)return;
+    const h=Math.ceil(d.data&&d.data.iframeHeight);if(h>100&&h<3000)f.style.height=h+'px'}catch(_){}})}
 let attempt=null;
 const cf=$('#cform');
 cf.addEventListener('submit',async e=>{e.preventDefault();const f=FM[lang];

@@ -231,7 +231,7 @@ html{scrollbar-gutter:stable}
 .sheet .hd{overflow:hidden}
 /* booking panel sits below the form at full width */
 .cgrid{grid-template-columns:1fr}
-.cal iframe{height:clamp(620px,62vw,700px);color-scheme:light}
+.cal iframe{display:block;height:clamp(540px,56vw,700px);color-scheme:light;transition:height 200ms ease}
 @media(max-width:760px){.cal iframe{height:780px}}
 /* thin themed scrollbars (own page and case sheet) */
 html,.sheet{scrollbar-width:thin;scrollbar-color:rgba(38,28,22,.35) transparent}
