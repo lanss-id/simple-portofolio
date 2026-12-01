@@ -71,8 +71,8 @@ P.forEach((p,i)=>{
 /* size each tile's mockups from the tile's own box (cq units can't be used here: .pc is itself a container) */
 (function(){const mq=matchMedia('(max-width:760px)');
   const fit=st=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const t=st.closest('.tile'),i=+t.dataset.i,desk=t.classList.contains('desk'),m=mq.matches;
-    const [a,b]=m?(desk?[.46,.8]:[.34,.62]):(desk?[.34,.9]:(i===2?[.31,.62]:[.3,.62]));
-    const W=Math.max(90,Math.min(a*w,b*h));st.style.setProperty('--W',W+'px');st.style.setProperty('--T',(W*.5)+'px')};
+    const [a,b]=m?(desk?[.46,.8]:[.34,.62]):(desk?(i===1?[.42,.9]:[.34,.9]):(i===2?[.36,.8]:[.3,.62]));
+    const W=Math.max(90,Math.min(a*w,b*h));st.style.setProperty('--W',W+'px');st.style.setProperty('--T',((!m&&i===2)?h*.2:W*.5)+'px')};
   const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
   $$('.tile .stage').forEach(st=>{ro.observe(st);fit(st)});mq.addEventListener&&mq.addEventListener('change',()=>$$('.tile .stage').forEach(fit))})();
 /* reveal on view */
